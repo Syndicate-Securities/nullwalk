@@ -1,0 +1,347 @@
+{
+  "project": "NullBench",
+  "index": "^GSPC",
+  "data_window": [
+    "2016-11-26",
+    "2026-11-25"
+  ],
+  "scored_from": "2017-11-28",
+  "confirmation_period_starts": "2022-11-28",
+  "n_simulations": 2000,
+  "cost_per_change": 0.0005,
+  "seed": 20261127,
+  "buy_and_hold": {
+    "full": {
+      "annual_return": 0.11985257285692641,
+      "annual_volatility": 0.19128899978453245,
+      "sharpe": 0.687825265523748,
+      "max_drawdown": -0.33924960006097205,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    },
+    "in_sample": {
+      "annual_return": 0.09142918721862903,
+      "annual_volatility": 0.21707838866611423,
+      "sharpe": 0.5121739598353446,
+      "max_drawdown": -0.33924960006097205,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    },
+    "confirmation": {
+      "annual_return": 0.1565509597523813,
+      "annual_volatility": 0.15300849929147142,
+      "sharpe": 1.0270618882906697,
+      "max_drawdown": -0.18902206172117653,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    }
+  },
+  "rules": [
+    {
+      "key": "rsi_9_30_50",
+      "label": "RSI(9): buy below 30, sell above 50",
+      "p_on_its_own": 0.3968015992003998,
+      "p_on_its_own_se": 0.010939608998323594,
+      "annual_return": 0.0396321842280416,
+      "annual_volatility": 0.12691309648848226,
+      "sharpe": 0.36996483836590116,
+      "max_drawdown": -0.3067707590077374,
+      "time_in_market": 0.12781954887218044,
+      "position_changes": 63,
+      "index_mean_when_held": 0.3948083027006633,
+      "index_vol_when_held": 0.35537643144614206,
+      "shuffled_median_index_mean_when_held": 0.1291539490581734,
+      "shuffled_median_index_vol_when_held": 0.18054146430831844
+    },
+    {
+      "key": "rsi_9_30_70",
+      "label": "RSI(9): buy below 30, sell above 70",
+      "p_on_its_own": 0.5302348825587206,
+      "p_on_its_own_se": 0.011159880193726553,
+      "annual_return": 0.06062672572075245,
+      "annual_volatility": 0.16059712150676217,
+      "sharpe": 0.4470038920422828,
+      "max_drawdown": -0.3067707590077373,
+      "time_in_market": 0.38213180008845643,
+      "position_changes": 37,
+      "index_mean_when_held": 0.1932565095390105,
+      "index_vol_when_held": 0.259793788064468,
+      "shuffled_median_index_mean_when_held": 0.13996542264132178,
+      "shuffled_median_index_vol_when_held": 0.181798649937232
+    },
+    {
+      "key": "rsi_9_20_50",
+      "label": "RSI(9): buy below 20, sell above 50",
+      "p_on_its_own": 0.7006496751624188,
+      "p_on_its_own_se": 0.010240598318878047,
+      "annual_return": -0.0016473414403664899,
+      "annual_volatility": 0.10566038217235263,
+      "sharpe": 0.037421668575887794,
+      "max_drawdown": -0.2889892392440625,
+      "time_in_market": 0.03582485625829279,
+      "position_changes": 13,
+      "index_mean_when_held": 0.13059217806371004,
+      "index_vol_when_held": 0.5619464983305673,
+      "shuffled_median_index_mean_when_held": 0.15786553176793688,
+      "shuffled_median_index_vol_when_held": 0.17607354599511796
+    },
+    {
+      "key": "rsi_14_30_50",
+      "label": "RSI(14): buy below 30, sell above 50",
+      "p_on_its_own": 0.5302348825587206,
+      "p_on_its_own_se": 0.011159880193726553,
+      "annual_return": 0.024261084030473556,
+      "annual_volatility": 0.12384983435023213,
+      "sharpe": 0.255647223804498,
+      "max_drawdown": -0.2887628252556783,
+      "time_in_market": 0.08447589562140646,
+      "position_changes": 27,
+      "index_mean_when_held": 0.39261507722597727,
+      "index_vol_when_held": 0.42678817772441324,
+      "shuffled_median_index_mean_when_held": 0.15119650544677196,
+      "shuffled_median_index_vol_when_held": 0.17850857839285084
+    },
+    {
+      "key": "rsi_14_30_70",
+      "label": "RSI(14): buy below 30, sell above 70",
+      "p_on_its_own": 0.32233883058470764,
+      "p_on_its_own_se": 0.010450753773819158,
+      "annual_return": 0.08144915067757741,
+      "annual_volatility": 0.15707864240770592,
+      "sharpe": 0.5772275340371729,
+      "max_drawdown": -0.28520318122986565,
+      "time_in_market": 0.3732861565678903,
+      "position_changes": 21,
+      "index_mean_when_held": 0.2460321510154225,
+      "index_vol_when_held": 0.2569399323605963,
+      "shuffled_median_index_mean_when_held": 0.1436209602790985,
+      "shuffled_median_index_vol_when_held": 0.18179100024913997
+    },
+    {
+      "key": "rsi_14_20_50",
+      "label": "RSI(14): buy below 20, sell above 50",
+      "p_on_its_own": 0.5652173913043478,
+      "p_on_its_own_se": 0.011084825029549532,
+      "annual_return": 0.005251051064610657,
+      "annual_volatility": 0.10021548221645366,
+      "sharpe": 0.10274280179395448,
+      "max_drawdown": -0.28520318122986543,
+      "time_in_market": 0.02476780185758514,
+      "position_changes": 6,
+      "index_mean_when_held": 0.42921793432679567,
+      "index_vol_when_held": 0.6420635285365713,
+      "shuffled_median_index_mean_when_held": 0.20172661527962996,
+      "shuffled_median_index_vol_when_held": 0.16482978061512704
+    },
+    {
+      "key": "rsi_21_30_50",
+      "label": "RSI(21): buy below 30, sell above 50",
+      "p_on_its_own": 0.527736131934033,
+      "p_on_its_own_se": 0.011163124719032256,
+      "annual_return": 0.018925366314541003,
+      "annual_volatility": 0.10917237596807845,
+      "sharpe": 0.22637751356254077,
+      "max_drawdown": -0.2852031812298659,
+      "time_in_market": 0.0367094206103494,
+      "position_changes": 9,
+      "index_mean_when_held": 0.6869004901122184,
+      "index_vol_when_held": 0.5716761933660603,
+      "shuffled_median_index_mean_when_held": 0.16970008651287422,
+      "shuffled_median_index_vol_when_held": 0.17645472676095958
+    },
+    {
+      "key": "rsi_21_30_70",
+      "label": "RSI(21): buy below 30, sell above 70",
+      "p_on_its_own": 0.3183408295852074,
+      "p_on_its_own_se": 0.010416332027259148,
+      "annual_return": 0.06758332804550604,
+      "annual_volatility": 0.1286366474816323,
+      "sharpe": 0.5728919915491085,
+      "max_drawdown": -0.28520318122986554,
+      "time_in_market": 0.22335249889429457,
+      "position_changes": 7,
+      "index_mean_when_held": 0.33169540707163486,
+      "index_vol_when_held": 0.27178757904727785,
+      "shuffled_median_index_mean_when_held": 0.15914170433709407,
+      "shuffled_median_index_vol_when_held": 0.18171303956446747
+    },
+    {
+      "key": "rsi_21_20_50",
+      "label": "RSI(21): buy below 20, sell above 50",
+      "p_on_its_own": 0.9290354822588706,
+      "p_on_its_own_se": 0.005741452558495034,
+      "annual_return": 0.0,
+      "annual_volatility": 0.0,
+      "sharpe": 0.0,
+      "max_drawdown": 0.0,
+      "time_in_market": 0.0,
+      "position_changes": 0,
+      "index_mean_when_held": null,
+      "index_vol_when_held": null,
+      "shuffled_median_index_mean_when_held": 0.2486470663672048,
+      "shuffled_median_index_vol_when_held": 0.1572510128331844
+    },
+    {
+      "key": "uo_30_50",
+      "label": "Ultimate Oscillator(7,14,28): buy below 30, sell above 50",
+      "p_on_its_own": 0.48875562218890556,
+      "p_on_its_own_se": 0.011177512334317538,
+      "annual_return": 0.013007980962844057,
+      "annual_volatility": 0.1007172800208355,
+      "sharpe": 0.17924761179540113,
+      "max_drawdown": -0.28520318122986577,
+      "time_in_market": 0.05661211853162318,
+      "position_changes": 31,
+      "index_mean_when_held": 0.3494108081961377,
+      "index_vol_when_held": 0.42466716361956597,
+      "shuffled_median_index_mean_when_held": 0.14098373093004035,
+      "shuffled_median_index_vol_when_held": 0.174165181071334
+    },
+    {
+      "key": "uo_30_70",
+      "label": "Ultimate Oscillator(7,14,28): buy below 30, sell above 70",
+      "p_on_its_own": 0.4847576211894053,
+      "p_on_its_own_se": 0.011175143620736924,
+      "annual_return": 0.04392152941089611,
+      "annual_volatility": 0.13692216978578486,
+      "sharpe": 0.3826661512861645,
+      "max_drawdown": -0.2866487978443739,
+      "time_in_market": 0.23573639982308714,
+      "position_changes": 25,
+      "index_mean_when_held": 0.22817294500354185,
+      "index_vol_when_held": 0.28196816603590474,
+      "shuffled_median_index_mean_when_held": 0.1461865371924217,
+      "shuffled_median_index_vol_when_held": 0.1815267745673607
+    },
+    {
+      "key": "uo_35_50",
+      "label": "Ultimate Oscillator(7,14,28): buy below 35, sell above 50",
+      "p_on_its_own": 0.6941529235382309,
+      "p_on_its_own_se": 0.010303024853933865,
+      "annual_return": 0.0016962295395148708,
+      "annual_volatility": 0.11965495726374814,
+      "sharpe": 0.07428192108797914,
+      "max_drawdown": -0.28947846373895303,
+      "time_in_market": 0.10880141530296329,
+      "position_changes": 51,
+      "index_mean_when_held": 0.10781390410911014,
+      "index_vol_when_held": 0.3636541399209133,
+      "shuffled_median_index_mean_when_held": 0.14315878149308534,
+      "shuffled_median_index_vol_when_held": 0.17958221838753263
+    },
+    {
+      "key": "uo_35_70",
+      "label": "Ultimate Oscillator(7,14,28): buy below 35, sell above 70",
+      "p_on_its_own": 0.7576211894052973,
+      "p_on_its_own_se": 0.00958204891370838,
+      "annual_return": 0.03356230004926597,
+      "annual_volatility": 0.1594060589568403,
+      "sharpe": 0.2869822535664168,
+      "max_drawdown": -0.2893274286591899,
+      "time_in_market": 0.3741707209199469,
+      "position_changes": 33,
+      "index_mean_when_held": 0.12717649099455244,
+      "index_vol_when_held": 0.26065709688316513,
+      "shuffled_median_index_mean_when_held": 0.1359315053342508,
+      "shuffled_median_index_vol_when_held": 0.18179149941210793
+    }
+  ],
+  "full_period": {
+    "all_13_rules": {
+      "p": 0.7661169415292354,
+      "se": 0.009465246257523506,
+      "best_rule": "rsi_14_30_70",
+      "best_sharpe": 0.5772275340371729,
+      "luck_best_sharpe_median": 0.732510901943878,
+      "luck_best_sharpe_95th": 1.1154302200036494
+    },
+    "rsi_only": {
+      "p": 0.6956521739130435,
+      "se": 0.010288834405390636,
+      "best_rule": "rsi_14_30_70",
+      "best_sharpe": 0.5772275340371729,
+      "luck_best_sharpe_median": 0.6936736447294743,
+      "luck_best_sharpe_95th": 1.0678822110147612
+    },
+    "uo_only": {
+      "p": 0.7451274362818591,
+      "se": 0.009744550784461107,
+      "best_rule": "uo_30_70",
+      "best_sharpe": 0.3826661512861645,
+      "luck_best_sharpe_median": 0.5601813560607514,
+      "luck_best_sharpe_95th": 0.9825147872041092
+    }
+  },
+  "cost_0_10_percent": {
+    "p": 0.751624187906047,
+    "se": 0.009661399175601389,
+    "best_rule": "rsi_21_30_70",
+    "best_sharpe": 0.5698821757056561,
+    "luck_best_sharpe_median": 0.7136448476391699,
+    "luck_best_sharpe_95th": 1.0941932025605767
+  },
+  "random_walk_check_rsi": {
+    "p": 0.672663668165917,
+    "se": 0.010492551112467599,
+    "best_rule": "rsi_14_30_70",
+    "best_sharpe": 0.5772275340371729,
+    "luck_best_sharpe_median": 0.6724953896842423,
+    "luck_best_sharpe_95th": 1.0773155121163909
+  },
+  "choose_then_confirm": {
+    "chosen_rule": "rsi_21_30_70",
+    "in_sample": {
+      "p": 0.8860569715142429,
+      "se": 0.0071049283861714975,
+      "best_rule": "rsi_21_30_70",
+      "best_sharpe": 0.47829757606117335,
+      "luck_best_sharpe_median": 0.8377006143778336,
+      "luck_best_sharpe_95th": 1.3814290341304802
+    },
+    "confirmation": {
+      "p": 0.13143428285857073,
+      "se": 0.007555107945887469,
+      "best_rule": "rsi_21_30_70",
+      "best_sharpe": 1.0025365345326003,
+      "luck_best_sharpe_median": 0.4757805475663828,
+      "luck_best_sharpe_95th": 1.1999167248009883
+    },
+    "chosen_rule_in_sample": {
+      "annual_return": 0.0660349260809483,
+      "annual_volatility": 0.1609781870808373,
+      "sharpe": 0.47829757606117335,
+      "max_drawdown": -0.28520318122986554,
+      "time_in_market": 0.3386327503974563,
+      "position_changes": 4
+    },
+    "chosen_rule_confirmation": {
+      "annual_return": 0.06952857131894263,
+      "annual_volatility": 0.06937922249879086,
+      "sharpe": 1.0025365345326003,
+      "max_drawdown": -0.05473798536977437,
+      "time_in_market": 0.07876370887337986,
+      "position_changes": 3
+    },
+    "chosen_rule_confirmation_trades": [
+      {
+        "date": "2025-04-04",
+        "action": "enter"
+      },
+      {
+        "date": "2025-07-25",
+        "action": "exit"
+      },
+      {
+        "date": "2026-11-20",
+        "action": "enter"
+      }
+    ],
+    "position_at_start_of_confirmation": 0.0
+  },
+  "environment": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "runtime_seconds": 22.0
+}

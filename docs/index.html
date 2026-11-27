@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NullBench</title>
+<meta name="author" content="Hyunsang Yoo">
+<meta name="description" content="Do technical indicators beat a random walk? Test 45 trading rules on six stock markets against 2,000 patternless copies of each.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8f5d0'/%3E%3Cpath d='M9 24V8h3l8 11V8h3v16h-3l-8-11v11z' fill='%230b0b10'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a quiet, exact research tool for curious non-specialists
+   IDEA a lab report: the real result read against a reference range made by 2,000 patternless markets
+   PICTURE the luck histogram: best Sharpe ratio in each patternless market, the real result marked, the share at or beyond it in ink
+   COLOUR white ground, near-black ink, one mint field holding the verdict; at night black with mint as ink
+   TYPE Space Grotesk 700 for the name, verdict and big number; Inter for everything else
+   LAYOUT laptop: title row, controls left beside the verdict field and chart; bands below. Phone: title, verdict, chart, controls, slim result bar while choosing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b10,#f2f2f2);--muted:light-dark(#4f555c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--panel:light-dark(#f5f5f4,#141414);--field:light-dark(#b8f5d0,#0a0a0a);--fieldInk:light-dark(#0b0b10,#b8f5d0);--hot:light-dark(#0b0b10,#b8f5d0);--cool:light-dark(#d3d5d7,#3b3b3b);--sel:light-dark(#0b0b10,#b8f5d0);--selInk:light-dark(#ffffff,#0a0a0a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.verdict,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:700}
+h3{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-bottom:12px}
+.lede{max-width:68ch;color:var(--muted);font-size:17px;margin:0}
+.tool{padding-top:20px}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.field{background:var(--field);color:var(--fieldInk);border:1px solid var(--fieldInk);border-color:light-dark(var(--field),var(--fieldInk));border-radius:6px;padding:22px clamp(18px,3vw,32px)}
+.verdict{font-size:26px;font-weight:700;line-height:1.15;margin:0 0 4px}
+.big{font-size:clamp(64px,10vw,112px);font-weight:700;line-height:1;margin:6px 0 4px;white-space:nowrap}
+.biglabel{font-size:17px;margin:0 0 10px;max-width:40ch}
+.pline{font-size:14px;margin:0 0 10px}
+.best{font-size:16px;margin:0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--fieldInk) 25%,transparent)}
+.result{display:flex;flex-direction:column}
+.chart{margin-top:22px;flex:1;display:flex;flex-direction:column}
+.chart h2{font-size:20px}
+.fig{position:relative;min-height:300px;flex:1}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg .lab{fill:var(--ink);font-size:14px;font-weight:600}
+.caption{font-size:14px;color:var(--muted);margin:8px 0 0;max-width:72ch}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+.controls h2{font:600 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;margin:0 0 10px}
+.controls h2+.seg,.controls h2+.presets{margin-top:0}
+.hint{font-weight:400;color:var(--muted)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
+button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,.check:focus-within{outline:3px solid color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:2px}
+.seg button[aria-pressed=true]{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.presets button{font-size:14px}
+.checks{display:grid;gap:6px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
+.check input{width:18px;height:18px;margin:0;accent-color:var(--sel)}
+.check .n{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+.check:has(input:checked){border-color:var(--ink)}
+.status{font-size:14px;color:var(--muted);margin:10px 0 0}
+.after .cols,.method .cols{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.after{border-top:1px solid var(--line)}
+.after h2{margin-top:6px}
+.after section+section{margin-top:28px}
+.cv{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tag{display:inline-block;font:600 14px/1 Inter,system-ui,sans-serif;padding:8px 10px;border-radius:4px;border:1px solid var(--ink)}
+.tag.pass{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.explain p{max-width:68ch}
+.session{font-size:15px;color:var(--muted);max-width:68ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;text-align:left;font-size:14px;color:var(--muted)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.top td{font-weight:600}
+summary{cursor:pointer;list-style-position:outside;margin-left:18px}
+summary h2{display:inline}
+.note{font-size:14px;color:var(--muted);margin-top:10px;max-width:72ch}
+.method{background:var(--panel);border-top:1px solid var(--line)}
+.method p{max-width:62ch}
+.foot{background:var(--field);color:var(--fieldInk);border-top:1px solid var(--fieldInk);font-size:15px}
+.foot p{max-width:80ch}
+.foot a{color:inherit}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:var(--bg);font-size:15px}
+.mini span{flex:1}
+.mini button{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:40px;font-size:14px}
+.empty{color:var(--muted)}
+@media(min-width:900px){
+.grid{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"controls result"}
+.result{grid-area:result}
+.controls{grid-area:controls}
+.after .cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.method .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:899px){.mini.show{display:flex}}
+@media(max-width:600px){
+.fig{min-height:240px}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:flex;flex-wrap:wrap;gap:2px 14px;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:inline-flex;gap:5px;border:0;padding:0;text-align:left}
+.stack td::before{content:attr(data-l);color:var(--muted)}
+.stack td:first-child{flex-basis:100%;font-weight:600}
+.stack td:first-child::before{content:none}
+}
+@media(prefers-reduced-motion:no-preference){.fig rect{transition:fill .25s}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>NullBench</h1>
+    <p class="lede">Do technical indicators beat a random walk? Pick a market and at least two indicators. NullBench tests every trading rule built from them on ten years of prices, then counts how often 2,000 copies of that market with no pattern did as well.</p>
+  </div>
+</header>
+
+<main class="band tool">
+  <div class="wrap grid">
+    <section class="result" id="result" aria-live="polite">
+      <div class="field">
+        <p class="verdict" id="verdict">Loading…</p>
+        <p class="big" id="pbig">&nbsp;</p>
+        <p class="biglabel" id="biglabel">&nbsp;</p>
+        <p class="pline" id="pline">&nbsp;</p>
+        <p class="best" id="best">&nbsp;</p>
+      </div>
+      <div class="chart">
+        <h2 id="charttitle">What luck produces</h2>
+        <div class="fig"><svg id="hist" role="img" aria-label="Histogram of results in patternless markets"></svg></div>
+        <p class="caption" id="caption">Each bar counts patternless markets by the Sharpe ratio (yearly return divided by its yearly ups and downs) of the best of your rules there. The highlighted bars, at or beyond the real result, are the markets that did at least as well; their share is the number above. The dashed line is simply holding the index.</p>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Choose what to test">
+      <h2>Market</h2>
+      <div class="seg" id="markets" role="group" aria-label="Market"></div>
+      <h2>Indicators <span class="hint">pick at least two</span></h2>
+      <div class="presets">
+        <button type="button" id="p-all">All ten</button>
+        <button type="button" id="p-trend">Trend followers</button>
+        <button type="button" id="p-osc">Oscillators</button>
+        <button type="button" id="p-clear">Clear</button>
+      </div>
+      <div class="checks" id="indicators"></div>
+      <p class="status" id="status">&nbsp;</p>
+    </section>
+  </div>
+</main>
+
+<section class="band after">
+  <div class="wrap cols">
+    <div>
+      <section>
+        <h2>Did the winner hold up?</h2>
+        <div id="confirm"></div>
+      </section>
+      <section class="explain">
+        <h2>What this means</h2>
+        <div id="explain"></div>
+        <p class="session" id="session"></p>
+      </section>
+    </div>
+    <section>
+      <details id="rulesbox"><summary><h2 id="rulestitle">Your rules</h2></summary>
+      <div class="scroll">
+        <table class="stack" id="rules">
+          <thead><tr><th>Rule</th><th class="n">Sharpe</th><th class="n">Return a year</th><th class="n">In the market</th><th class="n">Trades</th><th class="n">p alone</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note" id="rulesnote"></p>
+      </details>
+    </section>
+  </div>
+</section>
+
+<section class="band method">
+  <div class="wrap">
+    <h2>How NullBench decides</h2>
+    <div class="cols">
+      <div>
+        <h3>Rules and scores</h3>
+        <p>Each indicator becomes a few simple rules: be in the index or in cash, decided at each day's close, paying 0.05% every time the position changes. Ten indicators give 45 rules. Each rule is scored by its Sharpe ratio over nine years of daily prices; the year before only warms up the indicators.</p>
+        <p>To check whether a winner holds up, NullBench also picks the best of your rules using the first five scored years only, then tests that one rule on the four years after.</p>
+      </div>
+      <div>
+        <h3>Luck, measured</h3>
+        <p>The same rules run on 2,000 copies of each market in which direction is pure chance. Each copy reuses the real days, put in a random order, while calm and stormy spells come and go as a volatility model fitted to that market says.</p>
+        <p>The verdict counts how many copies produced a best rule at least as good as the real best. Comparing best with best keeps the false-alarm rate at 5% however many rules you pick. Below 5% counts as beating luck; if the simulation's own margin straddles 5%, it is too close to call.</p>
+      </div>
+      <div>
+        <h3>Checks and limits</h3>
+        <p id="calib">Tested on made-up markets, the method behaves as promised.</p>
+        <p>Data: daily closing, high and low prices from Yahoo Finance, 26 November 2016 to 25 November 2026. Price indices, so dividends are left out, and cash earns nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p><strong>Educational project, not investment advice.</strong> A rule that beat luck in the past can stop working.</p>
+    <p>NullBench is by <strong>Hyunsang Yoo</strong>. The research question, design and interpretation are the author's own; the code was written by an AI assistant (Claude, by Anthropic) under the author's direction and checked by automated tests. <span id="repo"></span></p>
+  </div>
+</footer>
+
+<div class="mini" id="mini"><span id="minitext"></span><button type="button" id="minigo">See result</button></div>
+<noscript><p class="band">NullBench needs JavaScript to work out its results.</p></noscript>
+
+<script>
+{
+const REPO_URL = '';
+const $ = s => document.querySelector(s);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fmtDate = s => { const [y, m, d] = s.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
+const fmtP = p => p < 0.1 ? (p * 100).toFixed(1) + '%' : Math.round(p * 100) + '%';
+const fmt2 = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2).replace('-', '−');
+const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
+const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(1) + '%';
+const years = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 3.15576e10);
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const word = k => WORDS[k] || String(k);
+const VERDICT = { pass: 'Beats luck', borderline: 'Too close to call', none: 'No evidence of an edge' };
+const CONFIRMED = { pass: 'Held up', borderline: 'Too close to call', none: 'Not distinguishable from luck' };
+const CHART = { pass: 'Luck rarely matches the real result', borderline: 'The real result sits at the edge of what luck produces', none: 'The real result is ordinary for a market with no pattern' };
+
+/* core:start */
+const core = {
+  // best score among cols in every row (row 0 = real market)
+  bestRow(t, R, C, cols) {
+    const out = new Float64Array(R);
+    for (let r = 0; r < R; r++) {
+      let m = -Infinity;
+      const o = r * C;
+      for (const c of cols) if (t[o + c] > m) m = t[o + c];
+      out[r] = m;
+    }
+    return out;
+  },
+  // p = (1 + #{simulated best >= real best}) / (B + 1), and its standard error
+  test(t, R, C, cols) {
+    const best = this.bestRow(t, R, C, cols);
+    const real = best[0];
+    let n = 0;
+    for (let r = 1; r < R; r++) if (best[r] >= real) n++;
+    const B = R - 1, p = (1 + n) / (B + 1);
+    return { p, se: Math.sqrt(p * (1 - p) / B), real, rule: this.pick(t, cols), luck: best.subarray(1) };
+  },
+  // first column with the highest value in a row (row 0 when t is a whole table)
+  pick(row, cols) {
+    let arg = cols[0];
+    for (const c of cols) if (row[c] > row[arg]) arg = c;
+    return arg;
+  },
+  verdict(p, se, alpha) {
+    if (p + 2 * se < alpha) return 'pass';
+    if (p - 2 * se >= alpha) return 'none';
+    return 'borderline';
+  },
+  median(a) {
+    const s = Float64Array.from(a).sort(), h = s.length >> 1;
+    return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  }
+};
+/* core:end */
+
+const state = { meta: null, data: {}, market: 0, sel: new Set(), tried: {}, looks: {}, res: null };
+
+function decode(b64) {
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Float32Array(bytes.buffer);
+}
+
+async function loadMarket(i) {
+  if (state.data[i]) return state.data[i];
+  const raw = await fetch('data/' + state.meta.indices[i].file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const d = { rows: raw.rows, cols: raw.cols };
+  for (const k of ['turbulence_full', 'shuffle_full', 'turbulence_confirmation', 'in_sample_real']) d[k] = decode(raw[k]);
+  return (state.data[i] = d);
+}
+
+function selectedCols() {
+  const cols = [];
+  state.meta.indicators.forEach((ind, k) => { if (state.sel.has(k)) cols.push(...ind.rules); });
+  return cols.sort((a, b) => a - b);
+}
+
+function compute() {
+  const i = state.market, d = state.data[i], idx = state.meta.indices[i];
+  const cols = selectedCols(), R = d.rows, C = d.cols;
+  const main = core.test(d.turbulence_full, R, C, cols);
+  const shuf = core.test(d.shuffle_full, R, C, cols);
+  const chosen = core.pick(d.in_sample_real, cols);
+  const conf = core.test(d.turbulence_confirmation, R, C, [chosen]);
+  const tried = state.tried[i] || (state.tried[i] = new Set());
+  cols.forEach(c => tried.add(c));
+  state.looks[i] = (state.looks[i] || 0) + 1;
+  const all = [...tried].sort((a, b) => a - b);
+  const sess = all.length > cols.length ? core.test(d.turbulence_full, R, C, all) : null;
+  const alone = cols.map(c => ({ c, p: core.test(d.turbulence_full, R, C, [c]).p }));
+  const every = { ...core.test(d.turbulence_full, R, C, [...Array(C).keys()]), cols: C };
+  return { idx, cols, main, shuf, chosen, chosenThen: d.in_sample_real[chosen], conf, sess, alone, every, tried: all.length, looks: state.looks[i] };
+}
+
+function explain(r) {
+  const a = state.meta.alpha, short = r.idx.say, n = r.cols.length, N = state.meta.n_simulations.toLocaleString('en-GB');
+  const v = core.verdict(r.main.p, r.main.se, a), vs = core.verdict(r.shuf.p, r.shuf.se, a), vc = core.verdict(r.conf.p, r.conf.se, a);
+  const bh = r.idx.buy_and_hold.full.sharpe, best = r.main.real, med = core.median(r.main.luck);
+  const yrs = word(years(r.idx.scored_from, r.idx.last_day)), y1 = word(years(r.idx.scored_from, r.idx.confirmation_starts)), y2 = word(years(r.idx.confirmation_starts, r.idx.last_day));
+  const out = [];
+  if (v === 'none') out.push(`In ${fmtP(r.main.p)} of ${N} patternless copies of the ${short}, the best of the same ${n} rules did at least as well as the best rule did on the real ${short}. A result that luck matches this often is no evidence of an edge.`);
+  if (v === 'borderline') out.push(`Luck matched the result in ${fmtP(r.main.p)} of ${N} patternless copies, give or take ${(2 * r.main.se * 100).toFixed(1)} points from the simulation itself, so it cannot be called either way.`);
+  if (v === 'pass') out.push(`Luck matched the result in only ${fmtP(r.main.p)} of ${N} patternless copies: below the 5% line, even allowing for picking the best of ${n} rules.`);
+  if (best > bh && v !== 'pass') out.push(med >= best
+    ? `The best rule beat holding the index (Sharpe ${fmt2(best)} against ${fmt2(bh)}), but in markets with no pattern the best of ${n} rules typically scores ${fmt2(med)}, just as high: picking the best of many rules is enough to make one look good.`
+    : `The best rule beat holding the index (Sharpe ${fmt2(best)} against ${fmt2(bh)}). In markets with no pattern the best of ${n} rules typically scores ${fmt2(med)}, and ${fmtP(r.main.p)} of them reach ${fmt2(best)} or more: not rare enough to rule out luck.`);
+  if (best <= bh) out.push(`None of these rules beat simply holding the ${short} (best ${fmt2(best)} against ${fmt2(bh)}).`);
+  const trades = r.idx.rules[r.main.rule].full.position_changes;
+  if (trades < 10) out.push(`The best rule traded only ${trades} time${trades === 1 ? '' : 's'} in ${yrs} years, so a few lucky trades can explain its score.`);
+  if (vs === 'pass' && v !== 'pass') out.push(`Against the simpler shuffled-days benchmark this would pass (p ${fmtP(r.shuf.p)}). Shuffling also removes calm and stormy spells, so rules that sit out storms can look clever there; with the storms kept, the result no longer stands out.`);
+  else if (v === 'pass' && vs !== 'pass') out.push(`It passes with stormy spells kept but not against simply shuffled days (p ${fmtP(r.shuf.p)}), so treat it with care.`);
+  else out.push(`The simpler shuffled-days benchmark agrees (p ${fmtP(r.shuf.p)}).`);
+  if (v === 'pass' && vc !== 'pass') out.push(`But the rule picked on the first ${y1} years did not clearly hold up on the next ${y2}, which suggests luck played a part.`);
+  if (v !== 'pass' && vc === 'pass') out.push(`The rule picked on the first ${y1} years did unusually well on the next ${y2}, but one good spell in one market is weak evidence on its own.`);
+  if (v === 'pass' && vc === 'pass') out.push(`And the rule picked on the first ${y1} years kept beating luck on the next ${y2}.`);
+  if (v === 'pass' && n < r.every.cols) out.push(`Keep in mind that this is one of many combinations you could pick. With all ${r.every.cols} rules, luck matches the best result on the ${short} ${fmtP(r.every.p)} of the time, which is the fairer test unless you chose these indicators before looking.`);
+  return out;
+}
+
+function sessionNote(r) {
+  if (!r.sess) return 'Try other combinations: NullBench keeps count of every rule you look at on each market and reports how often luck matches the best of all of them.';
+  const a = state.meta.alpha, v = core.verdict(r.main.p, r.main.se, a), vs = core.verdict(r.sess.p, r.sess.se, a);
+  return `This visit you have looked at ${r.tried} of the ${state.meta.rules.length} rules on the ${r.idx.say}, over ${r.looks} selections. Counting all of them, luck matches your best result ${fmtP(r.sess.p)} of the time` +
+    (v === 'pass' && vs !== 'pass' ? ', so this finding does not survive your own search.' : '.');
+}
+
+function niceStep(range, target) {
+  const raw = range / target, mag = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= raw);
+}
+
+function drawHist() {
+  const s = $('#hist'), W = s.clientWidth, H = s.clientHeight, r = state.res;
+  if (!W || !H) return;
+  if (!r) { s.innerHTML = ''; return; }
+  const luck = r.main.luck, real = r.main.real, bh = r.idx.buy_and_hold.full.sharpe, narrow = W < 520;
+  const m = { l: 8, r: 8, t: 48, b: 30 };
+  let lo = Math.min(real, bh), hi = Math.max(real, bh);
+  for (const v of luck) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const pad = (hi - lo || 1) * 0.04;
+  lo -= pad; hi += pad;
+  const nb = narrow ? 28 : 44, bw = (hi - lo) / nb, counts = new Array(nb).fill(0);
+  for (const v of luck) counts[Math.min(nb - 1, Math.floor((v - lo) / bw))]++;
+  const cmax = Math.max(...counts);
+  const x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r);
+  const y = c => H - m.b - c / cmax * (H - m.t - m.b);
+  let o = '';
+  counts.forEach((c, k) => {
+    if (!c) return;
+    const x0 = x(lo + k * bw), x1 = x(lo + (k + 1) * bw), hot = lo + (k + 0.5) * bw >= real;
+    o += `<rect x="${(x0 + 0.5).toFixed(1)}" y="${y(c).toFixed(1)}" width="${Math.max(0.6, x1 - x0 - 1).toFixed(1)}" height="${(H - m.b - y(c)).toFixed(1)}" fill="var(${hot ? '--hot' : '--cool'})"/>`;
+  });
+  o += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="var(--muted)"/>`;
+  const step = niceStep(hi - lo, narrow ? 4 : 8);
+  for (let k = Math.ceil(lo / step); k * step <= hi; k++) {
+    const xv = x(k * step);
+    o += `<line x1="${xv}" x2="${xv}" y1="${H - m.b}" y2="${H - m.b + 5}" stroke="var(--muted)"/><text x="${xv}" y="${H - 9}" text-anchor="middle">${fmt2(k * step)}</text>`;
+  }
+  const label = (xv, yv, text, cls) => {
+    const right = xv > W - 170;
+    return `<text class="${cls}" x="${right ? xv - 6 : xv + 6}" y="${yv}" text-anchor="${right ? 'end' : 'start'}">${esc(text)}</text>`;
+  };
+  const xb = x(bh), xr = x(real);
+  o += `<line x1="${xb}" x2="${xb}" y1="38" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  o += `<line x1="${xr}" x2="${xr}" y1="20" y2="${H - m.b}" stroke="var(--ink)" stroke-width="2"/>`;
+  o += label(xb, 38, `${narrow ? 'Holding' : 'Holding the index'} ${fmt2(bh)}`, '');
+  o += label(xr, 20, `${narrow ? 'Real' : 'Real market'} ${fmt2(real)}`, 'lab');
+  s.innerHTML = o;
+  s.setAttribute('aria-label', `Histogram of the best Sharpe ratio in ${luck.length} patternless markets. Real market ${fmt2(real)}; ${fmtP(r.main.p)} of patternless markets did at least as well.`);
+}
+
+function renderEmpty(msg) {
+  state.res = null;
+  $('#verdict').textContent = msg;
+  for (const id of ['#pbig', '#biglabel', '#pline', '#best']) $(id).innerHTML = '&nbsp;';
+  $('#charttitle').textContent = 'What luck produces';
+  $('#confirm').innerHTML = $('#explain').innerHTML = '';
+  $('#rules tbody').innerHTML = '';
+  $('#session').textContent = $('#rulesnote').textContent = '';
+  $('#minitext').textContent = msg;
+  drawHist();
+}
+
+function render(r) {
+  const M = state.meta, a = M.alpha, idx = r.idx, n = r.cols.length, rules = M.rules;
+  const v = core.verdict(r.main.p, r.main.se, a), vc = core.verdict(r.conf.p, r.conf.se, a);
+  const bh = idx.buy_and_hold;
+  $('#verdict').textContent = VERDICT[v];
+  $('#pbig').textContent = fmtP(r.main.p);
+  $('#biglabel').textContent = `of ${M.n_simulations.toLocaleString('en-GB')} patternless copies of the ${idx.say} did as well or better`;
+  $('#pline').textContent = `p = ${(r.main.p * 100).toFixed(1)}% ± ${(2 * r.main.se * 100).toFixed(1)} · stormy spells kept · best of ${n} rules`;
+  $('#best').textContent = `Best rule on the real ${idx.say}: “${rules[r.main.rule].label}”. Sharpe ${fmt2(r.main.real)}; holding the index ${fmt2(bh.full.sharpe)}.`;
+  $('#charttitle').textContent = CHART[v];
+  const ci = idx.rules[r.chosen].confirmation;
+  $('#confirm').innerHTML =
+    `<p>Picked using ${esc(fmtDate(idx.scored_from))} to ${esc(fmtDate(idx.confirmation_starts))} only: <strong>“${esc(rules[r.chosen].label)}”</strong>, Sharpe ${fmt2(r.chosenThen)} then, against ${fmt2(bh.in_sample.sharpe)} for holding the index.</p>` +
+    `<p>From then to ${esc(fmtDate(idx.last_day))} it scored <strong>${fmt2(r.conf.real)}</strong>, against ${fmt2(bh.confirmation.sharpe)} for holding the index. ` +
+    (ci.position_changes === 0 && ci.time_in_market === 0 ? 'It did not trade at all in these years.' : `It was in the market ${pct(ci.time_in_market)} of the time and traded ${ci.position_changes} times.`) + `</p>` +
+    `<p class="cv"><span class="tag ${vc}">${CONFIRMED[vc]}</span><span>Luck does this well ${fmtP(r.conf.p)} of the time (± ${(2 * r.conf.se * 100).toFixed(1)}).</span></p>`;
+  $('#explain').innerHTML = explain(r).map(t => `<p>${esc(t)}</p>`).join('');
+  $('#session').textContent = sessionNote(r);
+  $('#rulestitle').textContent = `Your ${n} rules on the ${idx.say}`;
+  const rows = r.alone.map(x => ({ ...x, f: idx.rules[x.c].full })).sort((p, q) => q.f.sharpe - p.f.sharpe || p.c - q.c);
+  $('#rules tbody').innerHTML = rows.map(x => `<tr class="${x.c === r.main.rule ? 'top' : ''}"><td data-l="Rule">${esc(rules[x.c].label)}</td><td class="n" data-l="Sharpe">${fmt2(x.f.sharpe)}</td><td class="n" data-l="Return a year">${signed(x.f.annual_return)}</td><td class="n" data-l="In the market">${pct(x.f.time_in_market)}</td><td class="n" data-l="Trades">${x.f.position_changes}</td><td class="n" data-l="p alone">${fmtP(x.p)}</td></tr>`).join('');
+  $('#rulesnote').textContent = `Holding the ${idx.say}: Sharpe ${fmt2(bh.full.sharpe)}, ${signed(bh.full.annual_return)} a year, largest fall ${pct(-bh.full.max_drawdown, 1)}. Trades count every move into or out of the index. "p alone" treats a rule as if it were the only one tested, so it is not adjusted for picking; the verdict above is.`;
+  $('#minitext').textContent = `${VERDICT[v]} · luck ${fmtP(r.main.p)} · ${n} rules`;
+  state.res = r;
+  drawHist();
+}
+
+async function update() {
+  const k = state.sel.size;
+  $('#status').textContent = k < 2 ? 'Pick at least two indicators.' : `${selectedCols().length} rules from ${k} indicators.`;
+  for (const b of document.querySelectorAll('#markets button')) b.setAttribute('aria-pressed', String(+b.dataset.i === state.market));
+  for (const c of document.querySelectorAll('#indicators input')) c.checked = state.sel.has(+c.dataset.k);
+  if (k < 2) return renderEmpty('Pick at least two indicators');
+  const want = state.market;
+  if (!state.data[want]) {
+    renderEmpty(`Loading the ${state.meta.indices[want].short}…`);
+    try { await loadMarket(want); } catch (e) { return renderEmpty('The data could not be loaded. Open the published site, or run run_site.bat on your computer.'); }
+    if (want !== state.market) return;
+  }
+  render(compute());
+}
+
+function setSel(names) {
+  state.sel = new Set(state.meta.indicators.map((d, k) => names.includes(d.name) ? k : -1).filter(k => k >= 0));
+  update();
+}
+
+function build() {
+  const M = state.meta;
+  $('#markets').innerHTML = M.indices.map((d, i) => `<button type="button" id="m-${i}" data-i="${i}" aria-pressed="false">${esc(d.short)}</button>`).join('');
+  $('#indicators').innerHTML = M.indicators.map((d, k) => `<label class="check" for="ind-${k}"><input type="checkbox" id="ind-${k}" data-k="${k}"><span>${esc(d.name)}</span><span class="n">${d.rules.length} rules</span></label>`).join('');
+  $('#markets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.market = +b.dataset.i; update(); } });
+  $('#indicators').addEventListener('change', e => { const k = +e.target.dataset.k; e.target.checked ? state.sel.add(k) : state.sel.delete(k); update(); });
+  $('#p-all').addEventListener('click', () => setSel(M.indicators.map(d => d.name)));
+  $('#p-trend').addEventListener('click', () => setSel(['SMA crossover', 'EMA crossover', 'MACD', 'Elder-Ray']));
+  $('#p-osc').addEventListener('click', () => setSel(['RSI', 'Stochastic RSI', 'Stochastic %K', 'Williams %R', 'Ultimate Oscillator', 'Bollinger Bands']));
+  $('#p-clear').addEventListener('click', () => setSel([]));
+  $('#minigo').addEventListener('click', () => $('#result').scrollIntoView({ behavior: 'smooth' }));
+  const c = M.calibration;
+  $('#calib').textContent = `Tested on made-up markets with no pattern, NullBench raised false alarms ${pct(c.no_pattern)} of the time. When those markets also had stormy spells, simply shuffling days raised false alarms ${pct(c.turbulent_vs_shuffle)} of the time (moving-average rules ${pct(c.turbulent_vs_shuffle_moving_averages)}); keeping the storms, as this site does, brought it to ${pct(c.turbulent_vs_turbulence)}. Ten years of data only reveal strong patterns: a pattern where each day's move partly reverses the next day (correlation −0.2) was caught ${pct(c.bounce_detection['-0.2'])} of the time. No evidence of an edge is not proof that none exists.`;
+  if (matchMedia('(min-width: 900px)').matches) $('#rulesbox').open = true;
+  if (REPO_URL) $('#repo').innerHTML = `Source code and full results: <a href="${esc(REPO_URL)}">${esc(REPO_URL.replace(/^https?:\/\//, ''))}</a>.`;
+}
+
+const ro = new ResizeObserver(() => drawHist());
+ro.observe($('#hist'));
+const io = new IntersectionObserver(([e]) => $('#mini').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0));
+io.observe($('#result'));
+
+fetch('data/meta.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(meta => { state.meta = meta; build(); setSel(['RSI', 'Ultimate Oscillator']); })
+  .catch(() => renderEmpty('The data could not be loaded. Open the published site, or run run_site.bat on your computer.'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1467 @@
+{
+  "index": "Dow Jones Industrial Average",
+  "ticker": "^DJI",
+  "first_day": "2016-11-28",
+  "scored_from": "2017-11-28",
+  "confirmation_starts": "2022-11-28",
+  "last_day": "2026-11-25",
+  "trading_days": 2513,
+  "buy_and_hold": {
+    "full": {
+      "annual_return": 0.08782004121730669,
+      "annual_volatility": 0.18581595206155396,
+      "sharpe": 0.5463613972863888,
+      "max_drawdown": -0.37086171368168463,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    },
+    "in_sample": {
+      "annual_return": 0.07824671550619389,
+      "annual_volatility": 0.21696493845957324,
+      "sharpe": 0.456386580729651,
+      "max_drawdown": -0.37086171368168463,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    },
+    "confirmation": {
+      "annual_return": 0.09994751271276692,
+      "annual_volatility": 0.13719635730834054,
+      "sharpe": 0.7628609188473211,
+      "max_drawdown": -0.16369224738644483,
+      "time_in_market": 1.0,
+      "position_changes": 0
+    }
+  },
+  "rules": {
+    "sma_10_100": {
+      "label": "In the market while SMA(10) is above SMA(100)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.027527221189549866,
+        "annual_volatility": 0.11292938761229498,
+        "sharpe": 0.2971762570920362,
+        "max_drawdown": -0.2529413325559111,
+        "time_in_market": 0.7063246351172048,
+        "position_changes": 43
+      },
+      "in_sample": {
+        "annual_return": 0.011227835312590306,
+        "annual_volatility": 0.12081642730511374,
+        "sharpe": 0.15322033392104442,
+        "max_drawdown": -0.2529413325559111,
+        "time_in_market": 0.6565977742448331,
+        "position_changes": 24
+      },
+      "confirmation": {
+        "annual_return": 0.04834242531331556,
+        "annual_volatility": 0.10222767866001858,
+        "sharpe": 0.5129158468348989,
+        "max_drawdown": -0.10427245569677845,
+        "time_in_market": 0.7686939182452642,
+        "position_changes": 19
+      }
+    },
+    "sma_10_200": {
+      "label": "In the market while SMA(10) is above SMA(200)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.04206536897321689,
+        "annual_volatility": 0.12320008865336124,
+        "sharpe": 0.396263756212753,
+        "max_drawdown": -0.19387840920538113,
+        "time_in_market": 0.7969924812030075,
+        "position_changes": 25
+      },
+      "in_sample": {
+        "annual_return": 0.031782665869967364,
+        "annual_volatility": 0.12869685860702199,
+        "sharpe": 0.30778814567632073,
+        "max_drawdown": -0.19387840920538113,
+        "time_in_market": 0.7241653418124007,
+        "position_changes": 16
+      },
+      "confirmation": {
+        "annual_return": 0.055107309835768614,
+        "annual_volatility": 0.11599769259856946,
+        "sharpe": 0.5204345023262327,
+        "max_drawdown": -0.11411027159525966,
+        "time_in_market": 0.8883349950149552,
+        "position_changes": 9
+      }
+    },
+    "sma_20_100": {
+      "label": "In the market while SMA(20) is above SMA(100)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.017520147151648624,
+        "annual_volatility": 0.11942503538809955,
+        "sharpe": 0.20536450836658451,
+        "max_drawdown": -0.2598681992126026,
+        "time_in_market": 0.718266253869969,
+        "position_changes": 35
+      },
+      "in_sample": {
+        "annual_return": 0.01383019354474535,
+        "annual_volatility": 0.12999452094863384,
+        "sharpe": 0.17099696501468786,
+        "max_drawdown": -0.2598681992126026,
+        "time_in_market": 0.670906200317965,
+        "position_changes": 18
+      },
+      "confirmation": {
+        "annual_return": 0.02216721607912775,
+        "annual_volatility": 0.10473480228062278,
+        "sharpe": 0.2616765394409406,
+        "max_drawdown": -0.11779963672230831,
+        "time_in_market": 0.7776669990029911,
+        "position_changes": 17
+      }
+    },
+    "sma_20_200": {
+      "label": "In the market while SMA(20) is above SMA(200)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.05240439615793924,
+        "annual_volatility": 0.1288404344307659,
+        "sharpe": 0.4611643371096501,
+        "max_drawdown": -0.21191650331036294,
+        "time_in_market": 0.8084918177797434,
+        "position_changes": 12
+      },
+      "in_sample": {
+        "annual_return": 0.04690306231063257,
+        "annual_volatility": 0.13731717477124944,
+        "sharpe": 0.4029280743644617,
+        "max_drawdown": -0.21191650331036294,
+        "time_in_market": 0.7344992050874404,
+        "position_changes": 6
+      },
+      "confirmation": {
+        "annual_return": 0.05934525996083262,
+        "annual_volatility": 0.11741344909338672,
+        "sharpe": 0.5497114732389122,
+        "max_drawdown": -0.11411027159525977,
+        "time_in_market": 0.901296111665005,
+        "position_changes": 6
+      }
+    },
+    "sma_50_100": {
+      "label": "In the market while SMA(50) is above SMA(100)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.011182000156956695,
+        "annual_volatility": 0.1405616638169858,
+        "sharpe": 0.15035329311805376,
+        "max_drawdown": -0.33691909661242614,
+        "time_in_market": 0.7288810260946483,
+        "position_changes": 27
+      },
+      "in_sample": {
+        "annual_return": -0.01188491764511479,
+        "annual_volatility": 0.16385793444047966,
+        "sharpe": 0.01042056952149255,
+        "max_drawdown": -0.33691909661242614,
+        "time_in_market": 0.7074721780604134,
+        "position_changes": 15
+      },
+      "confirmation": {
+        "annual_return": 0.040876126929919376,
+        "annual_volatility": 0.10429002760361451,
+        "sharpe": 0.4362760799203908,
+        "max_drawdown": -0.10005351737415558,
+        "time_in_market": 0.7557328015952144,
+        "position_changes": 12
+      }
+    },
+    "sma_50_200": {
+      "label": "In the market while SMA(50) is above SMA(200)",
+      "indicator": "SMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.009199255966980013,
+        "annual_volatility": 0.15312117219620586,
+        "sharpe": 0.13723901152812237,
+        "max_drawdown": -0.3970414073769172,
+        "time_in_market": 0.8182220256523662,
+        "position_changes": 10
+      },
+      "in_sample": {
+        "annual_return": -0.03333998243926328,
+        "annual_volatility": 0.16879947476047602,
+        "sharpe": -0.11497005896190388,
+        "max_drawdown": -0.3970414073769172,
+        "time_in_market": 0.7321144674085851,
+        "position_changes": 5
+      },
+      "confirmation": {
+        "annual_return": 0.0652097416563564,
+        "annual_volatility": 0.13084156241445913,
+        "sharpe": 0.5480814171338803,
+        "max_drawdown": -0.16369224738644483,
+        "time_in_market": 0.9262213359920239,
+        "position_changes": 5
+      }
+    },
+    "ema_12_50": {
+      "label": "In the market while EMA(12) is above EMA(50)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.04414965311747099,
+        "annual_volatility": 0.11221551550278389,
+        "sharpe": 0.44135067910120174,
+        "max_drawdown": -0.16837379775186545,
+        "time_in_market": 0.709420610349403,
+        "position_changes": 55
+      },
+      "in_sample": {
+        "annual_return": 0.0389366935329758,
+        "annual_volatility": 0.11862092368759733,
+        "sharpe": 0.38169155738166155,
+        "max_drawdown": -0.16837379775186545,
+        "time_in_market": 0.6621621621621622,
+        "position_changes": 30
+      },
+      "confirmation": {
+        "annual_return": 0.05072493388849697,
+        "annual_volatility": 0.10368121248670162,
+        "sharpe": 0.5290894688412602,
+        "max_drawdown": -0.1264773194688148,
+        "time_in_market": 0.7686939182452642,
+        "position_changes": 25
+      }
+    },
+    "ema_12_100": {
+      "label": "In the market while EMA(12) is above EMA(100)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.03554636008299039,
+        "annual_volatility": 0.11969306548732972,
+        "sharpe": 0.3519241280105453,
+        "max_drawdown": -0.26427452506268856,
+        "time_in_market": 0.7664750110570544,
+        "position_changes": 35
+      },
+      "in_sample": {
+        "annual_return": 0.02062215876708251,
+        "annual_volatility": 0.12631210614658708,
+        "sharpe": 0.225150560689809,
+        "max_drawdown": -0.26427452506268856,
+        "time_in_market": 0.7019077901430842,
+        "position_changes": 22
+      },
+      "confirmation": {
+        "annual_return": 0.05457373921988529,
+        "annual_volatility": 0.1108869436818264,
+        "sharpe": 0.5346472944960763,
+        "max_drawdown": -0.09658082514442756,
+        "time_in_market": 0.847457627118644,
+        "position_changes": 13
+      }
+    },
+    "ema_12_200": {
+      "label": "In the market while EMA(12) is above EMA(200)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.03220761861491761,
+        "annual_volatility": 0.12914922121041247,
+        "sharpe": 0.3102903604319612,
+        "max_drawdown": -0.25265763463454294,
+        "time_in_market": 0.843874391862008,
+        "position_changes": 23
+      },
+      "in_sample": {
+        "annual_return": 0.017461921075844877,
+        "annual_volatility": 0.13691108016303452,
+        "sharpe": 0.19528286005837045,
+        "max_drawdown": -0.20512652266636733,
+        "time_in_market": 0.7909379968203497,
+        "position_changes": 14
+      },
+      "confirmation": {
+        "annual_return": 0.05100470007362845,
+        "annual_volatility": 0.11875812434692085,
+        "sharpe": 0.478299795144518,
+        "max_drawdown": -0.12236491041768416,
+        "time_in_market": 0.9102691924227319,
+        "position_changes": 9
+      }
+    },
+    "ema_26_50": {
+      "label": "In the market while EMA(26) is above EMA(50)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.03641951848392244,
+        "annual_volatility": 0.11499563875373953,
+        "sharpe": 0.36884052694966224,
+        "max_drawdown": -0.20284291978249314,
+        "time_in_market": 0.7231313578062805,
+        "position_changes": 39
+      },
+      "in_sample": {
+        "annual_return": 0.02912277571173072,
+        "annual_volatility": 0.12332731489914327,
+        "sharpe": 0.29483981060741826,
+        "max_drawdown": -0.20284291978249314,
+        "time_in_market": 0.6748807631160573,
+        "position_changes": 20
+      },
+      "confirmation": {
+        "annual_return": 0.04564454675806884,
+        "annual_volatility": 0.10366208772949309,
+        "sharpe": 0.48240648763589655,
+        "max_drawdown": -0.09997703884566067,
+        "time_in_market": 0.7836490528414756,
+        "position_changes": 19
+      }
+    },
+    "ema_26_100": {
+      "label": "In the market while EMA(26) is above EMA(100)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.020872492145844523,
+        "annual_volatility": 0.12228115550678935,
+        "sharpe": 0.23031358106917071,
+        "max_drawdown": -0.27499113004044984,
+        "time_in_market": 0.7863777089783281,
+        "position_changes": 29
+      },
+      "in_sample": {
+        "annual_return": 0.010513528187539256,
+        "annual_volatility": 0.12972722971142384,
+        "sharpe": 0.1458554627722528,
+        "max_drawdown": -0.27499113004044984,
+        "time_in_market": 0.7257551669316376,
+        "position_changes": 20
+      },
+      "confirmation": {
+        "annual_return": 0.03401534162549469,
+        "annual_volatility": 0.11230594793415614,
+        "sharpe": 0.35398082592819796,
+        "max_drawdown": -0.10674967487631726,
+        "time_in_market": 0.8624127617148555,
+        "position_changes": 9
+      }
+    },
+    "ema_26_200": {
+      "label": "In the market while EMA(26) is above EMA(200)",
+      "indicator": "EMA crossover",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.04539990537921579,
+        "annual_volatility": 0.13247605880533855,
+        "sharpe": 0.40168082048690895,
+        "max_drawdown": -0.20886120742975656,
+        "time_in_market": 0.8403361344537815,
+        "position_changes": 14
+      },
+      "in_sample": {
+        "annual_return": 0.04549045653314043,
+        "annual_volatility": 0.13907868864318915,
+        "sharpe": 0.38977421398998413,
+        "max_drawdown": -0.19289768160196785,
+        "time_in_market": 0.7694753577106518,
+        "position_changes": 8
+      },
+      "confirmation": {
+        "annual_return": 0.0452863438324802,
+        "annual_volatility": 0.12376646660043245,
+        "sharpe": 0.4198522351706917,
+        "max_drawdown": -0.15830976215034254,
+        "time_in_market": 0.9292123629112662,
+        "position_changes": 6
+      }
+    },
+    "macd_12_26_9": {
+      "label": "In the market while MACD(12,26) is above its 9-day signal line",
+      "indicator": "MACD",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.04452686485362434,
+        "annual_volatility": 0.1048054509344292,
+        "sharpe": 0.4680841576994029,
+        "max_drawdown": -0.16113399075078794,
+        "time_in_market": 0.5117204776647502,
+        "position_changes": 194
+      },
+      "in_sample": {
+        "annual_return": 0.07961427239002816,
+        "annual_volatility": 0.12020826015143074,
+        "sharpe": 0.6973704331156284,
+        "max_drawdown": -0.16113399075078794,
+        "time_in_market": 0.5405405405405406,
+        "position_changes": 99
+      },
+      "confirmation": {
+        "annual_return": 0.002126530493068879,
+        "annual_volatility": 0.08144750772898128,
+        "sharpe": 0.0668594868314308,
+        "max_drawdown": -0.11158017648087704,
+        "time_in_market": 0.47557328015952144,
+        "position_changes": 95
+      }
+    },
+    "macd_8_17_9": {
+      "label": "In the market while MACD(8,17) is above its 9-day signal line",
+      "indicator": "MACD",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.04354856296350751,
+        "annual_volatility": 0.10768061088348531,
+        "sharpe": 0.44969940043913403,
+        "max_drawdown": -0.19669214137714863,
+        "time_in_market": 0.4900486510393631,
+        "position_changes": 222
+      },
+      "in_sample": {
+        "annual_return": 0.05807540708041126,
+        "annual_volatility": 0.12466571351697975,
+        "sharpe": 0.5150854972804428,
+        "max_drawdown": -0.19669214137714863,
+        "time_in_market": 0.5135135135135135,
+        "position_changes": 126
+      },
+      "confirmation": {
+        "annual_return": 0.025610076554808847,
+        "annual_volatility": 0.08156671979111235,
+        "sharpe": 0.350878490076222,
+        "max_drawdown": -0.11421711516085054,
+        "time_in_market": 0.46061814556331004,
+        "position_changes": 96
+      }
+    },
+    "macd_5_35_5": {
+      "label": "In the market while MACD(5,35) is above its 5-day signal line",
+      "indicator": "MACD",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.0653783440414093,
+        "annual_volatility": 0.1094274413063619,
+        "sharpe": 0.6334726226590884,
+        "max_drawdown": -0.129756989337374,
+        "time_in_market": 0.5046439628482973,
+        "position_changes": 310
+      },
+      "in_sample": {
+        "annual_return": 0.10799032616447302,
+        "annual_volatility": 0.12640952763008212,
+        "sharpe": 0.8744578108952938,
+        "max_drawdown": -0.129756989337374,
+        "time_in_market": 0.5238473767885533,
+        "position_changes": 162
+      },
+      "confirmation": {
+        "annual_return": 0.014241939091872657,
+        "annual_volatility": 0.083324615045513,
+        "sharpe": 0.21144996385017611,
+        "max_drawdown": -0.11400950768034313,
+        "time_in_market": 0.48055832502492524,
+        "position_changes": 148
+      }
+    },
+    "rsi_9_30_50": {
+      "label": "RSI(9): buy below 30, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.01728745240521068,
+        "annual_volatility": 0.1269340927950514,
+        "sharpe": 0.19893597947907843,
+        "max_drawdown": -0.34302163635395855,
+        "time_in_market": 0.15745245466607696,
+        "position_changes": 71
+      },
+      "in_sample": {
+        "annual_return": 0.009912040040446213,
+        "annual_volatility": 0.15589995368242598,
+        "sharpe": 0.14195666676702337,
+        "max_drawdown": -0.34302163635395855,
+        "time_in_market": 0.16534181240063592,
+        "position_changes": 42
+      },
+      "confirmation": {
+        "annual_return": 0.026614161146960802,
+        "annual_volatility": 0.0764903737675989,
+        "sharpe": 0.3813013378806144,
+        "max_drawdown": -0.08158280708974397,
+        "time_in_market": 0.14755732801595214,
+        "position_changes": 29
+      }
+    },
+    "rsi_9_30_70": {
+      "label": "RSI(9): buy below 30, sell above 70",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.046873902877060836,
+        "annual_volatility": 0.15621475981145252,
+        "sharpe": 0.371690070027567,
+        "max_drawdown": -0.3354040941565838,
+        "time_in_market": 0.4042459088898717,
+        "position_changes": 43
+      },
+      "in_sample": {
+        "annual_return": 0.020295307000168572,
+        "annual_volatility": 0.1931846473765049,
+        "sharpe": 0.20111776771562484,
+        "max_drawdown": -0.3354040941565838,
+        "time_in_market": 0.5007949125596184,
+        "position_changes": 22
+      },
+      "confirmation": {
+        "annual_return": 0.08119070476264945,
+        "annual_volatility": 0.09065692572943314,
+        "sharpe": 0.9062533029086793,
+        "max_drawdown": -0.12465531490514015,
+        "time_in_market": 0.2831505483549352,
+        "position_changes": 21
+      }
+    },
+    "rsi_9_20_50": {
+      "label": "RSI(9): buy below 20, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.013335114470278464,
+        "annual_volatility": 0.11058454360501677,
+        "sharpe": 0.17549197177763895,
+        "max_drawdown": -0.3187238844064081,
+        "time_in_market": 0.05263157894736842,
+        "position_changes": 23
+      },
+      "in_sample": {
+        "annual_return": -0.005572988955267699,
+        "annual_volatility": 0.1393252504059694,
+        "sharpe": 0.030338258622139205,
+        "max_drawdown": -0.3187238844064081,
+        "time_in_market": 0.05802861685214626,
+        "position_changes": 14
+      },
+      "confirmation": {
+        "annual_return": 0.037559423041350515,
+        "annual_volatility": 0.05681611278636928,
+        "sharpe": 0.6766705186904263,
+        "max_drawdown": -0.06003772884435321,
+        "time_in_market": 0.045862412761714856,
+        "position_changes": 9
+      }
+    },
+    "rsi_14_30_50": {
+      "label": "RSI(14): buy below 30, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.028213979052604143,
+        "annual_volatility": 0.12602972198880816,
+        "sharpe": 0.2841110207262468,
+        "max_drawdown": -0.3145752477030027,
+        "time_in_market": 0.10437859354268023,
+        "position_changes": 33
+      },
+      "in_sample": {
+        "annual_return": 0.026600342022001566,
+        "annual_volatility": 0.15606037334266376,
+        "sharpe": 0.2468141376864116,
+        "max_drawdown": -0.3145752477030027,
+        "time_in_market": 0.11764705882352941,
+        "position_changes": 22
+      },
+      "confirmation": {
+        "annual_return": 0.030241448845229613,
+        "annual_volatility": 0.0726087352234166,
+        "sharpe": 0.4463044517292357,
+        "max_drawdown": -0.11604133034341102,
+        "time_in_market": 0.08773678963110668,
+        "position_changes": 11
+      }
+    },
+    "rsi_14_30_70": {
+      "label": "RSI(14): buy below 30, sell above 70",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.07564680407970337,
+        "annual_volatility": 0.15338008448461857,
+        "sharpe": 0.5524639201255916,
+        "max_drawdown": -0.3138219737850214,
+        "time_in_market": 0.4192835028748341,
+        "position_changes": 23
+      },
+      "in_sample": {
+        "annual_return": 0.09088490832668716,
+        "annual_volatility": 0.19067970319448618,
+        "sharpe": 0.5520945775469295,
+        "max_drawdown": -0.3138219737850214,
+        "time_in_market": 0.5731319554848967,
+        "position_changes": 16
+      },
+      "confirmation": {
+        "annual_return": 0.056835155392138015,
+        "annual_volatility": 0.08628403180232476,
+        "sharpe": 0.6835518592636404,
+        "max_drawdown": -0.1612343094766302,
+        "time_in_market": 0.226321036889332,
+        "position_changes": 7
+      }
+    },
+    "rsi_14_20_50": {
+      "label": "RSI(14): buy below 20, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": -0.0106310341629956,
+        "annual_volatility": 0.10271176602189601,
+        "sharpe": -0.052197904535305865,
+        "max_drawdown": -0.3137194567863355,
+        "time_in_market": 0.012826183104820876,
+        "position_changes": 2
+      },
+      "in_sample": {
+        "annual_return": -0.019026093696738244,
+        "annual_volatility": 0.13772250219429294,
+        "sharpe": -0.0699661991658422,
+        "max_drawdown": -0.3137194567863355,
+        "time_in_market": 0.023052464228934817,
+        "position_changes": 2
+      },
+      "confirmation": {
+        "annual_return": 0.0,
+        "annual_volatility": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown": 0.0,
+        "time_in_market": 0.0,
+        "position_changes": 0
+      }
+    },
+    "rsi_21_30_50": {
+      "label": "RSI(21): buy below 30, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.007724988296892832,
+        "annual_volatility": 0.1111833126736193,
+        "sharpe": 0.12507792804488585,
+        "max_drawdown": -0.3137194567863355,
+        "time_in_market": 0.0291906236178682,
+        "position_changes": 6
+      },
+      "in_sample": {
+        "annual_return": -0.001082984209089588,
+        "annual_volatility": 0.14247127118201122,
+        "sharpe": 0.06419813211942219,
+        "max_drawdown": -0.3137194567863355,
+        "time_in_market": 0.037360890302066775,
+        "position_changes": 4
+      },
+      "confirmation": {
+        "annual_return": 0.018882150041254153,
+        "annual_volatility": 0.04917063910641422,
+        "sharpe": 0.4042449955969221,
+        "max_drawdown": -0.06003772884435299,
+        "time_in_market": 0.018943170488534396,
+        "position_changes": 2
+      }
+    },
+    "rsi_21_30_70": {
+      "label": "RSI(21): buy below 30, sell above 70",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.07987830628884551,
+        "annual_volatility": 0.14792235218854285,
+        "sharpe": 0.5938766275134246,
+        "max_drawdown": -0.37086171368168486,
+        "time_in_market": 0.4400707651481645,
+        "position_changes": 3
+      },
+      "in_sample": {
+        "annual_return": 0.08780969785968007,
+        "annual_volatility": 0.17860426073639707,
+        "sharpe": 0.5612630819176718,
+        "max_drawdown": -0.37086171368168486,
+        "time_in_market": 0.4626391096979332,
+        "position_changes": 2
+      },
+      "confirmation": {
+        "annual_return": 0.07001216005122957,
+        "annual_volatility": 0.09660779528755373,
+        "sharpe": 0.748383324685974,
+        "max_drawdown": -0.11411027159525955,
+        "time_in_market": 0.4117647058823529,
+        "position_changes": 1
+      }
+    },
+    "rsi_21_20_50": {
+      "label": "RSI(21): buy below 20, sell above 50",
+      "indicator": "RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.0,
+        "annual_volatility": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown": 0.0,
+        "time_in_market": 0.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": 0.0,
+        "annual_volatility": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown": 0.0,
+        "time_in_market": 0.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.0,
+        "annual_volatility": 0.0,
+        "sharpe": 0.0,
+        "max_drawdown": 0.0,
+        "time_in_market": 0.0,
+        "position_changes": 0
+      }
+    },
+    "stochrsi_10_50": {
+      "label": "Stochastic RSI(14): buy below 0.1, sell above 0.5",
+      "indicator": "Stochastic RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.033817281714499936,
+        "annual_volatility": 0.10141320537327875,
+        "sharpe": 0.37852363718899773,
+        "max_drawdown": -0.10566601437306822,
+        "time_in_market": 0.2516585581601061,
+        "position_changes": 127
+      },
+      "in_sample": {
+        "annual_return": 0.01702278080379971,
+        "annual_volatility": 0.10947368244055268,
+        "sharpe": 0.2089577945767645,
+        "max_drawdown": -0.10566601437306822,
+        "time_in_market": 0.22972972972972974,
+        "position_changes": 67
+      },
+      "confirmation": {
+        "annual_return": 0.05527417827542047,
+        "annual_volatility": 0.09033136094483174,
+        "sharpe": 0.6403414976521755,
+        "max_drawdown": -0.09762315667256671,
+        "time_in_market": 0.27916251246261214,
+        "position_changes": 60
+      }
+    },
+    "stochrsi_10_80": {
+      "label": "Stochastic RSI(14): buy below 0.1, sell above 0.8",
+      "indicator": "Stochastic RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.033226872176035815,
+        "annual_volatility": 0.14359243892761916,
+        "sharpe": 0.2998489726069971,
+        "max_drawdown": -0.31382197378502186,
+        "time_in_market": 0.3560371517027864,
+        "position_changes": 112
+      },
+      "in_sample": {
+        "annual_return": 0.007979551563984222,
+        "annual_volatility": 0.1714377382188326,
+        "sharpe": 0.13284181095156639,
+        "max_drawdown": -0.31382197378502186,
+        "time_in_market": 0.3251192368839428,
+        "position_changes": 61
+      },
+      "confirmation": {
+        "annual_return": 0.06578887278869772,
+        "annual_volatility": 0.0981336517331803,
+        "sharpe": 0.6979707431634039,
+        "max_drawdown": -0.1029603172410205,
+        "time_in_market": 0.3948155533399801,
+        "position_changes": 51
+      }
+    },
+    "stochrsi_20_50": {
+      "label": "Stochastic RSI(14): buy below 0.2, sell above 0.5",
+      "indicator": "Stochastic RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.03789118315996176,
+        "annual_volatility": 0.10751765773048576,
+        "sharpe": 0.39956432598212294,
+        "max_drawdown": -0.11053578451803603,
+        "time_in_market": 0.3339230429013711,
+        "position_changes": 167
+      },
+      "in_sample": {
+        "annual_return": 0.02439196476003125,
+        "annual_volatility": 0.11633925227356905,
+        "sharpe": 0.26537200662748517,
+        "max_drawdown": -0.10026046357078677,
+        "time_in_market": 0.30604133545310014,
+        "position_changes": 87
+      },
+      "confirmation": {
+        "annual_return": 0.05507416464019088,
+        "annual_volatility": 0.09535515477205725,
+        "sharpe": 0.609513312330678,
+        "max_drawdown": -0.1105357845180367,
+        "time_in_market": 0.36889332003988035,
+        "position_changes": 80
+      }
+    },
+    "stochrsi_20_80": {
+      "label": "Stochastic RSI(14): buy below 0.2, sell above 0.8",
+      "indicator": "Stochastic RSI",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.03413098265298764,
+        "annual_volatility": 0.1486910737208813,
+        "sharpe": 0.30047602136127494,
+        "max_drawdown": -0.31382197378502175,
+        "time_in_market": 0.46041574524546663,
+        "position_changes": 134
+      },
+      "in_sample": {
+        "annual_return": 0.011657132381543756,
+        "annual_volatility": 0.17606921368961628,
+        "sharpe": 0.15461939208889708,
+        "max_drawdown": -0.31382197378502175,
+        "time_in_market": 0.41414944356120825,
+        "position_changes": 73
+      },
+      "confirmation": {
+        "annual_return": 0.06302562955032931,
+        "annual_volatility": 0.10475486567318418,
+        "sharpe": 0.635484045598602,
+        "max_drawdown": -0.10674512551382132,
+        "time_in_market": 0.518444666001994,
+        "position_changes": 61
+      }
+    },
+    "stoch_9_50": {
+      "label": "Stochastic %K(9): buy below 20, sell above 50",
+      "indicator": "Stochastic %K",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.004390788478438212,
+        "annual_volatility": 0.13026287796222463,
+        "sharpe": 0.09916180487582073,
+        "max_drawdown": -0.33756821254052827,
+        "time_in_market": 0.2043343653250774,
+        "position_changes": 101
+      },
+      "in_sample": {
+        "annual_return": -0.02673051012043426,
+        "annual_volatility": 0.15984318955126453,
+        "sharpe": -0.08881550402948092,
+        "max_drawdown": -0.33756821254052827,
+        "time_in_market": 0.20270270270270271,
+        "position_changes": 54
+      },
+      "confirmation": {
+        "annual_return": 0.04483486905952416,
+        "annual_volatility": 0.07881479167475954,
+        "sharpe": 0.5953712352308644,
+        "max_drawdown": -0.08186626546267528,
+        "time_in_market": 0.20638085742771686,
+        "position_changes": 47
+      }
+    },
+    "stoch_9_80": {
+      "label": "Stochastic %K(9): buy below 20, sell above 80",
+      "indicator": "Stochastic %K",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.018946705012806486,
+        "annual_volatility": 0.14169908441274726,
+        "sharpe": 0.20371455473749417,
+        "max_drawdown": -0.3138219737850214,
+        "time_in_market": 0.2932330827067669,
+        "position_changes": 91
+      },
+      "in_sample": {
+        "annual_return": -0.012658699633834591,
+        "annual_volatility": 0.17096147487197424,
+        "sharpe": 0.01171972504854162,
+        "max_drawdown": -0.3138219737850214,
+        "time_in_market": 0.2766295707472178,
+        "position_changes": 50
+      },
+      "confirmation": {
+        "annual_return": 0.06002146525400631,
+        "annual_volatility": 0.09280615033050499,
+        "sharpe": 0.6740735448713092,
+        "max_drawdown": -0.07890265531599117,
+        "time_in_market": 0.3140578265204387,
+        "position_changes": 41
+      }
+    },
+    "stoch_14_50": {
+      "label": "Stochastic %K(14): buy below 20, sell above 50",
+      "indicator": "Stochastic %K",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.014123737532092395,
+        "annual_volatility": 0.13201501244687988,
+        "sharpe": 0.1726450508130557,
+        "max_drawdown": -0.340786588429451,
+        "time_in_market": 0.21229544449358692,
+        "position_changes": 81
+      },
+      "in_sample": {
+        "annual_return": -0.006280038958992318,
+        "annual_volatility": 0.16204752634418532,
+        "sharpe": 0.042909876457961724,
+        "max_drawdown": -0.340786588429451,
+        "time_in_market": 0.20985691573926868,
+        "position_changes": 44
+      },
+      "confirmation": {
+        "annual_return": 0.040308193336756615,
+        "annual_volatility": 0.07977205442590234,
+        "sharpe": 0.5347326738859464,
+        "max_drawdown": -0.07577067371089341,
+        "time_in_market": 0.21535393818544366,
+        "position_changes": 37
+      }
+    },
+    "stoch_14_80": {
+      "label": "Stochastic %K(14): buy below 20, sell above 80",
+      "indicator": "Stochastic %K",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.03809664302658633,
+        "annual_volatility": 0.14405489468788982,
+        "sharpe": 0.3318626572400723,
+        "max_drawdown": -0.34762820862924193,
+        "time_in_market": 0.2936753648827952,
+        "position_changes": 73
+      },
+      "in_sample": {
+        "annual_return": 0.0178594306261326,
+        "annual_volatility": 0.1758515427321897,
+        "sharpe": 0.1891595252426936,
+        "max_drawdown": -0.34762820862924193,
+        "time_in_market": 0.29252782193958665,
+        "position_changes": 40
+      },
+      "confirmation": {
+        "annual_return": 0.06404866865232717,
+        "annual_volatility": 0.08949594979588033,
+        "sharpe": 0.7379788479500371,
+        "max_drawdown": -0.06960296507375596,
+        "time_in_market": 0.2951146560319043,
+        "position_changes": 33
+      }
+    },
+    "willr_10_50": {
+      "label": "Williams %R(10): buy below -80, sell above -50",
+      "indicator": "Williams %R",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.021250902262762272,
+        "annual_volatility": 0.13365635928387715,
+        "sharpe": 0.22455348359252458,
+        "max_drawdown": -0.30710644298502787,
+        "time_in_market": 0.26271561256081377,
+        "position_changes": 195
+      },
+      "in_sample": {
+        "annual_return": -0.02449973187735477,
+        "annual_volatility": 0.15978016806376802,
+        "sharpe": -0.07463316474351742,
+        "max_drawdown": -0.30710644298502787,
+        "time_in_market": 0.2503974562798092,
+        "position_changes": 94
+      },
+      "confirmation": {
+        "annual_return": 0.08167831157334726,
+        "annual_volatility": 0.09080513049850598,
+        "sharpe": 0.9097842760221079,
+        "max_drawdown": -0.11769195853423298,
+        "time_in_market": 0.2781655034895314,
+        "position_changes": 101
+      }
+    },
+    "willr_10_20": {
+      "label": "Williams %R(10): buy below -80, sell above -20",
+      "indicator": "Williams %R",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.02808356266038259,
+        "annual_volatility": 0.14945177273858415,
+        "sharpe": 0.2605004508308686,
+        "max_drawdown": -0.367026128557166,
+        "time_in_market": 0.372843874391862,
+        "position_changes": 157
+      },
+      "in_sample": {
+        "annual_return": -0.0026652400682568578,
+        "annual_volatility": 0.17634679720398205,
+        "sharpe": 0.07379200994935534,
+        "max_drawdown": -0.367026128557166,
+        "time_in_market": 0.34737678855325915,
+        "position_changes": 80
+      },
+      "confirmation": {
+        "annual_return": 0.06799352448820062,
+        "annual_volatility": 0.10657521334365784,
+        "sharpe": 0.6703356840720716,
+        "max_drawdown": -0.1380591175866196,
+        "time_in_market": 0.4047856430707876,
+        "position_changes": 77
+      }
+    },
+    "willr_14_50": {
+      "label": "Williams %R(14): buy below -80, sell above -50",
+      "indicator": "Williams %R",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.0018334277666109955,
+        "annual_volatility": 0.13718715387916663,
+        "sharpe": 0.08237137640502377,
+        "max_drawdown": -0.3920747020152874,
+        "time_in_market": 0.24546660769570985,
+        "position_changes": 139
+      },
+      "in_sample": {
+        "annual_return": -0.024585543243316854,
+        "annual_volatility": 0.16499650801316415,
+        "sharpe": -0.067610915440216,
+        "max_drawdown": -0.3920747020152874,
+        "time_in_market": 0.23052464228934816,
+        "position_changes": 72
+      },
+      "confirmation": {
+        "annual_return": 0.03598295727428913,
+        "annual_volatility": 0.09105645840047369,
+        "sharpe": 0.433415398343637,
+        "max_drawdown": -0.11873107583949627,
+        "time_in_market": 0.2642073778664008,
+        "position_changes": 67
+      }
+    },
+    "willr_14_20": {
+      "label": "Williams %R(14): buy below -80, sell above -20",
+      "indicator": "Williams %R",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.036200325291694035,
+        "annual_volatility": 0.15190070824100307,
+        "sharpe": 0.3103910809592454,
+        "max_drawdown": -0.33846072644856917,
+        "time_in_market": 0.3560371517027864,
+        "position_changes": 121
+      },
+      "in_sample": {
+        "annual_return": 0.019037350799274044,
+        "annual_volatility": 0.1821786049584033,
+        "sharpe": 0.19518572506529103,
+        "max_drawdown": -0.33846072644856917,
+        "time_in_market": 0.3465818759936407,
+        "position_changes": 64
+      },
+      "confirmation": {
+        "annual_return": 0.0581359925904088,
+        "annual_volatility": 0.102009279095089,
+        "sharpe": 0.6047017290612107,
+        "max_drawdown": -0.10609232910084887,
+        "time_in_market": 0.3678963110667996,
+        "position_changes": 57
+      }
+    },
+    "uo_30_50": {
+      "label": "Ultimate Oscillator(7,14,28): buy below 30, sell above 50",
+      "indicator": "Ultimate Oscillator",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": -0.0005483831368695569,
+        "annual_volatility": 0.1002816178925912,
+        "sharpe": 0.04538159026965666,
+        "max_drawdown": -0.3137194567863353,
+        "time_in_market": 0.039805395842547546,
+        "position_changes": 21
+      },
+      "in_sample": {
+        "annual_return": -0.014780316722788234,
+        "annual_volatility": 0.13177179915090678,
+        "sharpe": -0.0461564332988648,
+        "max_drawdown": -0.3137194567863353,
+        "time_in_market": 0.03815580286168521,
+        "position_changes": 12
+      },
+      "confirmation": {
+        "annual_return": 0.017592825918551602,
+        "annual_volatility": 0.029968259033892636,
+        "sharpe": 0.5968753151756306,
+        "max_drawdown": -0.03473461942837208,
+        "time_in_market": 0.04187437686939183,
+        "position_changes": 9
+      }
+    },
+    "uo_30_70": {
+      "label": "Ultimate Oscillator(7,14,28): buy below 30, sell above 70",
+      "indicator": "Ultimate Oscillator",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.028202448063747942,
+        "annual_volatility": 0.13744177290783785,
+        "sharpe": 0.2714356173287222,
+        "max_drawdown": -0.3137194567863354,
+        "time_in_market": 0.2529854046881911,
+        "position_changes": 17
+      },
+      "in_sample": {
+        "annual_return": 0.027781423439572572,
+        "annual_volatility": 0.17460973272164945,
+        "sharpe": 0.2447159973605871,
+        "max_drawdown": -0.3137194567863354,
+        "time_in_market": 0.26629570747217807,
+        "position_changes": 9
+      },
+      "confirmation": {
+        "annual_return": 0.028730756671844437,
+        "annual_volatility": 0.06602103933163188,
+        "sharpe": 0.4620437680736477,
+        "max_drawdown": -0.08745817775914189,
+        "time_in_market": 0.23629112662013957,
+        "position_changes": 8
+      }
+    },
+    "uo_35_50": {
+      "label": "Ultimate Oscillator(7,14,28): buy below 35, sell above 50",
+      "indicator": "Ultimate Oscillator",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.021889232508073952,
+        "annual_volatility": 0.11556175818769147,
+        "sharpe": 0.24563589592561297,
+        "max_drawdown": -0.316151703219856,
+        "time_in_market": 0.11853162317558602,
+        "position_changes": 61
+      },
+      "in_sample": {
+        "annual_return": 0.012045727237266934,
+        "annual_volatility": 0.14404324875285923,
+        "sharpe": 0.15603196204536074,
+        "max_drawdown": -0.316151703219856,
+        "time_in_market": 0.11287758346581876,
+        "position_changes": 36
+      },
+      "confirmation": {
+        "annual_return": 0.034370782265123134,
+        "annual_volatility": 0.0639673916551973,
+        "sharpe": 0.5596541816469842,
+        "max_drawdown": -0.05421582475501063,
+        "time_in_market": 0.12562313060817548,
+        "position_changes": 25
+      }
+    },
+    "uo_35_70": {
+      "label": "Ultimate Oscillator(7,14,28): buy below 35, sell above 70",
+      "indicator": "Ultimate Oscillator",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.07018922868466215,
+        "annual_volatility": 0.16030875755428062,
+        "sharpe": 0.5036021911694369,
+        "max_drawdown": -0.3139109800796801,
+        "time_in_market": 0.5165855816010615,
+        "position_changes": 33
+      },
+      "in_sample": {
+        "annual_return": 0.08767475306730677,
+        "annual_volatility": 0.1938498577566625,
+        "sharpe": 0.5310277453971002,
+        "max_drawdown": -0.3139109800796801,
+        "time_in_market": 0.5651828298887123,
+        "position_changes": 21
+      },
+      "confirmation": {
+        "annual_return": 0.048655070459554084,
+        "annual_volatility": 0.10400515001539075,
+        "sharpe": 0.5084169051920926,
+        "max_drawdown": -0.12469639897540319,
+        "time_in_market": 0.4556331006979063,
+        "position_changes": 12
+      }
+    },
+    "bb_20_15": {
+      "label": "Bollinger Bands(20, 1.5): buy below the lower band, sell above the middle band",
+      "indicator": "Bollinger Bands",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.01814577949596763,
+        "annual_volatility": 0.1448206744341625,
+        "sharpe": 0.19690457511119863,
+        "max_drawdown": -0.3378262730596918,
+        "time_in_market": 0.26448474126492705,
+        "position_changes": 105
+      },
+      "in_sample": {
+        "annual_return": 0.008504996696073075,
+        "annual_volatility": 0.17578799218940042,
+        "sharpe": 0.1366401106165837,
+        "max_drawdown": -0.3378262730596918,
+        "time_in_market": 0.26073131955484896,
+        "position_changes": 58
+      },
+      "confirmation": {
+        "annual_return": 0.03036799957067049,
+        "annual_volatility": 0.09240484416083673,
+        "sharpe": 0.3696246506324502,
+        "max_drawdown": -0.11193294702092549,
+        "time_in_market": 0.2691924227318046,
+        "position_changes": 47
+      }
+    },
+    "bb_20_20": {
+      "label": "Bollinger Bands(20, 2.0): buy below the lower band, sell above the middle band",
+      "indicator": "Bollinger Bands",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.0074002665767685105,
+        "annual_volatility": 0.13909265852147543,
+        "sharpe": 0.12288941335163171,
+        "max_drawdown": -0.3354040941565837,
+        "time_in_market": 0.22025652366209642,
+        "position_changes": 77
+      },
+      "in_sample": {
+        "annual_return": 0.00010109113704737105,
+        "annual_volatility": 0.16970601357072962,
+        "sharpe": 0.08603529495126001,
+        "max_drawdown": -0.3354040941565837,
+        "time_in_market": 0.21303656597774245,
+        "position_changes": 42
+      },
+      "confirmation": {
+        "annual_return": 0.016630521171793422,
+        "annual_volatility": 0.08664206014000295,
+        "sharpe": 0.23336196237903895,
+        "max_drawdown": -0.10894373732925056,
+        "time_in_market": 0.22931206380857427,
+        "position_changes": 35
+      }
+    },
+    "bb_20_25": {
+      "label": "Bollinger Bands(20, 2.5): buy below the lower band, sell above the middle band",
+      "indicator": "Bollinger Bands",
+      "uses_high_low": false,
+      "full": {
+        "annual_return": 0.0022293727135838104,
+        "annual_volatility": 0.12593770428907405,
+        "sharpe": 0.0809990588235626,
+        "max_drawdown": -0.31382197378502186,
+        "time_in_market": 0.14727996461742593,
+        "position_changes": 47
+      },
+      "in_sample": {
+        "annual_return": -0.004310530546060454,
+        "annual_volatility": 0.1555285392928781,
+        "sharpe": 0.05066403305156654,
+        "max_drawdown": -0.31382197378502186,
+        "time_in_market": 0.1383147853736089,
+        "position_changes": 26
+      },
+      "confirmation": {
+        "annual_return": 0.010492722079900485,
+        "annual_volatility": 0.07367253321335981,
+        "sharpe": 0.1779779495997568,
+        "max_drawdown": -0.07488137441909626,
+        "time_in_market": 0.1585244267198405,
+        "position_changes": 21
+      }
+    },
+    "elder_13": {
+      "label": "Elder-Ray(13): buy when the EMA is rising and bear power is negative but rising; sell when the EMA falls",
+      "indicator": "Elder-Ray",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": 0.029029745046146083,
+        "annual_volatility": 0.08742466317958346,
+        "sharpe": 0.3711492730295532,
+        "max_drawdown": -0.21925611714365634,
+        "time_in_market": 0.48120300751879697,
+        "position_changes": 255
+      },
+      "in_sample": {
+        "annual_return": 0.0444967537466705,
+        "annual_volatility": 0.09216864461061233,
+        "sharpe": 0.5185694488475787,
+        "max_drawdown": -0.13758850821688473,
+        "time_in_market": 0.46899841017488075,
+        "position_changes": 127
+      },
+      "confirmation": {
+        "annual_return": 0.009953822190992057,
+        "annual_volatility": 0.08111253589767782,
+        "sharpe": 0.1627031049358042,
+        "max_drawdown": -0.11422939843501123,
+        "time_in_market": 0.4965104685942173,
+        "position_changes": 128
+      }
+    },
+    "elder_21": {
+      "label": "Elder-Ray(21): buy when the EMA is rising and bear power is negative but rising; sell when the EMA falls",
+      "indicator": "Elder-Ray",
+      "uses_high_low": true,
+      "full": {
+        "annual_return": -0.0035547105084186015,
+        "annual_volatility": 0.08452740333323908,
+        "sharpe": 0.00021714049070698486,
+        "max_drawdown": -0.2779942344317856,
+        "time_in_market": 0.45422379478107033,
+        "position_changes": 204
+      },
+      "in_sample": {
+        "annual_return": 0.0012694553683136878,
+        "annual_volatility": 0.09610818573751845,
+        "sharpe": 0.061365093310546695,
+        "max_drawdown": -0.19102917555143217,
+        "time_in_market": 0.5166931637519873,
+        "position_changes": 118
+      },
+      "confirmation": {
+        "annual_return": -0.00957251453388075,
+        "annual_volatility": 0.06728560575817168,
+        "sharpe": -0.10932092912034952,
+        "max_drawdown": -0.11190638952446319,
+        "time_in_market": 0.37587238285144564,
+        "position_changes": 86
+      }
+    }
+  },
+  "n_simulations": 2000,
+  "tables": {
+    "shuffle_full": {
+      "seed": [
+        20261127,
+        2,
+        0,
+        0
+      ],
+      "cost": 0.0005
+    },
+    "shuffle_in_sample": {
+      "seed": [
+        20261127,
+        2,
+        0,
+        1
+      ],
+      "cost": 0.0005
+    },
+    "random_walk_full": {
+      "seed": [
+        20261127,
+        2,
+        1,
+        0
+      ],
+      "cost": 0.0005
+    },
+    "shuffle_confirmation": {
+      "seed": [
+        20261127,
+        2,
+        0,
+        2
+      ],
+      "cost": 0.0005
+    },
+    "random_walk_in_sample": {
+      "seed": [
+        20261127,
+        2,
+        1,
+        1
+      ],
+      "cost": 0.0005
+    },
+    "random_walk_confirmation": {
+      "seed": [
+        20261127,
+        2,
+        1,
+        2
+      ],
+      "cost": 0.0005
+    },
+    "turbulence_in_sample": {
+      "seed": [
+        20261127,
+        2,
+        2,
+        1
+      ],
+      "cost": 0.0005,
+      "garch": {
+        "mu": 0.0003889577114671992,
+        "omega": 3.001943038662015e-06,
+        "alpha": 0.07093750000000001,
+        "gamma": 0.22312500000000002,
+        "beta": 0.79875,
+        "loglik": 6402.570705516782,
+        "persistence": 0.98125
+      }
+    },
+    "turbulence_full": {
+      "seed": [
+        20261127,
+        2,
+        2,
+        0
+      ],
+      "cost": 0.0005,
+      "garch": {
+        "mu": 0.00038459271901742633,
+        "omega": 3.166439894717578e-06,
+        "alpha": 0.05093749999999999,
+        "gamma": 0.19874999999999998,
+        "beta": 0.8245312499999998,
+        "loglik": 10744.528202824817,
+        "persistence": 0.9748437499999998
+      }
+    },
+    "turbulence_confirmation": {
+      "seed": [
+        20261127,
+        2,
+        2,
+        2
+      ],
+      "cost": 0.0005,
+      "garch": {
+        "mu": 0.0003780256466278875,
+        "omega": 5.025660489843393e-06,
+        "alpha": 0.0031250000000000006,
+        "gamma": 0.17015625,
+        "beta": 0.84421875,
+        "loglik": 4352.837670583801,
+        "persistence": 0.9324218750000001
+      }
+    },
+    "shuffle_full_cost010": {
+      "seed": [
+        20261127,
+        2,
+        0,
+        0
+      ],
+      "cost": 0.001
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  }
+}

@@ -1,0 +1,1388 @@
+[
+  {
+    "index": "S&P 500",
+    "ticker": "^GSPC",
+    "scored_from": "2017-11-28",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.11985257285692641,
+        "annual_volatility": 0.19128899978453245,
+        "sharpe": 0.687825265523748,
+        "max_drawdown": -0.33924960006097205,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": 0.09142918721862903,
+        "annual_volatility": 0.21707838866611423,
+        "sharpe": 0.5121739598353446,
+        "max_drawdown": -0.33924960006097205,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.1565509597523813,
+        "annual_volatility": 0.15300849929147142,
+        "sharpe": 1.0270618882906697,
+        "max_drawdown": -0.18902206172117653,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.7801099450274862,
+      "se": 0.009261166737962843,
+      "best_rule": "ema_12_100",
+      "best_sharpe": 0.7992286682128906,
+      "luck_best_sharpe_median": 0.9108215570449829,
+      "luck_best_sharpe_95th": 1.18818883895874
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.49025487256371814,
+        "se": 0.011178216147741343,
+        "best_rule": "sma_10_100",
+        "best_sharpe": 0.7157580256462097,
+        "luck_best_sharpe_median": 0.7119365036487579,
+        "luck_best_sharpe_95th": 1.0331666946411133
+      },
+      "EMA crossover": {
+        "p": 0.2983508245877061,
+        "se": 0.010230777342302537,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.7992286682128906,
+        "luck_best_sharpe_median": 0.6950721442699432,
+        "luck_best_sharpe_95th": 1.0257227838039398
+      },
+      "MACD": {
+        "p": 0.3363318340829585,
+        "se": 0.010564391403799648,
+        "best_rule": "macd_8_17_9",
+        "best_sharpe": 0.6555667519569397,
+        "luck_best_sharpe_median": 0.5470181107521057,
+        "luck_best_sharpe_95th": 0.9456748783588409
+      },
+      "RSI": {
+        "p": 0.6956521739130435,
+        "se": 0.010288834405390636,
+        "best_rule": "rsi_14_30_70",
+        "best_sharpe": 0.5772275328636169,
+        "luck_best_sharpe_median": 0.6936736404895782,
+        "luck_best_sharpe_95th": 1.0678821682929993
+      },
+      "Stochastic RSI": {
+        "p": 0.7821089455272364,
+        "se": 0.009230778484329226,
+        "best_rule": "stochrsi_20_80",
+        "best_sharpe": 0.3323662579059601,
+        "luck_best_sharpe_median": 0.5309121012687683,
+        "luck_best_sharpe_95th": 0.9507955491542815
+      },
+      "Stochastic %K": {
+        "p": 0.8175912043978011,
+        "se": 0.008635271474862679,
+        "best_rule": "stoch_14_80",
+        "best_sharpe": 0.3164544105529785,
+        "luck_best_sharpe_median": 0.5430185198783875,
+        "luck_best_sharpe_95th": 0.9554677575826644
+      },
+      "Williams %R": {
+        "p": 0.7641179410294853,
+        "se": 0.00949320054634751,
+        "best_rule": "willr_14_50",
+        "best_sharpe": 0.35247859358787537,
+        "luck_best_sharpe_median": 0.5263607203960419,
+        "luck_best_sharpe_95th": 0.9375935167074203
+      },
+      "Ultimate Oscillator": {
+        "p": 0.7451274362818591,
+        "se": 0.009744550784461107,
+        "best_rule": "uo_30_70",
+        "best_sharpe": 0.38266614079475403,
+        "luck_best_sharpe_median": 0.5601813793182373,
+        "luck_best_sharpe_95th": 0.982514762878418
+      },
+      "Bollinger Bands": {
+        "p": 0.616191904047976,
+        "se": 0.010874268744005409,
+        "best_rule": "bb_20_20",
+        "best_sharpe": 0.35666123032569885,
+        "luck_best_sharpe_median": 0.44261136651039124,
+        "luck_best_sharpe_95th": 0.8870406150817871
+      },
+      "Elder-Ray": {
+        "p": 0.8255872063968016,
+        "se": 0.008485074278718086,
+        "best_rule": "elder_21",
+        "best_sharpe": 0.21057412028312683,
+        "luck_best_sharpe_median": 0.45722347497940063,
+        "luck_best_sharpe_95th": 0.8713967233896256
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.8480759620189905,
+        "se": 0.008026304400673895,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.7992286682128906,
+        "luck_best_sharpe_median": 0.9914825558662415,
+        "luck_best_sharpe_95th": 1.2983848869800567
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.6266866566716641,
+        "se": 0.010815509489186257,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.7992286682128906,
+        "luck_best_sharpe_median": 0.8817476630210876,
+        "luck_best_sharpe_95th": 1.3127518951892854
+      },
+      "cost_0_10_percent": {
+        "p": 0.744127936031984,
+        "se": 0.009757088470664891,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.7869135141372681,
+        "luck_best_sharpe_median": 0.8785401582717896,
+        "luck_best_sharpe_95th": 1.1612513661384583
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "ema_12_100",
+      "choosing": {
+        "p": 0.9195402298850575,
+        "se": 0.006082186921987565,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.709916889667511,
+        "luck_best_sharpe_median": 1.0051860213279724,
+        "luck_best_sharpe_95th": 1.4260528862476347
+      },
+      "confirming": {
+        "p": 0.3308345827086457,
+        "se": 0.01052100426747946,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.9189448952674866,
+        "luck_best_sharpe_median": 0.8070096075534821,
+        "luck_best_sharpe_95th": 1.2074322342872619
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.495752123938031,
+        "se": 0.011179936394026627,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.9189448952674866,
+        "luck_best_sharpe_median": 0.9163541197776794,
+        "luck_best_sharpe_95th": 1.380343747138977
+      },
+      "confirming_random_walk": {
+        "p": 0.431784107946027,
+        "se": 0.011075797760687055,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.9189448952674866,
+        "luck_best_sharpe_median": 0.828808456659317,
+        "luck_best_sharpe_95th": 1.7462373077869415
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.08461242027834426,
+          "annual_volatility": 0.12559389261364098,
+          "sharpe": 0.7099168788075968,
+          "max_drawdown": -0.17649687152373594,
+          "time_in_market": 0.7217806041335453,
+          "position_changes": 16
+        },
+        "confirmation": {
+          "annual_return": 0.10678150577246437,
+          "annual_volatility": 0.11801208553705089,
+          "sharpe": 0.9189448873467495,
+          "max_drawdown": -0.09872872687084433,
+          "time_in_market": 0.8574277168494516,
+          "position_changes": 11
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.0004707195879401376,
+        "omega": 3.3811420931731613e-06,
+        "alpha": 0.044375,
+        "gamma": 0.21234375000000005,
+        "beta": 0.8240624999999999,
+        "loglik": 10638.430654285632,
+        "persistence": 0.974609375
+      },
+      "in_sample": {
+        "mu": 0.00039997634339232724,
+        "omega": 3.304348514610513e-06,
+        "alpha": 0.0953125,
+        "gamma": 0.20625000000000002,
+        "beta": 0.7809375000000001,
+        "loglik": 6369.691813562028,
+        "persistence": 0.9793750000000001
+      },
+      "confirmation": {
+        "mu": 0.0005771518471850487,
+        "omega": 4.456667986556321e-06,
+        "alpha": 0.0,
+        "gamma": 0.20671875,
+        "beta": 0.8484375,
+        "loglik": 4285.989886691665,
+        "persistence": 0.951796875
+      }
+    }
+  },
+  {
+    "index": "Nasdaq Composite",
+    "ticker": "^IXIC",
+    "scored_from": "2017-11-28",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.14721767015783827,
+        "annual_volatility": 0.2347757535443302,
+        "sharpe": 0.7027549474563877,
+        "max_drawdown": -0.36395279910747336,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": 0.10310394995589656,
+        "annual_volatility": 0.2544253638114338,
+        "sharpe": 0.5135635388873029,
+        "max_drawdown": -0.35722074181158914,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.2050490398179241,
+        "annual_volatility": 0.20761140713567147,
+        "sharpe": 1.0020791511794624,
+        "max_drawdown": -0.24318464693767972,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.856071964017991,
+      "se": 0.007848973067872335,
+      "best_rule": "ema_12_100",
+      "best_sharpe": 0.792352557182312,
+      "luck_best_sharpe_median": 0.9375964105129242,
+      "luck_best_sharpe_95th": 1.2169562995433807
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.42828585707146427,
+        "se": 0.011064743144421057,
+        "best_rule": "sma_10_100",
+        "best_sharpe": 0.7700275778770447,
+        "luck_best_sharpe_median": 0.7338841259479523,
+        "luck_best_sharpe_95th": 1.0667553842067719
+      },
+      "EMA crossover": {
+        "p": 0.344327836081959,
+        "se": 0.010624645344223837,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.792352557182312,
+        "luck_best_sharpe_median": 0.7203651666641235,
+        "luck_best_sharpe_95th": 1.028233993053436
+      },
+      "MACD": {
+        "p": 0.5957021489255372,
+        "se": 0.01097362972518743,
+        "best_rule": "macd_12_26_9",
+        "best_sharpe": 0.5104969143867493,
+        "luck_best_sharpe_median": 0.5725484490394592,
+        "luck_best_sharpe_95th": 0.954225394129753
+      },
+      "RSI": {
+        "p": 0.5182408795602199,
+        "se": 0.011172897348335157,
+        "best_rule": "rsi_21_30_70",
+        "best_sharpe": 0.699603259563446,
+        "luck_best_sharpe_median": 0.7089014947414398,
+        "luck_best_sharpe_95th": 1.0796247720718384
+      },
+      "Stochastic RSI": {
+        "p": 0.6541729135432284,
+        "se": 0.010635570335661182,
+        "best_rule": "stochrsi_20_80",
+        "best_sharpe": 0.4704652726650238,
+        "luck_best_sharpe_median": 0.5742584764957428,
+        "luck_best_sharpe_95th": 0.9967137604951857
+      },
+      "Stochastic %K": {
+        "p": 0.7246376811594203,
+        "se": 0.00998844112470306,
+        "best_rule": "stoch_9_50",
+        "best_sharpe": 0.41837015748023987,
+        "luck_best_sharpe_median": 0.5823795199394226,
+        "luck_best_sharpe_95th": 1.0087740242481231
+      },
+      "Williams %R": {
+        "p": 0.8520739630184908,
+        "se": 0.00793863730637867,
+        "best_rule": "willr_14_20",
+        "best_sharpe": 0.30595946311950684,
+        "luck_best_sharpe_median": 0.5643523335456848,
+        "luck_best_sharpe_95th": 0.9695596754550934
+      },
+      "Ultimate Oscillator": {
+        "p": 0.9295352323838081,
+        "se": 0.005722739035679854,
+        "best_rule": "uo_35_70",
+        "best_sharpe": 0.204326793551445,
+        "luck_best_sharpe_median": 0.5946491360664368,
+        "luck_best_sharpe_95th": 1.0182977557182311
+      },
+      "Bollinger Bands": {
+        "p": 0.8330834582708646,
+        "se": 0.00833832746497525,
+        "best_rule": "bb_20_20",
+        "best_sharpe": 0.21806393563747406,
+        "luck_best_sharpe_median": 0.48873789608478546,
+        "luck_best_sharpe_95th": 0.9461008846759795
+      },
+      "Elder-Ray": {
+        "p": 0.4617691154422789,
+        "se": 0.011147609597261965,
+        "best_rule": "elder_21",
+        "best_sharpe": 0.4978097379207611,
+        "luck_best_sharpe_median": 0.47403961420059204,
+        "luck_best_sharpe_95th": 0.9155187278985977
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.8700649675162418,
+        "se": 0.007518374818310233,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.792352557182312,
+        "luck_best_sharpe_median": 0.9835116863250732,
+        "luck_best_sharpe_95th": 1.298453950881958
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.6751624187906047,
+        "se": 0.01047182235915566,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.792352557182312,
+        "luck_best_sharpe_median": 0.9050731062889099,
+        "luck_best_sharpe_95th": 1.3586894869804382
+      },
+      "cost_0_10_percent": {
+        "p": 0.8255872063968016,
+        "se": 0.008485074278718086,
+        "best_rule": "ema_12_100",
+        "best_sharpe": 0.7820228934288025,
+        "luck_best_sharpe_median": 0.9083044230937958,
+        "luck_best_sharpe_95th": 1.192242842912674
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "sma_10_200",
+      "choosing": {
+        "p": 0.9500249875062469,
+        "se": 0.004872243354965059,
+        "best_rule": "sma_10_200",
+        "best_sharpe": 0.6834014654159546,
+        "luck_best_sharpe_median": 1.0346412658691406,
+        "luck_best_sharpe_95th": 1.4485515236854551
+      },
+      "confirming": {
+        "p": 0.3448275862068966,
+        "se": 0.010628300005118925,
+        "best_rule": "sma_10_200",
+        "best_sharpe": 0.8658348321914673,
+        "luck_best_sharpe_median": 0.7725097239017487,
+        "luck_best_sharpe_95th": 1.194198727607727
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.4757621189405297,
+        "se": 0.011167195823521386,
+        "best_rule": "sma_10_200",
+        "best_sharpe": 0.8658348321914673,
+        "luck_best_sharpe_median": 0.852645754814148,
+        "luck_best_sharpe_95th": 1.284875649213791
+      },
+      "confirming_random_walk": {
+        "p": 0.47226386806596704,
+        "se": 0.011163124719032256,
+        "best_rule": "sma_10_200",
+        "best_sharpe": 0.8658348321914673,
+        "luck_best_sharpe_median": 0.8288595974445343,
+        "luck_best_sharpe_95th": 1.7578836917877196
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.10880272110211853,
+          "annual_volatility": 0.1733315352478545,
+          "sharpe": 0.6834014620259073,
+          "max_drawdown": -0.2671800764733594,
+          "time_in_market": 0.7400635930047694,
+          "position_changes": 5
+        },
+        "confirmation": {
+          "annual_return": 0.14052141768326765,
+          "annual_volatility": 0.16828548238351435,
+          "sharpe": 0.8658348415686256,
+          "max_drawdown": -0.15787298975792274,
+          "time_in_market": 0.8853439680957128,
+          "position_changes": 6
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.0005891873310809099,
+        "omega": 4.6701848998806866e-06,
+        "alpha": 0.0240625,
+        "gamma": 0.16921875000000003,
+        "beta": 0.8681249999999999,
+        "loglik": 9915.856949451287,
+        "persistence": 0.9767968749999999
+      },
+      "in_sample": {
+        "mu": 0.0004888391797945902,
+        "omega": 4.788323614457381e-06,
+        "alpha": 0.068125,
+        "gamma": 0.17062500000000003,
+        "beta": 0.8249999999999998,
+        "loglik": 5977.521931067386,
+        "persistence": 0.9784374999999998
+      },
+      "confirmation": {
+        "mu": 0.0007401597740430802,
+        "omega": 7.833766472958471e-06,
+        "alpha": 0.0,
+        "gamma": 0.16500000000000004,
+        "beta": 0.8714062499999999,
+        "loglik": 3950.3026820613723,
+        "persistence": 0.95390625
+      }
+    }
+  },
+  {
+    "index": "Dow Jones Industrial Average",
+    "ticker": "^DJI",
+    "scored_from": "2017-11-28",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.08782004121730669,
+        "annual_volatility": 0.18581595206155396,
+        "sharpe": 0.5463613972863888,
+        "max_drawdown": -0.37086171368168463,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": 0.07824671550619389,
+        "annual_volatility": 0.21696493845957324,
+        "sharpe": 0.456386580729651,
+        "max_drawdown": -0.37086171368168463,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.09994751271276692,
+        "annual_volatility": 0.13719635730834054,
+        "sharpe": 0.7628609188473211,
+        "max_drawdown": -0.16369224738644483,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.9415292353823088,
+      "se": 0.005246519527396888,
+      "best_rule": "macd_5_35_5",
+      "best_sharpe": 0.6334726214408875,
+      "luck_best_sharpe_median": 0.8429747819900513,
+      "luck_best_sharpe_95th": 1.1364481091499328
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.7816091954022989,
+        "se": 0.00923840519421155,
+        "best_rule": "sma_20_200",
+        "best_sharpe": 0.46116432547569275,
+        "luck_best_sharpe_median": 0.6027147769927979,
+        "luck_best_sharpe_95th": 0.9392660707235335
+      },
+      "EMA crossover": {
+        "p": 0.7816091954022989,
+        "se": 0.00923840519421155,
+        "best_rule": "ema_12_50",
+        "best_sharpe": 0.44135066866874695,
+        "luck_best_sharpe_median": 0.5875324010848999,
+        "luck_best_sharpe_95th": 0.9215183824300766
+      },
+      "MACD": {
+        "p": 0.24187906046976512,
+        "se": 0.009575321941742451,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.6334726214408875,
+        "luck_best_sharpe_median": 0.465750515460968,
+        "luck_best_sharpe_95th": 0.8734537422657013
+      },
+      "RSI": {
+        "p": 0.6111944027986007,
+        "se": 0.01090036248907032,
+        "best_rule": "rsi_21_30_70",
+        "best_sharpe": 0.5938766002655029,
+        "luck_best_sharpe_median": 0.6571840643882751,
+        "luck_best_sharpe_95th": 1.0563641726970672
+      },
+      "Stochastic RSI": {
+        "p": 0.6006996501749126,
+        "se": 0.010951246058203839,
+        "best_rule": "stochrsi_20_50",
+        "best_sharpe": 0.39956432580947876,
+        "luck_best_sharpe_median": 0.4636937230825424,
+        "luck_best_sharpe_95th": 0.878056165575981
+      },
+      "Stochastic %K": {
+        "p": 0.7231384307846077,
+        "se": 0.010005229650212505,
+        "best_rule": "stoch_14_80",
+        "best_sharpe": 0.3318626582622528,
+        "luck_best_sharpe_median": 0.49634861946105957,
+        "luck_best_sharpe_95th": 0.9048776179552077
+      },
+      "Williams %R": {
+        "p": 0.7341329335332334,
+        "se": 0.009878809883663176,
+        "best_rule": "willr_14_20",
+        "best_sharpe": 0.31039106845855713,
+        "luck_best_sharpe_median": 0.46520136296749115,
+        "luck_best_sharpe_95th": 0.8695734083652497
+      },
+      "Ultimate Oscillator": {
+        "p": 0.5497251374312844,
+        "se": 0.011124913723428147,
+        "best_rule": "uo_35_70",
+        "best_sharpe": 0.5036022067070007,
+        "luck_best_sharpe_median": 0.5366164445877075,
+        "luck_best_sharpe_95th": 0.9263402640819549
+      },
+      "Bollinger Bands": {
+        "p": 0.7766116941529235,
+        "se": 0.00931359143021234,
+        "best_rule": "bb_20_15",
+        "best_sharpe": 0.19690456986427307,
+        "luck_best_sharpe_median": 0.39950552582740784,
+        "luck_best_sharpe_95th": 0.873905822634697
+      },
+      "Elder-Ray": {
+        "p": 0.5157421289355323,
+        "se": 0.011174797210163975,
+        "best_rule": "elder_13",
+        "best_sharpe": 0.3711492717266083,
+        "luck_best_sharpe_median": 0.3807840943336487,
+        "luck_best_sharpe_95th": 0.8113541334867477
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.9310344827586207,
+        "se": 0.005666095422467237,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.6334726214408875,
+        "luck_best_sharpe_median": 0.8911815881729126,
+        "luck_best_sharpe_95th": 1.2043475687503813
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.7501249375312344,
+        "se": 0.009680844891459529,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.6334726214408875,
+        "luck_best_sharpe_median": 0.809147834777832,
+        "luck_best_sharpe_95th": 1.2308688819408418
+      },
+      "cost_0_10_percent": {
+        "p": 0.9465267366316842,
+        "se": 0.0050306000374238935,
+        "best_rule": "rsi_21_30_70",
+        "best_sharpe": 0.592748761177063,
+        "luck_best_sharpe_median": 0.8125362992286682,
+        "luck_best_sharpe_95th": 1.1059594690799712
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "macd_5_35_5",
+      "choosing": {
+        "p": 0.750624687656172,
+        "se": 0.009674380236925935,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.874457836151123,
+        "luck_best_sharpe_median": 1.0229193568229675,
+        "luck_best_sharpe_95th": 1.422649759054184
+      },
+      "confirming": {
+        "p": 0.6456771614192903,
+        "se": 0.010695283180935839,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.21144996583461761,
+        "luck_best_sharpe_median": 0.3476911634206772,
+        "luck_best_sharpe_95th": 0.9534294426441191
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.6796601699150425,
+        "se": 0.0104336528441888,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.21144996583461761,
+        "luck_best_sharpe_median": 0.37616877257823944,
+        "luck_best_sharpe_95th": 1.0093003034591674
+      },
+      "confirming_random_walk": {
+        "p": 0.6096951524237881,
+        "se": 0.010907955205599304,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.21144996583461761,
+        "luck_best_sharpe_median": 0.3506971746683121,
+        "luck_best_sharpe_95th": 1.2102797627449033
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.10799032616447302,
+          "annual_volatility": 0.12640952763008212,
+          "sharpe": 0.8744578108952938,
+          "max_drawdown": -0.129756989337374,
+          "time_in_market": 0.5238473767885533,
+          "position_changes": 162
+        },
+        "confirmation": {
+          "annual_return": 0.014241939091872657,
+          "annual_volatility": 0.083324615045513,
+          "sharpe": 0.21144996385017611,
+          "max_drawdown": -0.11400950768034313,
+          "time_in_market": 0.48055832502492524,
+          "position_changes": 148
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.00038459271901742633,
+        "omega": 3.166439894717578e-06,
+        "alpha": 0.05093749999999999,
+        "gamma": 0.19874999999999998,
+        "beta": 0.8245312499999998,
+        "loglik": 10744.528202824817,
+        "persistence": 0.9748437499999998
+      },
+      "in_sample": {
+        "mu": 0.0003889577114671992,
+        "omega": 3.001943038662015e-06,
+        "alpha": 0.07093750000000001,
+        "gamma": 0.22312500000000002,
+        "beta": 0.79875,
+        "loglik": 6402.570705516782,
+        "persistence": 0.98125
+      },
+      "confirmation": {
+        "mu": 0.0003780256466278875,
+        "omega": 5.025660489843393e-06,
+        "alpha": 0.0031250000000000006,
+        "gamma": 0.17015625,
+        "beta": 0.84421875,
+        "loglik": 4352.837670583801,
+        "persistence": 0.9324218750000001
+      }
+    }
+  },
+  {
+    "index": "FTSE 100",
+    "ticker": "^FTSE",
+    "scored_from": "2017-11-27",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.03861711054109929,
+        "annual_volatility": 0.15281311067150943,
+        "sharpe": 0.3248285115636873,
+        "max_drawdown": -0.36605523300539333,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": 0.002069190603740667,
+        "annual_volatility": 0.17826277697295675,
+        "sharpe": 0.10130175549016056,
+        "max_drawdown": -0.36605523300539333,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.08616292728959452,
+        "annual_volatility": 0.11328605347643,
+        "sharpe": 0.7864787661641666,
+        "max_drawdown": -0.1343433128399385,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.7301349325337332,
+      "se": 0.009925671585028745,
+      "best_rule": "rsi_9_30_70",
+      "best_sharpe": 0.5802159309387207,
+      "luck_best_sharpe_median": 0.679928183555603,
+      "luck_best_sharpe_95th": 1.0048484802246094
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.9475262368815592,
+        "se": 0.004985993747620956,
+        "best_rule": "sma_50_100",
+        "best_sharpe": 0.05770657956600189,
+        "luck_best_sharpe_median": 0.38295651972293854,
+        "luck_best_sharpe_95th": 0.7235312640666961
+      },
+      "EMA crossover": {
+        "p": 0.9410294852573713,
+        "se": 0.005267494334767629,
+        "best_rule": "ema_12_200",
+        "best_sharpe": 0.02465464174747467,
+        "luck_best_sharpe_median": 0.35425516963005066,
+        "luck_best_sharpe_95th": 0.7102959424257278
+      },
+      "MACD": {
+        "p": 0.4267866066966517,
+        "se": 0.01105983270761835,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.28788477182388306,
+        "luck_best_sharpe_median": 0.24567397683858871,
+        "luck_best_sharpe_95th": 0.6463631868362425
+      },
+      "RSI": {
+        "p": 0.4102948525737131,
+        "se": 0.01099893146003802,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 0.5802159309387207,
+        "luck_best_sharpe_median": 0.5317666530609131,
+        "luck_best_sharpe_95th": 0.9230982720851898
+      },
+      "Stochastic RSI": {
+        "p": 0.19940029985007496,
+        "se": 0.00893419890840178,
+        "best_rule": "stochrsi_10_80",
+        "best_sharpe": 0.47880592942237854,
+        "luck_best_sharpe_median": 0.26790355145931244,
+        "luck_best_sharpe_95th": 0.6926388144493103
+      },
+      "Stochastic %K": {
+        "p": 0.44427786106946526,
+        "se": 0.011110694020469786,
+        "best_rule": "stoch_14_50",
+        "best_sharpe": 0.3609648048877716,
+        "luck_best_sharpe_median": 0.3190039098262787,
+        "luck_best_sharpe_95th": 0.7437716603279113
+      },
+      "Williams %R": {
+        "p": 0.3988005997001499,
+        "se": 0.010948942446166905,
+        "best_rule": "willr_14_20",
+        "best_sharpe": 0.3510943651199341,
+        "luck_best_sharpe_median": 0.2782871872186661,
+        "luck_best_sharpe_95th": 0.7008291184902191
+      },
+      "Ultimate Oscillator": {
+        "p": 0.8300849575212393,
+        "se": 0.008397735433383263,
+        "best_rule": "uo_30_70",
+        "best_sharpe": 0.1917523443698883,
+        "luck_best_sharpe_median": 0.4068400412797928,
+        "luck_best_sharpe_95th": 0.8011388659477233
+      },
+      "Bollinger Bands": {
+        "p": 0.2013993003498251,
+        "se": 0.008967653599700037,
+        "best_rule": "bb_20_25",
+        "best_sharpe": 0.5192669630050659,
+        "luck_best_sharpe_median": 0.2772642523050308,
+        "luck_best_sharpe_95th": 0.7585725218057632
+      },
+      "Elder-Ray": {
+        "p": 0.9415292353823088,
+        "se": 0.005246519527396888,
+        "best_rule": "elder_13",
+        "best_sharpe": -0.2498474419116974,
+        "luck_best_sharpe_median": 0.15767229348421097,
+        "luck_best_sharpe_95th": 0.6004413247108459
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.7216391804097951,
+        "se": 0.010021877910533392,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 0.5802159309387207,
+        "luck_best_sharpe_median": 0.6782608926296234,
+        "luck_best_sharpe_95th": 0.9673248410224914
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.6381809095452274,
+        "se": 0.010744906612838794,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 0.5802159309387207,
+        "luck_best_sharpe_median": 0.6640662848949432,
+        "luck_best_sharpe_95th": 1.0714950799942016
+      },
+      "cost_0_10_percent": {
+        "p": 0.7011494252873564,
+        "se": 0.010235695108456637,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 0.5589700937271118,
+        "luck_best_sharpe_median": 0.6399738490581512,
+        "luck_best_sharpe_95th": 0.9650397717952728
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "rsi_9_30_70",
+      "choosing": {
+        "p": 0.9540229885057471,
+        "se": 0.004683114663784684,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 0.39720618724823,
+        "luck_best_sharpe_median": 0.7801573872566223,
+        "luck_best_sharpe_95th": 1.2393833577632904
+      },
+      "confirming": {
+        "p": 0.09545227386306847,
+        "se": 0.0065704313890884766,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 1.0633080005645752,
+        "luck_best_sharpe_median": 0.5194238424301147,
+        "luck_best_sharpe_95th": 1.2096132218837736
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.08445777111444278,
+        "se": 0.006217903827369123,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 1.0633080005645752,
+        "luck_best_sharpe_median": 0.5119056701660156,
+        "luck_best_sharpe_95th": 1.1555011987686157
+      },
+      "confirming_random_walk": {
+        "p": 0.11294352823588207,
+        "se": 0.007077686333312341,
+        "best_rule": "rsi_9_30_70",
+        "best_sharpe": 1.0633080005645752,
+        "luck_best_sharpe_median": 0.49564188718795776,
+        "luck_best_sharpe_95th": 1.2650690138339995
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.050141862084541966,
+          "annual_volatility": 0.1527986302718714,
+          "sharpe": 0.3972061923864775,
+          "max_drawdown": -0.3371867744006566,
+          "time_in_market": 0.5412044374009509,
+          "position_changes": 27
+        },
+        "confirmation": {
+          "annual_return": 0.09026627759719807,
+          "annual_volatility": 0.08467282291616246,
+          "sharpe": 1.063307979693668,
+          "max_drawdown": -0.11797812856699563,
+          "time_in_market": 0.39702970297029705,
+          "position_changes": 23
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.0001694569808591029,
+        "omega": 4.762136456442234e-06,
+        "alpha": 0.02375,
+        "gamma": 0.234375,
+        "beta": 0.804375,
+        "loglik": 11001.083259896564,
+        "persistence": 0.9453125
+      },
+      "in_sample": {
+        "mu": 6.363453996784014e-05,
+        "omega": 4.103568472468166e-06,
+        "alpha": 0.0215625,
+        "gamma": 0.20015624999999998,
+        "beta": 0.8414062499999999,
+        "loglik": 6439.683562382411,
+        "persistence": 0.9630468749999999
+      },
+      "confirmation": {
+        "mu": 0.0003279810928080935,
+        "omega": 1.5143656478789414e-05,
+        "alpha": 0.0,
+        "gamma": 0.39046875000000003,
+        "beta": 0.50859375,
+        "loglik": 4579.754250740908,
+        "persistence": 0.703828125
+      }
+    }
+  },
+  {
+    "index": "KOSPI",
+    "ticker": "^KS11",
+    "scored_from": "2017-12-08",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.07702905703913832,
+        "annual_volatility": 0.262499892429376,
+        "sharpe": 0.41412480863801265,
+        "max_drawdown": -0.4846141755215303,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": -0.002033206873983784,
+        "annual_volatility": 0.18878010288852207,
+        "sharpe": 0.08363862048067675,
+        "max_drawdown": -0.4389786551021052,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.18474551250344007,
+        "annual_volatility": 0.33238962180577836,
+        "sharpe": 0.6765540832970375,
+        "max_drawdown": -0.48461417552153063,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.5182408795602199,
+      "se": 0.011172897348335157,
+      "best_rule": "ema_12_50",
+      "best_sharpe": 0.7602450847625732,
+      "luck_best_sharpe_median": 0.7676751911640167,
+      "luck_best_sharpe_95th": 1.0608139634132385
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.16091954022988506,
+        "se": 0.008216582069269663,
+        "best_rule": "sma_10_100",
+        "best_sharpe": 0.6958317160606384,
+        "luck_best_sharpe_median": 0.4850315600633621,
+        "luck_best_sharpe_95th": 0.8350642681121826
+      },
+      "EMA crossover": {
+        "p": 0.07646176911544228,
+        "se": 0.00594202688395042,
+        "best_rule": "ema_12_50",
+        "best_sharpe": 0.7602450847625732,
+        "luck_best_sharpe_median": 0.4602697342634201,
+        "luck_best_sharpe_95th": 0.8108947694301604
+      },
+      "MACD": {
+        "p": 0.2818590704647676,
+        "se": 0.010060182276219075,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.5140331387519836,
+        "luck_best_sharpe_median": 0.37580059468746185,
+        "luck_best_sharpe_95th": 0.7959215223789214
+      },
+      "RSI": {
+        "p": 0.5342328835582209,
+        "se": 0.011154104842686599,
+        "best_rule": "rsi_21_30_50",
+        "best_sharpe": 0.5627408027648926,
+        "luck_best_sharpe_median": 0.5870633721351624,
+        "luck_best_sharpe_95th": 0.9506635636091231
+      },
+      "Stochastic RSI": {
+        "p": 0.6866566716641679,
+        "se": 0.010372060714324205,
+        "best_rule": "stochrsi_20_50",
+        "best_sharpe": 0.26353028416633606,
+        "luck_best_sharpe_median": 0.3891777992248535,
+        "luck_best_sharpe_95th": 0.8169711649417877
+      },
+      "Stochastic %K": {
+        "p": 0.9145427286356822,
+        "se": 0.006251172935349139,
+        "best_rule": "stoch_9_80",
+        "best_sharpe": 0.06334802508354187,
+        "luck_best_sharpe_median": 0.4218222200870514,
+        "luck_best_sharpe_95th": 0.8347867727279663
+      },
+      "Williams %R": {
+        "p": 0.8960519740129935,
+        "se": 0.006824325383523675,
+        "best_rule": "willr_10_20",
+        "best_sharpe": 0.08264090120792389,
+        "luck_best_sharpe_median": 0.40150971710681915,
+        "luck_best_sharpe_95th": 0.8091207444667815
+      },
+      "Ultimate Oscillator": {
+        "p": 0.9440279860069966,
+        "se": 0.0051399974534317855,
+        "best_rule": "uo_30_70",
+        "best_sharpe": 0.07235696166753769,
+        "luck_best_sharpe_median": 0.4646214097738266,
+        "luck_best_sharpe_95th": 0.8741045981645583
+      },
+      "Bollinger Bands": {
+        "p": 0.7671164417791104,
+        "se": 0.009451158831891121,
+        "best_rule": "bb_20_25",
+        "best_sharpe": 0.143712118268013,
+        "luck_best_sharpe_median": 0.3483429551124573,
+        "luck_best_sharpe_95th": 0.8034922480583191
+      },
+      "Elder-Ray": {
+        "p": 0.06196901549225387,
+        "se": 0.005391143506306185,
+        "best_rule": "elder_21",
+        "best_sharpe": 0.7098951935768127,
+        "luck_best_sharpe_median": 0.30047784745693207,
+        "luck_best_sharpe_95th": 0.7397886753082276
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.5822088955522239,
+        "se": 0.01102818429053676,
+        "best_rule": "ema_12_50",
+        "best_sharpe": 0.7602450847625732,
+        "luck_best_sharpe_median": 0.7989471256732941,
+        "luck_best_sharpe_95th": 1.1075653731822968
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.4662668665667166,
+        "se": 0.011154866106519888,
+        "best_rule": "ema_12_50",
+        "best_sharpe": 0.7602450847625732,
+        "luck_best_sharpe_median": 0.7367348968982697,
+        "luck_best_sharpe_95th": 1.1572835087776183
+      },
+      "cost_0_10_percent": {
+        "p": 0.47976011994003,
+        "se": 0.01117117601810924,
+        "best_rule": "ema_12_50",
+        "best_sharpe": 0.7467578649520874,
+        "luck_best_sharpe_median": 0.7392755746841431,
+        "luck_best_sharpe_95th": 1.0352795600891114
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "macd_8_17_9",
+      "choosing": {
+        "p": 0.7851074462768616,
+        "se": 0.009184599721204145,
+        "best_rule": "macd_8_17_9",
+        "best_sharpe": 0.6523483395576477,
+        "luck_best_sharpe_median": 0.8329380452632904,
+        "luck_best_sharpe_95th": 1.2698148727416991
+      },
+      "confirming": {
+        "p": 0.7466266866566716,
+        "se": 0.009725617652076189,
+        "best_rule": "macd_8_17_9",
+        "best_sharpe": 0.19465655088424683,
+        "luck_best_sharpe_median": 0.4472997784614563,
+        "luck_best_sharpe_95th": 1.004624956846237
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.7746126936531734,
+        "se": 0.009343122296228074,
+        "best_rule": "macd_8_17_9",
+        "best_sharpe": 0.19465655088424683,
+        "luck_best_sharpe_median": 0.49639172852039337,
+        "luck_best_sharpe_95th": 1.1950185656547545
+      },
+      "confirming_random_walk": {
+        "p": 0.6811594202898551,
+        "se": 0.010420682905650753,
+        "best_rule": "macd_8_17_9",
+        "best_sharpe": 0.19465655088424683,
+        "luck_best_sharpe_median": 0.4278678148984909,
+        "luck_best_sharpe_95th": 1.2490113496780395
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.0671589236442498,
+          "annual_volatility": 0.1086948976429775,
+          "sharpe": 0.6523483627440518,
+          "max_drawdown": -0.2578014310387333,
+          "time_in_market": 0.5118949958982772,
+          "position_changes": 108
+        },
+        "confirmation": {
+          "annual_return": 0.018496376682987536,
+          "annual_volatility": 0.21226024660685386,
+          "sharpe": 0.194656555015452,
+          "max_drawdown": -0.5160463799802939,
+          "time_in_market": 0.5117948717948718,
+          "position_changes": 96
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.0003537343864051235,
+        "omega": 4.326036020943936e-06,
+        "alpha": 0.1028125,
+        "gamma": 0.10500000000000001,
+        "beta": 0.8273437499999999,
+        "loglik": 9713.688149057185,
+        "persistence": 0.98265625
+      },
+      "in_sample": {
+        "mu": 0.00014215557323952238,
+        "omega": 8.13553417762002e-06,
+        "alpha": 0.0665625,
+        "gamma": 0.23578125000000003,
+        "beta": 0.74953125,
+        "loglik": 6126.455034653766,
+        "persistence": 0.933984375
+      },
+      "confirmation": {
+        "mu": 0.0006727301354855678,
+        "omega": 7.691590900910389e-06,
+        "alpha": 0.121875,
+        "gamma": 0.0871875,
+        "beta": 0.8170312499999999,
+        "loglik": 3603.6614750002086,
+        "persistence": 0.9824999999999999
+      }
+    }
+  },
+  {
+    "index": "Straits Times Index",
+    "ticker": "^STI",
+    "scored_from": "2017-11-29",
+    "confirmation_starts": "2022-11-28",
+    "last_day": "2026-11-25",
+    "buy_and_hold": {
+      "full": {
+        "annual_return": 0.04093849279215722,
+        "annual_volatility": 0.1350736325593885,
+        "sharpe": 0.36484404872494297,
+        "max_drawdown": -0.38221107021195566,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "in_sample": {
+        "annual_return": -0.011821742049648809,
+        "annual_volatility": 0.14860270186993252,
+        "sharpe": -0.0055397772089279965,
+        "max_drawdown": -0.38221107021195566,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      },
+      "confirmation": {
+        "annual_return": 0.11088196737003275,
+        "annual_volatility": 0.11591280733798788,
+        "sharpe": 0.965582217727871,
+        "max_drawdown": -0.15014407008245834,
+        "time_in_market": 1.0,
+        "position_changes": 0
+      }
+    },
+    "headline": {
+      "p": 0.1634182908545727,
+      "se": 0.008267791514931391,
+      "best_rule": "macd_5_35_5",
+      "best_sharpe": 0.9132469296455383,
+      "luck_best_sharpe_median": 0.743246465921402,
+      "luck_best_sharpe_95th": 1.0305752158164978
+    },
+    "by_indicator": {
+      "SMA crossover": {
+        "p": 0.5122438780609695,
+        "se": 0.011176987238295213,
+        "best_rule": "sma_50_200",
+        "best_sharpe": 0.46956658363342285,
+        "luck_best_sharpe_median": 0.47696395218372345,
+        "luck_best_sharpe_95th": 0.8095127969980239
+      },
+      "EMA crossover": {
+        "p": 0.7621189405297352,
+        "se": 0.00952086290772977,
+        "best_rule": "ema_26_50",
+        "best_sharpe": 0.31054311990737915,
+        "luck_best_sharpe_median": 0.45209239423274994,
+        "luck_best_sharpe_95th": 0.8006909281015396
+      },
+      "MACD": {
+        "p": 0.005997001499250375,
+        "se": 0.0017264178915124175,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.9132469296455383,
+        "luck_best_sharpe_median": 0.3092583566904068,
+        "luck_best_sharpe_95th": 0.7019683063030243
+      },
+      "RSI": {
+        "p": 0.7526236881559221,
+        "se": 0.009648348879018094,
+        "best_rule": "rsi_14_30_70",
+        "best_sharpe": 0.43539491295814514,
+        "luck_best_sharpe_median": 0.5909561812877655,
+        "luck_best_sharpe_95th": 0.9610869854688644
+      },
+      "Stochastic RSI": {
+        "p": 0.7446276861569215,
+        "se": 0.00975082804600488,
+        "best_rule": "stochrsi_10_80",
+        "best_sharpe": 0.17842525243759155,
+        "luck_best_sharpe_median": 0.34260039031505585,
+        "luck_best_sharpe_95th": 0.7741072922945023
+      },
+      "Stochastic %K": {
+        "p": 0.7286356821589205,
+        "se": 0.009942980560267758,
+        "best_rule": "stoch_14_80",
+        "best_sharpe": 0.23660534620285034,
+        "luck_best_sharpe_median": 0.3769274055957794,
+        "luck_best_sharpe_95th": 0.8106009423732757
+      },
+      "Williams %R": {
+        "p": 0.9450274862568716,
+        "se": 0.005096593787810146,
+        "best_rule": "willr_14_20",
+        "best_sharpe": -0.028116270899772644,
+        "luck_best_sharpe_median": 0.357430100440979,
+        "luck_best_sharpe_95th": 0.7717822790145874
+      },
+      "Ultimate Oscillator": {
+        "p": 0.8425787106446777,
+        "se": 0.008143703918151439,
+        "best_rule": "uo_35_70",
+        "best_sharpe": 0.25223785638809204,
+        "luck_best_sharpe_median": 0.47412458062171936,
+        "luck_best_sharpe_95th": 0.8620842695236205
+      },
+      "Bollinger Bands": {
+        "p": 0.8160919540229885,
+        "se": 0.008662732727088172,
+        "best_rule": "bb_20_25",
+        "best_sharpe": 0.07094696164131165,
+        "luck_best_sharpe_median": 0.3124234229326248,
+        "luck_best_sharpe_95th": 0.7973190009593962
+      },
+      "Elder-Ray": {
+        "p": 0.0239880059970015,
+        "se": 0.003421445715285376,
+        "best_rule": "elder_13",
+        "best_sharpe": 0.7540297508239746,
+        "luck_best_sharpe_median": 0.23231157660484314,
+        "luck_best_sharpe_95th": 0.6613945573568344
+      }
+    },
+    "robustness": {
+      "turbulence_kept": {
+        "p": 0.15692153923038482,
+        "se": 0.008133178030633277,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.9132469296455383,
+        "luck_best_sharpe_median": 0.7258338034152985,
+        "luck_best_sharpe_95th": 1.0498403787612915
+      },
+      "random_walk_closing_price_rules": {
+        "p": 0.22288855572213892,
+        "se": 0.009306160525432546,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.9132469296455383,
+        "luck_best_sharpe_median": 0.7240185737609863,
+        "luck_best_sharpe_95th": 1.1563022077083587
+      },
+      "cost_0_10_percent": {
+        "p": 0.4877561219390305,
+        "se": 0.011176987238295213,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.7128565907478333,
+        "luck_best_sharpe_median": 0.7075289487838745,
+        "luck_best_sharpe_95th": 0.9939823359251022
+      }
+    },
+    "choose_then_confirm": {
+      "chosen_rule": "macd_5_35_5",
+      "choosing": {
+        "p": 0.4707646176911544,
+        "se": 0.011161211682009611,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 0.794124186038971,
+        "luck_best_sharpe_median": 0.7759106755256653,
+        "luck_best_sharpe_95th": 1.2221100986003874
+      },
+      "confirming": {
+        "p": 0.046476761619190406,
+        "se": 0.004707264186795943,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 1.1499403715133667,
+        "luck_best_sharpe_median": 0.4940246641635895,
+        "luck_best_sharpe_95th": 1.1307524561882019
+      },
+      "confirming_turbulence_kept": {
+        "p": 0.04697651174412794,
+        "se": 0.004731264053531664,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 1.1499403715133667,
+        "luck_best_sharpe_median": 0.5236295163631439,
+        "luck_best_sharpe_95th": 1.1293878734111786
+      },
+      "confirming_random_walk": {
+        "p": 0.0864567716141929,
+        "se": 0.006284186433272178,
+        "best_rule": "macd_5_35_5",
+        "best_sharpe": 1.1499403715133667,
+        "luck_best_sharpe_median": 0.4635881632566452,
+        "luck_best_sharpe_95th": 1.3019929826259613
+      },
+      "chosen_rule_figures": {
+        "in_sample": {
+          "annual_return": 0.07280010440259765,
+          "annual_volatility": 0.09405702028757401,
+          "sharpe": 0.794124184627299,
+          "max_drawdown": -0.10691188879387092,
+          "time_in_market": 0.4904306220095694,
+          "position_changes": 157
+        },
+        "confirmation": {
+          "annual_return": 0.07869740459806596,
+          "annual_volatility": 0.06788578360557708,
+          "sharpe": 1.149940335906586,
+          "max_drawdown": -0.10589426632194154,
+          "time_in_market": 0.48055832502492524,
+          "position_changes": 132
+        }
+      }
+    },
+    "garch": {
+      "full": {
+        "mu": 0.00021514212642902717,
+        "omega": 7.1588912515442245e-06,
+        "alpha": 0.095,
+        "gamma": 0.16875,
+        "beta": 0.7157812499999999,
+        "loglik": 11138.24398162594,
+        "persistence": 0.8951562499999999
+      },
+      "in_sample": {
+        "mu": 8.042909444561535e-05,
+        "omega": 4.074697965560492e-06,
+        "alpha": 0.0690625,
+        "gamma": 0.12703125000000004,
+        "beta": 0.8151562499999999,
+        "loglik": 6611.091299616157,
+        "persistence": 0.9477343749999999
+      },
+      "confirmation": {
+        "mu": 0.00041727882945498407,
+        "omega": 1.5766918673241728e-05,
+        "alpha": 0.094375,
+        "gamma": 0.30703125000000003,
+        "beta": 0.45843749999999994,
+        "loglik": 4543.176690296691,
+        "persistence": 0.706328125
+      }
+    }
+  }
+]

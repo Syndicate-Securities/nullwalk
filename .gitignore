@@ -1,0 +1,12 @@
+# Raw price files stay on your computer (data providers restrict redistribution).
+# The manifests in data/manifests/ ARE committed: they record what was downloaded.
+data/raw/
+
+# Python clutter
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Streamlit secrets (never commit)
+.streamlit/secrets.toml

@@ -1,0 +1,91 @@
+{
+  "downloaded_at_utc": "2026-11-27T06:25:32+00:00",
+  "source": "Yahoo Finance, via the yfinance Python package",
+  "yfinance_version": "1.8.0",
+  "pandas_version": "3.1.1",
+  "python_version": "3.15.2",
+  "start_date": "2016-11-26",
+  "end_date": "2026-11-25",
+  "indices": {
+    "^GSPC": {
+      "name": "S&P 500",
+      "file": "data/raw/2016-11-26_to_2026-11-25/GSPC.csv",
+      "sha256": "229330d77da57f1e3312081fb9bf129b78f7ba963e2a6397ec52ae5af90bfbf6",
+      "rows": 2513,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2020-03-16",
+        "change": -0.1198
+      },
+      "warnings": []
+    },
+    "^IXIC": {
+      "name": "Nasdaq Composite",
+      "file": "data/raw/2016-11-26_to_2026-11-25/IXIC.csv",
+      "sha256": "2b117de187445ab255f5e73002c35d6d030aaff4948dfd364f22004d2ec58e6c",
+      "rows": 2513,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2020-03-16",
+        "change": -0.1232
+      },
+      "warnings": []
+    },
+    "^DJI": {
+      "name": "Dow Jones Industrial Average",
+      "file": "data/raw/2016-11-26_to_2026-11-25/DJI.csv",
+      "sha256": "1b3d9026d0de8ec2d6b50d58bb913215491b3ade2c87b0ab0ab434f99e5951d2",
+      "rows": 2513,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2020-03-16",
+        "change": -0.1293
+      },
+      "warnings": []
+    },
+    "^FTSE": {
+      "name": "FTSE 100",
+      "file": "data/raw/2016-11-26_to_2026-11-25/FTSE.csv",
+      "sha256": "e64ee38c69baa4c2e892fcb82e6e35103a44d7ad9ee4cc4c9c1a8741f3bc1bed",
+      "rows": 2524,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2020-03-12",
+        "change": -0.1087
+      },
+      "warnings": []
+    },
+    "^KS11": {
+      "name": "KOSPI",
+      "file": "data/raw/2016-11-26_to_2026-11-25/KS11.csv",
+      "sha256": "c3cf4bf24bf4383f4c3b05cfa9ed3b33a2ce44cf1c3ea5457e3fe8a8a4d83182",
+      "rows": 2446,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2026-07-31",
+        "change": 0.1791
+      },
+      "warnings": [
+        "2 days with High equal to Low (no intraday range)"
+      ]
+    },
+    "^STI": {
+      "name": "Straits Times Index",
+      "file": "data/raw/2016-11-26_to_2026-11-25/STI.csv",
+      "sha256": "46caad0b4993b1e957b45ecf9558dc5b4a5cb79d269a4b4dd2935befeb6a9e65",
+      "rows": 2509,
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "largest_daily_move": {
+        "date": "2025-04-07",
+        "change": -0.0746
+      },
+      "warnings": []
+    }
+  }
+}
