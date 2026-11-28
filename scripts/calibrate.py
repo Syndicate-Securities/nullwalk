@@ -1,5 +1,5 @@
 """
-Calibration checks: does NullBench raise false alarms at the promised rate,
+Calibration checks: does Nullwalk raise false alarms at the promised rate,
 and how strong must a real pattern be before it notices?
 
 Synthetic markets are built from the S&P 500's real days (src/synthetic.py)

@@ -1,4 +1,4 @@
-# NullBench: full study
+# Nullwalk: full study
 
 All 45 rules (10 indicators) on six indices. Data 2016-11-26 to 2026-11-25; the first 252 trading days only warm up the indicators. 2,000 simulated markets per benchmark, cost 0.05% per change of position, random seed 20261127.
 

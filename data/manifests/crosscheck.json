@@ -1,0 +1,75 @@
+{
+  "note": "Second source of daily closes, used only to cross-check the Yahoo data",
+  "indices": {
+    "^GSPC": {
+      "index": "S&P 500",
+      "source": "fred",
+      "symbol": "SP500",
+      "file": "data/raw/crosscheck/GSPC.csv",
+      "sha256": "70ff541d9f6e13f2a4d70d20a70edb87ba012b91759dd5fd77eb1745d6e36d4b",
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-24",
+      "rows": 2512,
+      "raw_file": "data/raw/crosscheck/source/SP500.csv",
+      "raw_sha256": "6892b6e8b13c7283cb2fe62a453bbe1953a1db4084ae5d795a8ee27ea5a69d11",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "^IXIC": {
+      "index": "Nasdaq Composite",
+      "source": "fred",
+      "symbol": "NASDAQCOM",
+      "file": "data/raw/crosscheck/IXIC.csv",
+      "sha256": "0d3558b36ac2afc63c4bac04d0c06144ef3818c39f30fc0427ceab08d9e594c7",
+      "first_date": "1996-11-26",
+      "last_date": "2026-11-25",
+      "rows": 7548,
+      "raw_file": "data/raw/crosscheck/source/NASDAQCOM.csv",
+      "raw_sha256": "8662ced8e49ab9ad819af56e82b81c122fd91e2fb360faed0418708184c155d3",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "^DJI": {
+      "index": "Dow Jones Industrial Average",
+      "source": "fred",
+      "symbol": "DJIA",
+      "file": "data/raw/crosscheck/DJI.csv",
+      "sha256": "fad8e2cda36420fbccc71656d24b9d13abb0d6fd24dfa1fe47dbea4587ea0c8e",
+      "first_date": "2016-11-28",
+      "last_date": "2026-11-25",
+      "rows": 2513,
+      "raw_file": "data/raw/crosscheck/source/DJIA.csv",
+      "raw_sha256": "4390a14a38105f5d6c0764d6817aa470369fc2d2ee81a63570b837083229bbbc",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "^N225": {
+      "index": "Nikkei 225",
+      "source": "fred",
+      "symbol": "NIKKEI225",
+      "file": "data/raw/crosscheck/N225.csv",
+      "sha256": "f2864682445ce79c15d843a2619c6a7a2b7170a0f7e93372b937dc40470d67b9",
+      "first_date": "1996-11-26",
+      "last_date": "2026-11-25",
+      "rows": 7347,
+      "raw_file": "data/raw/crosscheck/source/NIKKEI225.csv",
+      "raw_sha256": "1974588cc3ef1f833270ecfb7b4aa3c6223e5fc06987a3f5f2fcb114cb6a80c4",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    }
+  },
+  "no_second_source": {
+    "^FTSE": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^KS11": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^STI": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^HSI": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^GDAXI": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^FCHI": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^STOXX50E": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^AXJO": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "000001.SS": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^NSEI": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^GSPTSE": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead",
+    "^TWII": "Stooq refused downloads ('Access denied', also in a web browser); checked against its ETF instead"
+  }
+}

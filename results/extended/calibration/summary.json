@@ -1,0 +1,443 @@
+{
+  "long_memory": {
+    "markets": 150,
+    "turbulence/all": {
+      "false_alarm_rate": 0.0867,
+      "se": 0.023,
+      "p_histogram_10_bins": [
+        16,
+        14,
+        13,
+        12,
+        18,
+        17,
+        21,
+        13,
+        11,
+        15
+      ]
+    },
+    "turbulence/indicators": {
+      "false_alarm_rate": 0.0667,
+      "se": 0.0204,
+      "p_histogram_10_bins": [
+        12,
+        13,
+        17,
+        18,
+        13,
+        19,
+        15,
+        17,
+        13,
+        13
+      ]
+    },
+    "turbulence/tactics": {
+      "false_alarm_rate": 0.0867,
+      "se": 0.023,
+      "p_histogram_10_bins": [
+        18,
+        17,
+        18,
+        14,
+        13,
+        7,
+        19,
+        11,
+        19,
+        14
+      ]
+    },
+    "shuffle/all": {
+      "false_alarm_rate": 0.1,
+      "se": 0.0245,
+      "p_histogram_10_bins": [
+        20,
+        23,
+        11,
+        16,
+        11,
+        22,
+        16,
+        12,
+        8,
+        11
+      ]
+    },
+    "shuffle/indicators": {
+      "false_alarm_rate": 0.0667,
+      "se": 0.0204,
+      "p_histogram_10_bins": [
+        17,
+        16,
+        15,
+        14,
+        19,
+        16,
+        15,
+        17,
+        9,
+        12
+      ]
+    },
+    "shuffle/tactics": {
+      "false_alarm_rate": 0.1133,
+      "se": 0.0259,
+      "p_histogram_10_bins": [
+        26,
+        18,
+        17,
+        22,
+        6,
+        13,
+        18,
+        9,
+        11,
+        10
+      ]
+    },
+    "wild/all": {
+      "false_alarm_rate": 0.0133,
+      "se": 0.0094,
+      "p_histogram_10_bins": [
+        3,
+        10,
+        15,
+        20,
+        20,
+        36,
+        21,
+        17,
+        8,
+        0
+      ]
+    },
+    "wild/indicators": {
+      "false_alarm_rate": 0.0067,
+      "se": 0.0066,
+      "p_histogram_10_bins": [
+        2,
+        8,
+        12,
+        22,
+        26,
+        28,
+        28,
+        13,
+        9,
+        2
+      ]
+    },
+    "wild/tactics": {
+      "false_alarm_rate": 0.0067,
+      "se": 0.0066,
+      "p_histogram_10_bins": [
+        6,
+        16,
+        15,
+        16,
+        25,
+        22,
+        26,
+        15,
+        8,
+        1
+      ]
+    }
+  },
+  "jumps": {
+    "markets": 150,
+    "turbulence/all": {
+      "false_alarm_rate": 0.0867,
+      "se": 0.023,
+      "p_histogram_10_bins": [
+        19,
+        7,
+        7,
+        16,
+        12,
+        14,
+        15,
+        16,
+        16,
+        28
+      ]
+    },
+    "turbulence/indicators": {
+      "false_alarm_rate": 0.0667,
+      "se": 0.0204,
+      "p_histogram_10_bins": [
+        14,
+        4,
+        11,
+        12,
+        15,
+        22,
+        8,
+        21,
+        20,
+        23
+      ]
+    },
+    "turbulence/tactics": {
+      "false_alarm_rate": 0.0733,
+      "se": 0.0213,
+      "p_histogram_10_bins": [
+        20,
+        10,
+        15,
+        8,
+        14,
+        8,
+        17,
+        11,
+        20,
+        27
+      ]
+    },
+    "shuffle/all": {
+      "false_alarm_rate": 0.1267,
+      "se": 0.0272,
+      "p_histogram_10_bins": [
+        27,
+        14,
+        21,
+        12,
+        14,
+        20,
+        6,
+        10,
+        12,
+        14
+      ]
+    },
+    "shuffle/indicators": {
+      "false_alarm_rate": 0.08,
+      "se": 0.0222,
+      "p_histogram_10_bins": [
+        18,
+        15,
+        8,
+        19,
+        18,
+        15,
+        13,
+        12,
+        13,
+        19
+      ]
+    },
+    "shuffle/tactics": {
+      "false_alarm_rate": 0.1467,
+      "se": 0.0289,
+      "p_histogram_10_bins": [
+        34,
+        18,
+        22,
+        8,
+        12,
+        9,
+        11,
+        11,
+        13,
+        12
+      ]
+    },
+    "wild/all": {
+      "false_alarm_rate": 0.0333,
+      "se": 0.0147,
+      "p_histogram_10_bins": [
+        12,
+        7,
+        12,
+        18,
+        18,
+        29,
+        20,
+        21,
+        10,
+        3
+      ]
+    },
+    "wild/indicators": {
+      "false_alarm_rate": 0.0333,
+      "se": 0.0147,
+      "p_histogram_10_bins": [
+        8,
+        5,
+        14,
+        13,
+        27,
+        27,
+        24,
+        21,
+        8,
+        3
+      ]
+    },
+    "wild/tactics": {
+      "false_alarm_rate": 0.0333,
+      "se": 0.0147,
+      "p_histogram_10_bins": [
+        9,
+        15,
+        18,
+        17,
+        19,
+        16,
+        22,
+        16,
+        14,
+        4
+      ]
+    }
+  },
+  "heavy_tails": {
+    "markets": 150,
+    "turbulence/all": {
+      "false_alarm_rate": 0.0933,
+      "se": 0.0238,
+      "p_histogram_10_bins": [
+        18,
+        11,
+        12,
+        10,
+        11,
+        9,
+        15,
+        12,
+        19,
+        33
+      ]
+    },
+    "turbulence/indicators": {
+      "false_alarm_rate": 0.0533,
+      "se": 0.0183,
+      "p_histogram_10_bins": [
+        13,
+        9,
+        7,
+        8,
+        16,
+        13,
+        19,
+        20,
+        17,
+        28
+      ]
+    },
+    "turbulence/tactics": {
+      "false_alarm_rate": 0.1067,
+      "se": 0.0252,
+      "p_histogram_10_bins": [
+        21,
+        11,
+        8,
+        16,
+        12,
+        12,
+        11,
+        15,
+        9,
+        35
+      ]
+    },
+    "shuffle/all": {
+      "false_alarm_rate": 0.18,
+      "se": 0.0314,
+      "p_histogram_10_bins": [
+        41,
+        16,
+        26,
+        10,
+        18,
+        9,
+        6,
+        8,
+        8,
+        8
+      ]
+    },
+    "shuffle/indicators": {
+      "false_alarm_rate": 0.1267,
+      "se": 0.0272,
+      "p_histogram_10_bins": [
+        24,
+        19,
+        21,
+        14,
+        10,
+        12,
+        14,
+        11,
+        7,
+        18
+      ]
+    },
+    "shuffle/tactics": {
+      "false_alarm_rate": 0.2333,
+      "se": 0.0345,
+      "p_histogram_10_bins": [
+        43,
+        29,
+        20,
+        12,
+        12,
+        10,
+        7,
+        6,
+        2,
+        9
+      ]
+    },
+    "wild/all": {
+      "false_alarm_rate": 0.0333,
+      "se": 0.0147,
+      "p_histogram_10_bins": [
+        12,
+        10,
+        21,
+        10,
+        23,
+        28,
+        15,
+        14,
+        12,
+        5
+      ]
+    },
+    "wild/indicators": {
+      "false_alarm_rate": 0.02,
+      "se": 0.0114,
+      "p_histogram_10_bins": [
+        7,
+        11,
+        11,
+        19,
+        28,
+        20,
+        20,
+        21,
+        13,
+        0
+      ]
+    },
+    "wild/tactics": {
+      "false_alarm_rate": 0.0533,
+      "se": 0.0183,
+      "p_histogram_10_bins": [
+        13,
+        15,
+        15,
+        26,
+        15,
+        23,
+        12,
+        15,
+        9,
+        7
+      ]
+    }
+  }
+}

@@ -3,234 +3,621 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NullBench</title>
+<title>Nullwalk: do trading rules beat luck?</title>
 <meta name="author" content="Hyunsang Yoo">
-<meta name="description" content="Do technical indicators beat a random walk? Test 45 trading rules on six stock markets against 2,000 patternless copies of each.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b8f5d0'/%3E%3Cpath d='M9 24V8h3l8 11V8h3v16h-3l-8-11v11z' fill='%230b0b10'/%3E%3C/svg%3E">
+<meta name="description" content="Nullwalk tests 66 popular trading rules on 16 major stock indices, from the S&amp;P 500 (SPX) to the Hang Seng Index (HSI), against 2,000 simulated markets with no pattern, built three different ways.">
+<link rel="canonical" href="https://syndicate-securities.github.io/nullwalk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nullwalk">
+<meta property="og:title" content="Nullwalk: do trading rules beat luck?">
+<meta property="og:description" content="66 popular trading rules, 16 major stock indices, 2,000 simulated markets per index. An independent study by Hyunsang Yoo.">
+<meta property="og:url" content="https://syndicate-securities.github.io/nullwalk/">
+<meta property="og:image" content="https://syndicate-securities.github.io/nullwalk/x/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="x/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="x/favicon-32.png">
+<link rel="apple-touch-icon" href="x/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;family=Inter+Tight:wght@600;700;800&amp;display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a quiet, exact research tool for curious non-specialists
-   IDEA a lab report: the real result read against a reference range made by 2,000 patternless markets
-   PICTURE the luck histogram: best Sharpe ratio in each patternless market, the real result marked, the share at or beyond it in ink
-   COLOUR white ground, near-black ink, one mint field holding the verdict; at night black with mint as ink
-   TYPE Space Grotesk 700 for the name, verdict and big number; Inter for everything else
-   LAYOUT laptop: title row, controls left beside the verdict field and chart; bands below. Phone: title, verdict, chart, controls, slim result bar while choosing */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b10,#f2f2f2);--muted:light-dark(#4f555c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--panel:light-dark(#f5f5f4,#141414);--field:light-dark(#b8f5d0,#0a0a0a);--fieldInk:light-dark(#0b0b10,#b8f5d0);--hot:light-dark(#0b0b10,#b8f5d0);--cool:light-dark(#d3d5d7,#3b3b3b);--sel:light-dark(#0b0b10,#b8f5d0);--selInk:light-dark(#ffffff,#0a0a0a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE a calm research instrument: exact, institutional, plain-spoken for people new to the subject
+   IDEA a lab report read against luck: the real result set against 2,000 simulated markets with no pattern
+   PICTURE the luck histogram with the real result marked; the verdict held in one mint field
+   COLOUR white ground, near-black ink, one mint field for verdicts; at night black, with mint as the ink
+   TYPE Inter Tight 800, tight, for the wordmark and titles; Geist for reading; Geist Mono for formulas; Noto Sans KR/SC
+   LAYOUT centred masthead and menu, one section at a time; the tool is steps on the left, verdict and chart on the right */
+:root{--cjk:system-ui;color-scheme:light dark;--bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#0b0b10,#f2f2f2);--muted:light-dark(#4f555c,#a8a8a8);--line:light-dark(#e2e2e2,#2a2a2a);--panel:light-dark(#f5f5f4,#141414);--field:light-dark(#b8f5d0,#0a0a0a);--fieldInk:light-dark(#0b0b10,#b8f5d0);--hot:light-dark(#0b0b10,#b8f5d0);--cool:light-dark(#d3d5d7,#3b3b3b);--sel:light-dark(#0b0b10,#b8f5d0);--selInk:light-dark(#ffffff,#0a0a0a);
+--sans:Geist,var(--cjk),system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--display:"Inter Tight",Geist,var(--cjk),system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-h1,h2,h3,.verdict,.big{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em}
-h1{font-size:clamp(34px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:700}
-h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:700}
-h3{font-size:18px;line-height:1.25;margin:0 0 6px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+html[lang=ko]{--cjk:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui}
+html[lang=zh-CN]{--cjk:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui}
+html[lang=ko] body{word-break:keep-all;overflow-wrap:break-word}
+html[lang=ko] body,html[lang=zh-CN] body{line-height:1.75}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:700 26px/1.2 var(--display);letter-spacing:-.025em;margin:0 0 12px}
+h3{font:600 18px/1.35 var(--sans);letter-spacing:-.01em;margin:0 0 8px}
+html:is([lang=ko],[lang=zh-CN]) :is(h2,h3,.title,.verdict,.facts b){letter-spacing:0}
 p{margin:0 0 12px}
-.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{padding-bottom:12px}
+.narrow{max-width:880px}
+.muted{color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:10px;max-width:72ch}
+button{font:500 15px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:is(button,a,summary,input):focus-visible{outline:3px solid color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:2px}
+/* masthead */
+.site{padding:clamp(18px,2.6vw,30px) max(5vw,16px) 0;border-bottom:1px solid var(--line);background:var(--bg)}
+.masthead{position:relative;display:flex;justify-content:center;align-items:center;min-height:52px;max-width:1240px;margin:0 auto}
+.logo{margin:0;font-size:inherit}
+.logo a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{width:44px;height:44px;flex:none}
+.logo span{font:800 40px/1 "Inter Tight",Geist,system-ui,sans-serif;letter-spacing:-.04em}
+.lang{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.langbtn{display:inline-flex;align-items:center;gap:6px;padding:0 10px}
+.langbtn .chev{font-size:12px;color:var(--muted)}
+.flag{display:block;width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);flex:none}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:176px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.langmenu[hidden]{display:none}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left}
+.langmenu button:hover{background:var(--panel)}
+.langmenu button[aria-checked=true]{font-weight:600}
+.langmenu button[aria-checked=true]::after{content:"✓";margin-left:auto}
+.nav{display:flex;justify-content:center;flex-wrap:wrap;column-gap:clamp(18px,3vw,44px);max-width:1240px;margin:16px auto 0}
+.nav a{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;padding:12px 2px 13px;border-bottom:2px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+/* section openers */
+.intro{padding-bottom:0}
+.title{font:800 clamp(34px,4.6vw,52px)/1.05 var(--display);letter-spacing:-.04em;margin:0 0 14px}
 .lede{max-width:68ch;color:var(--muted);font-size:17px;margin:0}
-.tool{padding-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:transparent}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--panel)}.btn.primary:hover{background:color-mix(in srgb,var(--ink) 85%,var(--bg))}
+/* about */
+.hero{text-align:center;padding-block:clamp(44px,7vw,96px) clamp(32px,4vw,56px)}
+.hero .title{font-size:clamp(40px,6.4vw,76px);max-width:15ch;margin:0 auto 20px}
+.hero .lede{margin:0 auto;font-size:18px}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.facts li{padding:26px clamp(14px,2vw,26px);border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0}
+.facts b{display:block;font:800 clamp(38px,4.4vw,58px)/1 var(--display);letter-spacing:-.04em;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.facts span{display:block;color:var(--muted);font-size:15px;max-width:30ch}
+.answer{background:var(--field);color:var(--fieldInk);border-block:1px solid var(--fieldInk);border-color:light-dark(var(--field),var(--fieldInk))}
+.two{display:grid;gap:clamp(28px,4vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two p{max-width:62ch}
+.answer h2{font-size:30px}
+.answer p{font-size:17px}
+/* the software */
+.tool{padding-top:28px}
 .grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-.field{background:var(--field);color:var(--fieldInk);border:1px solid var(--fieldInk);border-color:light-dark(var(--field),var(--fieldInk));border-radius:6px;padding:22px clamp(18px,3vw,32px)}
-.verdict{font-size:26px;font-weight:700;line-height:1.15;margin:0 0 4px}
-.big{font-size:clamp(64px,10vw,112px);font-weight:700;line-height:1;margin:6px 0 4px;white-space:nowrap}
-.biglabel{font-size:17px;margin:0 0 10px;max-width:40ch}
-.pline{font-size:14px;margin:0 0 10px}
-.best{font-size:16px;margin:0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--fieldInk) 25%,transparent)}
+.step{display:flex;align-items:center;gap:10px;font:600 17px/1.3 var(--sans);margin:0 0 14px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 14px/1 var(--sans);flex:none}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.controls h4{font:600 13px/1.3 var(--sans);color:var(--muted);margin:14px 0 6px}
+.controls h4:first-child{margin-top:0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button[aria-pressed=true],.mode button[aria-pressed=true]{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.markets{margin-bottom:18px}
+.basis{margin:0 0 26px}
+.basis>span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.mode button{font-size:14px;line-height:1.2;padding:6px 10px}
+.modenote{font-size:13px;color:var(--muted);margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{font-size:14px;min-height:40px;padding:0 12px}
+.pick>summary{cursor:pointer;font-size:14px;font-weight:600;padding:10px 0;list-style-position:inside}
+.fam{margin-bottom:12px}
+.fam h4{margin-top:10px}
+.grp{border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:6px}
+.grp:has(input:checked){border-color:var(--ink)}
+.gh{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 0 12px}
+.gh label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;min-height:44px}
+.gh input,.rl input{width:18px;height:18px;margin:0;accent-color:var(--sel);flex:none}
+.gh .n{font-size:13px;color:var(--muted);white-space:nowrap}
+.gh button{min-height:36px;width:36px;padding:0;font-size:15px;border-color:transparent;background:transparent}
+.rl{display:none;padding:2px 12px 10px 40px}
+.grp.open .rl{display:grid;gap:2px}
+.rl label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;padding:5px 0;cursor:pointer}
+.rl label.off{color:var(--muted);cursor:not-allowed}
+.status{font-size:14px;color:var(--muted);margin:10px 0 0}
 .result{display:flex;flex-direction:column}
+.field{background:var(--field);color:var(--fieldInk);border:1px solid var(--fieldInk);border-color:light-dark(var(--field),var(--fieldInk));border-radius:12px;padding:22px clamp(18px,3vw,32px)}
+.field .step{margin-bottom:12px}
+.field .num{background:var(--fieldInk);color:var(--field)}
+.verdict{font:700 30px/1.1 var(--display);letter-spacing:-.025em;margin:0 0 6px}
+.big{font:800 clamp(64px,10vw,112px)/1 var(--display);letter-spacing:-.04em;margin:8px 0 6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.biglabel{font-size:17px;margin:0 0 14px;max-width:46ch}
+.best{font-size:16px;margin:0;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--fieldInk) 25%,transparent)}
 .chart{margin-top:22px;flex:1;display:flex;flex-direction:column}
-.chart h2{font-size:20px}
+.chart h3{font:700 19px/1.3 var(--display);letter-spacing:-.015em}
 .fig{position:relative;min-height:300px;flex:1}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font:13px Inter,system-ui,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+svg text{font:13px var(--sans);fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 svg .lab{fill:var(--ink);font-size:14px;font-weight:600}
 .caption{font-size:14px;color:var(--muted);margin:8px 0 0;max-width:72ch}
-.controls{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
-.controls h2{font:600 16px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;margin:0 0 10px}
-.controls h2+.seg,.controls h2+.presets{margin-top:0}
-.hint{font-weight:400;color:var(--muted)}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
-button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-button:focus-visible,.check:focus-within{outline:3px solid color-mix(in srgb,var(--ink) 55%,transparent);outline-offset:2px}
-.seg button[aria-pressed=true]{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.presets button{font-size:14px}
-.checks{display:grid;gap:6px}
-.check{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}
-.check input{width:18px;height:18px;margin:0;accent-color:var(--sel)}
-.check .n{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
-.check:has(input:checked){border-color:var(--ink)}
-.status{font-size:14px;color:var(--muted);margin:10px 0 0}
-.after .cols,.method .cols{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
 .after{border-top:1px solid var(--line)}
-.after h2{margin-top:6px}
-.after section+section{margin-top:28px}
-.cv{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.tag{display:inline-block;font:600 14px/1 Inter,system-ui,sans-serif;padding:8px 10px;border-radius:4px;border:1px solid var(--ink)}
-.tag.pass{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
-.explain p{max-width:68ch}
-.session{font-size:15px;color:var(--muted);max-width:68ch}
+.after .two p,.explain p{max-width:66ch}
+.deeper{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px;align-self:start}
+.deeper p{color:var(--muted)}
+/* tables and tags */
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;text-align:left;font-size:14px;color:var(--muted)}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{font-weight:600;font-size:14px;color:var(--muted)}
 td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.top td{font-weight:600}
-summary{cursor:pointer;list-style-position:outside;margin-left:18px}
-summary h2{display:inline}
-.note{font-size:14px;color:var(--muted);margin-top:10px;max-width:72ch}
-.method{background:var(--panel);border-top:1px solid var(--line)}
-.method p{max-width:62ch}
+tr.here td{background:var(--panel)}
+tbody tr[data-i]{cursor:pointer}
+tbody tr[data-i]:hover td{background:var(--panel)}
+.tag{display:inline-block;font:600 13px/1 var(--sans);padding:6px 8px;border-radius:5px;border:1px solid var(--ink);white-space:nowrap}
+.tag.pass{background:var(--sel);color:var(--selInk);border-color:var(--sel)}
+.tag.none{border-color:var(--line);color:var(--muted)}
+.cv{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.findings section+section{margin-top:56px}
+.findings p{max-width:72ch}
+/* method */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.toc button{border-radius:999px;font-size:14px;min-height:40px;padding:0 16px}
+.ctx{font-size:15px;margin:0 0 6px}
+.calcsteps{list-style:none;margin:20px 0 0;padding:0;counter-reset:s}
+.calcsteps>li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.calcsteps>li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);font:700 15px/1 var(--sans)}
+.calcsteps h3{margin:4px 0 8px}
+.calcsteps p{max-width:72ch}
+.formula{font:500 15px/1.6 var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 12px;overflow-x:auto;white-space:pre-wrap;max-width:min(100%,84ch)}
+.bt{max-width:640px;margin:6px 0 12px}
+.method3{display:grid;gap:clamp(24px,3vw,44px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.method3 p{max-width:62ch}
+.panel{background:var(--panel);border-top:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.calc input{font:500 16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.out{font-size:17px}
+.out strong{font:800 30px var(--display)}
+.catalogue{display:grid;gap:0 clamp(24px,3vw,44px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.cat{padding:20px 0;border-top:1px solid var(--line)}
+.cat h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cat h3 small{font:500 12px var(--sans);color:var(--muted)}
+.cat p{font-size:15px}
+.cat ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.cat li{margin:3px 0}
+.famhead{grid-column:1/-1;margin:28px 0 4px;font:700 21px/1.3 var(--display);letter-spacing:-.015em}
+.limits{margin:0;padding-left:20px;max-width:78ch}
+.limits li{margin:0 0 12px}
+/* q&a and references */
+.qa details{border-top:1px solid var(--line)}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 18px/1.4 var(--sans)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--muted)}
+.qa details[open] summary::after{content:"−"}
+.qa .ans{padding:0 0 18px;max-width:70ch}
+.refs h2{margin-top:40px}
+.refs h2:first-child{margin-top:0}
+.reflist{margin:0;padding-left:22px}
+.reflist li{margin:0 0 16px;padding-left:4px}
+.reflist .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+.reflist i{font-style:italic}
+.plain{margin:0;padding-left:20px}
+.plain li{margin:0 0 8px}
+/* footer, mobile bar */
 .foot{background:var(--field);color:var(--fieldInk);border-top:1px solid var(--fieldInk);font-size:15px}
-.foot p{max-width:80ch}
-.foot a{color:inherit}
+.foot p{max-width:84ch}
+.foot .fine{font-size:14px;margin:0}
+.motto{font:700 clamp(24px,2.8vw,32px)/1.2 var(--display);letter-spacing:-.02em;margin:22px 0 18px}
+.repo{font-size:15px;color:var(--muted)}
 .mini{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;gap:12px;padding:10px 16px;background:var(--ink);color:var(--bg);font-size:15px}
 .mini span{flex:1}
 .mini button{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:40px;font-size:14px}
-.empty{color:var(--muted)}
+.view[hidden]{display:none}
 @media(min-width:900px){
-.grid{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"controls result"}
-.result{grid-area:result}
+.grid{grid-template-columns:380px minmax(0,1fr);grid-template-areas:"controls result"}
+.result{grid-area:result;position:sticky;top:16px;align-self:start}
+.chart{flex:none}
+.fig{flex:none;height:clamp(240px,36vh,360px)}
 .controls{grid-area:controls}
-.after .cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.method .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(max-width:899px){.mini.show{display:flex}}
+@media(max-width:899px){body[data-view=software] .mini.show{display:flex}.method3,.catalogue{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts li:nth-child(3){border-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:600px){
+.logo svg{width:32px;height:32px}.logo span{font-size:28px}.logo a{gap:9px}
+.nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:22px;margin-top:12px}
+.nav a{font-size:14px;padding:9px 0 10px;text-align:center}
+.method3,.catalogue{grid-template-columns:minmax(0,1fr)}
 .fig{min-height:240px}
+.calcsteps>li{grid-template-columns:minmax(0,1fr);gap:8px}
 table{font-size:14px}
 .stack thead{display:none}
-.stack tr{display:flex;flex-wrap:wrap;gap:2px 14px;padding-block:10px;border-bottom:1px solid var(--line)}
-.stack td{display:inline-flex;gap:5px;border:0;padding:0;text-align:left}
-.stack td::before{content:attr(data-l);color:var(--muted)}
-.stack td:first-child{flex-basis:100%;font-weight:600}
-.stack td:first-child::before{content:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}
+.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);white-space:normal}
+.stack td:empty{display:none}
+.stack td.n{text-align:start}
 }
 @media(prefers-reduced-motion:no-preference){.fig rect{transition:fill .25s}}
 </style>
 </head>
 <body>
-<header class="band top">
-  <div class="wrap">
-    <h1>NullBench</h1>
-    <p class="lede">Do technical indicators beat a random walk? Pick a market and at least two indicators. NullBench tests every trading rule built from them on ten years of prices, then counts how often 2,000 copies of that market with no pattern did as well.</p>
+<header class="site">
+  <div class="masthead">
+    <h1 class="logo"><a href="#about" aria-label="Nullwalk" data-ta="homeAria"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10.5" fill="#0a0a0a"/><g shape-rendering="crispEdges"><rect x="8" y="8" width="8" height="32" fill="#f2f2f2"/><rect x="32" y="8" width="8" height="32" fill="#f2f2f2"/><rect x="17" y="8" width="4" height="12" fill="#b8f5d0"/><rect x="22" y="18" width="4" height="12" fill="#b8f5d0"/><rect x="27" y="28" width="4" height="12" fill="#b8f5d0"/></g></svg><span>Nullwalk</span></a></h1>
+    <div class="lang" id="lang">
+      <button type="button" class="langbtn" id="langbtn" aria-haspopup="true" aria-expanded="false" aria-controls="langmenu" aria-label="Language"><img class="flag" id="langflag" alt="" width="24" height="18"><span class="chev" aria-hidden="true">▾</span></button>
+      <ul class="langmenu" id="langmenu" role="menu" hidden></ul>
+    </div>
   </div>
+  <nav class="nav" aria-label="Sections" data-ta="navAria">
+    <a href="#about" data-v="about" data-t="nAbout">About</a>
+    <a href="#software" data-v="software" data-t="nSoftware">The software</a>
+    <a href="#findings" data-v="findings" data-t="nFindings">Findings</a>
+    <a href="#method" data-v="method" data-t="nMethod">Method</a>
+    <a href="#qa" data-v="qa" data-t="nQa">Q&amp;A</a>
+    <a href="#references" data-v="references" data-t="nRefs">References</a>
+  </nav>
 </header>
 
-<main class="band tool">
-  <div class="wrap grid">
-    <section class="result" id="result" aria-live="polite">
-      <div class="field">
-        <p class="verdict" id="verdict">Loading…</p>
-        <p class="big" id="pbig">&nbsp;</p>
-        <p class="biglabel" id="biglabel">&nbsp;</p>
-        <p class="pline" id="pline">&nbsp;</p>
-        <p class="best" id="best">&nbsp;</p>
+<!-- ============ About ============ -->
+<div class="view" data-view="about">
+  <section class="band hero">
+    <div class="wrap">
+      <h2 class="title" data-t="aTitle">Do trading rules beat luck?</h2>
+      <p class="lede" data-t="aIntro">Nullwalk is an independent research project that puts 66 popular trading rules, from moving-average crossovers to “Sell in May”, through one demanding test: did the best of them outperform what pure chance would have produced? It covers 16 major stock indices over ten years, and the 14 with long histories over thirty.</p>
+      <p class="cta"><a class="btn primary" href="#software" data-t="aTry">Try the software</a><a class="btn" href="#findings" data-t="aSee">Read the findings</a></p>
+    </div>
+  </section>
+  <section class="band" style="padding-top:0">
+    <div class="wrap">
+      <ul class="facts">
+        <li><b>16</b><span data-t="f1">major stock indices across the Americas, Europe and Asia-Pacific</span></li>
+        <li><b>66</b><span data-t="f2">trading rules: 45 built on technical indicators and 21 rule-of-thumb tactics</span></li>
+        <li><b>2,000</b><span data-t="f3">simulated markets per index, each built three different ways</span></li>
+        <li><b>30</b><span data-t="f4">years of daily prices for the 14 indices with long histories; ten years for all 16</span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="band answer">
+    <div class="wrap two">
+      <div>
+        <h2 data-t="hShort">The short answer</h2>
+        <p data-t="short1">Over ten years, no index shows a rule that beats luck. The best rule outperformed buy-and-hold on all 16 indices, but in simulated markets with no pattern at all, the best of the same rules typically did just as well. On the S&amp;P 500 (SPX), the best real rule reached a Sharpe ratio of 0.80 against 0.69 for buy-and-hold, while the best of the 64 rules in a patternless market typically reaches 1.10.</p>
       </div>
-      <div class="chart">
-        <h2 id="charttitle">What luck produces</h2>
-        <div class="fig"><svg id="hist" role="img" aria-label="Histogram of results in patternless markets"></svg></div>
-        <p class="caption" id="caption">Each bar counts patternless markets by the Sharpe ratio (yearly return divided by its yearly ups and downs) of the best of your rules there. The highlighted bars, at or beyond the real result, are the markets that did at least as well; their share is the number above. The dashed line is simply holding the index.</p>
+      <div>
+        <h2 data-t="hLead">One lead to watch</h2>
+        <p data-t="short2">Over thirty years, a trend-following rule on Singapore’s Straits Times Index (STI) outperformed every simulated market on the two benchmarks planned for that test. It does not clear the strictest bar, so it is re-tested every quarter on new data that played no part in choosing it.</p>
       </div>
-    </section>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2 data-t="hHow">How it works, in brief</h2>
+        <p data-t="how1">Each rule decides at every day’s close whether to hold the index or cash, paying 0.05% per trade. Its result is scored with the Sharpe ratio: return per unit of risk. The same rules then run on 2,000 simulated versions of the market from which every directional pattern has been removed, so any success there is pure luck.</p>
+        <p data-t="how2">The p-value is the share of simulated markets in which the best rule did at least as well as the best rule did on the real market. A result counts as beating luck only if that share stays below 5% under all three ways of building the simulations. The Method section works through every step with real numbers.</p>
+      </div>
+      <div>
+        <h2 data-t="hName">About the name</h2>
+        <p data-t="name1">Nullwalk combines two ideas at the heart of the project: the null hypothesis, that a rule has no real edge, and the random walk, a market whose prices move only by chance. Every result on this site is measured against that benchmark.</p>
+        <h2 data-t="hWho" style="margin-top:28px">Who made it</h2>
+        <p data-t="who1">Nullwalk is by <strong>Hyunsang Yoo</strong>. The research question, design decisions, interpretation and write-up are the author’s own; the code was written by an AI assistant (Claude, by Anthropic) under the author’s direction and verified with automated tests. Every design decision was recorded before the results were seen, and every later change is documented.</p>
+        <p class="repo" id="repo"></p>
+      </div>
+    </div>
+  </section>
+</div>
 
-    <section class="controls" aria-label="Choose what to test">
-      <h2>Market</h2>
-      <div class="seg" id="markets" role="group" aria-label="Market"></div>
-      <h2>Indicators <span class="hint">pick at least two</span></h2>
-      <div class="presets">
-        <button type="button" id="p-all">All ten</button>
-        <button type="button" id="p-trend">Trend followers</button>
-        <button type="button" id="p-osc">Oscillators</button>
-        <button type="button" id="p-clear">Clear</button>
-      </div>
-      <div class="checks" id="indicators"></div>
-      <p class="status" id="status">&nbsp;</p>
-    </section>
-  </div>
-</main>
-
-<section class="band after">
-  <div class="wrap cols">
-    <div>
-      <section>
-        <h2>Did the winner hold up?</h2>
-        <div id="confirm"></div>
+<!-- ============ The software ============ -->
+<div class="view" data-view="software" hidden>
+  <section class="band intro">
+    <div class="wrap">
+      <h2 class="title" data-t="swTitle">Test the rules yourself</h2>
+      <p class="lede" data-t="swLede">Choose an index and a set of rules. Nullwalk shows how the best of them performed over ten years, and how often pure chance did just as well.</p>
+    </div>
+  </section>
+  <main class="band tool">
+    <div class="wrap grid">
+      <section class="controls" aria-label="Choose what to test" data-ta="controlsAria">
+        <p class="step"><span class="num">1</span><span data-t="s1">Choose an index</span></p>
+        <div class="markets" id="markets"></div>
+        <div class="basis">
+          <span data-t="hBasis">Price basis</span>
+          <div class="mode" role="group" aria-label="Price basis" data-ta="basisAria">
+            <button type="button" id="mode-index" aria-pressed="true" data-t="modeIndex">Index (price only)</button>
+            <button type="button" id="mode-etf" aria-pressed="false" data-t="modeEtf">ETF (total return)</button>
+          </div>
+          <p class="modenote" id="modenote">&nbsp;</p>
+        </div>
+        <p class="step"><span class="num">2</span><span data-t="s2">Choose the rules</span></p>
+        <div class="presets">
+          <button type="button" data-preset="all" data-t="pAll">All 64</button>
+          <button type="button" data-preset="indicators" data-t="pInd">Indicators</button>
+          <button type="button" data-preset="tactics" data-t="pTac">Tactics</button>
+          <button type="button" data-preset="calendar" data-t="pCal">Calendar</button>
+          <button type="button" data-preset="clear" data-t="pClear">Clear</button>
+        </div>
+        <details class="pick" id="pick"><summary data-t="pickRules">Choose individual rules</summary><div id="families"></div></details>
+        <p class="status" id="status">&nbsp;</p>
       </section>
+      <section class="result" id="result" aria-live="polite">
+        <div class="field">
+          <p class="step"><span class="num">3</span><span data-t="s3">Read the result</span></p>
+          <p class="verdict" id="verdict">Loading…</p>
+          <p class="big" id="pbig">&nbsp;</p>
+          <p class="biglabel" id="biglabel">&nbsp;</p>
+          <p class="best" id="best">&nbsp;</p>
+        </div>
+        <div class="chart">
+          <h3 id="charttitle">What luck produces</h3>
+          <div class="fig"><svg id="hist" role="img" aria-label="Histogram of results in simulated markets"></svg></div>
+          <p class="caption" data-t="caption">Each bar counts simulated markets by the Sharpe ratio of the best rule in them. Dark bars did at least as well as the real result; the dashed line is buy-and-hold.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <section class="band after">
+    <div class="wrap two">
       <section class="explain">
-        <h2>What this means</h2>
+        <h2 data-t="hMeans">What this means</h2>
         <div id="explain"></div>
-        <p class="session" id="session"></p>
+      </section>
+      <section class="deeper">
+        <h2 data-t="hDeeper">See the full calculation</h2>
+        <p data-t="deeperP">The Method section works through this result step by step: the score of every rule, the 2,000 simulated markets, the p-value formula with your numbers, the three simulation methods, whether the winner held up on later years, and the smallest edge the test could detect.</p>
+        <p style="margin:0"><a class="btn primary" href="#method" data-t="toMethod">Open the Method section</a></p>
       </section>
     </div>
-    <section>
-      <details id="rulesbox"><summary><h2 id="rulestitle">Your rules</h2></summary>
-      <div class="scroll">
-        <table class="stack" id="rules">
-          <thead><tr><th>Rule</th><th class="n">Sharpe</th><th class="n">Return a year</th><th class="n">In the market</th><th class="n">Trades</th><th class="n">p alone</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="note" id="rulesnote"></p>
-      </details>
-    </section>
-  </div>
-</section>
+  </section>
+</div>
 
-<section class="band method">
-  <div class="wrap">
-    <h2>How NullBench decides</h2>
-    <div class="cols">
-      <div>
-        <h3>Rules and scores</h3>
-        <p>Each indicator becomes a few simple rules: be in the index or in cash, decided at each day's close, paying 0.05% every time the position changes. Ten indicators give 45 rules. Each rule is scored by its Sharpe ratio over nine years of daily prices; the year before only warms up the indicators.</p>
-        <p>To check whether a winner holds up, NullBench also picks the best of your rules using the first five scored years only, then tests that one rule on the four years after.</p>
-      </div>
-      <div>
-        <h3>Luck, measured</h3>
-        <p>The same rules run on 2,000 copies of each market in which direction is pure chance. Each copy reuses the real days, put in a random order, while calm and stormy spells come and go as a volatility model fitted to that market says.</p>
-        <p>The verdict counts how many copies produced a best rule at least as good as the real best. Comparing best with best keeps the false-alarm rate at 5% however many rules you pick. Below 5% counts as beating luck; if the simulation's own margin straddles 5%, it is too close to call.</p>
-      </div>
-      <div>
-        <h3>Checks and limits</h3>
-        <p id="calib">Tested on made-up markets, the method behaves as promised.</p>
-        <p>Data: daily closing, high and low prices from Yahoo Finance, 26 November 2016 to 25 November 2026. Price indices, so dividends are left out, and cash earns nothing.</p>
+<!-- ============ Findings ============ -->
+<div class="view" data-view="findings" hidden>
+  <section class="band intro">
+    <div class="wrap">
+      <h2 class="title" data-t="fTitle">Findings</h2>
+      <p class="lede" data-t="fLede">Results for every index and every group of rules, with prices to 25 November 2026. Each verdict uses the full method described in the Method section.</p>
+    </div>
+  </section>
+  <section class="band findings">
+    <div class="wrap">
+      <section>
+        <h2 data-t="hAcross">All 16 indices</h2>
+        <p id="acrosslede">Loading…</p>
+        <div class="scroll">
+          <table class="stack" id="across">
+            <thead><tr><th data-t="th:market">Index</th><th data-t="th:ind45">45 indicator rules</th><th data-t="th:tac19">19 tactics</th><th data-t="th:all64">All 64</th><th data-t="th:fundInt">ETF, total return</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="acrossnote"></p>
+      </section>
+      <section>
+        <h2 data-t="hLong">Thirty years</h2>
+        <p id="longlede">Loading…</p>
+        <div class="scroll">
+          <table class="stack" id="long">
+            <thead><tr><th data-t="th:market">Index</th><th data-t="th:from">From</th><th class="n" data-t="th:all64y30">All 64, 30 years</th><th data-t="th:best2016">Best rule to 2016</th><th data-t="th:next">The decade after</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2 data-t="hGap">The gap fade, tested separately</h2>
+        <p data-t="gapP">Buying at the open after the market opens lower, and selling at the same day’s close, is a bet that the rest of the day reverses the gap. The main simulation methods keep each trading day whole, so they cannot judge it. Here the simulations keep every real opening gap and change only the rest of each day: its direction is flipped at random, or the intraday moves are reshuffled across days. The test uses ETFs, whose opening prices are real trades, with dividends and interest.</p>
+        <div class="scroll">
+          <table class="stack" id="gap">
+            <thead><tr><th data-t="th:market">Index</th><th data-t="th:fund">ETF</th><th class="n" data-t="th:trades">Trades a year</th><th class="n" data-t="th:sharpe">Sharpe ratio</th><th data-t="th:flip">Sign flip</th><th data-t="th:resh">Reshuffled</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="gapnote"></p>
+      </section>
+      <section>
+        <h2 data-t="hFrozen">Frozen rules, new data</h2>
+        <p data-t="frozenP">All 66 rules were fixed on 25 November 2026, before anyone could see how they would perform next. Every quarter, Nullwalk re-tests them on the trading days since: data that played no part in choosing any rule.</p>
+        <div id="live"><p class="note" data-t="liveFirst">First check after 25 February 2027.</p></div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<!-- ============ Method ============ -->
+<div class="view" data-view="method" hidden>
+  <section class="band intro">
+    <div class="wrap">
+      <h2 class="title" data-t="mTitle">Method</h2>
+      <p class="lede" data-t="mLede">How every number in the software is calculated. The first part follows your current selection step by step; the rest sets out the full method, the 66 rules and the limitations of the study.</p>
+      <div class="toc" role="group" aria-label="On this page" data-ta="tocAria">
+        <button type="button" data-go="m-steps" data-t="tocSteps">Your result, step by step</button>
+        <button type="button" data-go="m-full" data-t="tocFull">The method in full</button>
+        <button type="button" data-go="m-rules" data-t="tocRules">The 66 rules</button>
+        <button type="button" data-go="m-limits" data-t="tocLimits">Limitations</button>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+  <section class="band" id="m-steps">
+    <div class="wrap">
+      <h2 data-t="hSteps">Your result, step by step</h2>
+      <p class="ctx" id="stepsctx">&nbsp;</p>
+      <p class="note" data-t="stepsNote" style="margin-top:0">Change the index or the rules in the software and these steps follow.</p>
+      <ol class="calcsteps" id="steps"></ol>
+      <details id="rulesbox"><summary><h3 id="rulestitle" style="display:inline">Your rules</h3></summary>
+        <div class="scroll">
+          <table class="stack" id="rules">
+            <thead><tr><th data-t="th:rule">Rule</th><th class="n" data-t="th:sharpe">Sharpe ratio</th><th class="n" data-t="th:ret">Return a year</th><th class="n" data-t="th:inMkt">Time invested</th><th class="n" data-t="th:trades">Trades a year</th><th class="n" data-t="th:pAlone">p, alone</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="rulesnote"></p>
+      </details>
+    </div>
+  </section>
+  <section class="band panel" id="m-full">
+    <div class="wrap">
+      <h2 data-t="hFull">The method in full</h2>
+      <div class="method3">
+        <div>
+          <h3 data-t="hRulesScores">Rules and scores</h3>
+          <p data-t="m1">45 rules come from ten technical indicators, such as moving-average crossovers and the RSI. 19 come from popular tactics that use no indicator: Sell in May, the turn of the month, breakouts and retests, higher highs and higher lows, Fibonacci retracements, candlestick patterns, buying dips, trailing stops and volatility timing. Two more, which fade opening gaps, trade within the day and are tested separately.</p>
+          <p data-t="m2">Each rule is either invested in the index or in cash, decided at each day’s close and applied from the next day, at a cost of 0.05% per change of position. Scores are annualised Sharpe ratios over nine years; the first year of data only warms up the indicators. To check whether a winner holds up, the best rule is also chosen on the early years alone and then tested on the years after.</p>
+        </div>
+        <div>
+          <h3 data-t="hLuck">Three ways to measure luck</h3>
+          <p data-t="m3"><strong>Volatility-preserving:</strong> each real day’s move is divided by the volatility a GJR-GARCH model expected that day; these standardised days are put in a random order and the model rebuilds calm and turbulent periods. <strong>Day shuffle:</strong> the real trading days, each kept whole, in a random order. <strong>Wild bootstrap:</strong> every real day stays on its own date with its own size; only its direction is set at random.</p>
+          <p data-t="m4">The verdict compares the best of your rules with the best of the same rules in each simulated market. It counts as beating luck only if p, plus its simulation margin, is below 5% under all three methods; if the margin straddles 5%, the result is inconclusive.</p>
+        </div>
+        <div>
+          <h3 data-t="hMulti">Many rules, many markets</h3>
+          <p data-t="m5">Comparing best with best charges for every rule tried, the idea behind White’s Reality Check. Testing 16 indices gives luck 16 further chances, so a claim that a group of rules works somewhere needs p below 5% ÷ 16 = 0.31%. Every design decision was recorded before the results were seen, and every later change is documented on GitHub.</p>
+          <p data-t="m6">Data: daily prices from Yahoo Finance, 26 November 2016 to 25 November 2026, and thirty years for the long study. Closing prices were checked against FRED where it carries the index and against each index’s ETF elsewhere; days on which an ETF price was plainly wrong were removed.</p>
+        </div>
+      </div>
+      <h3 data-t="hChecks" style="margin-top:28px">Calibration</h3>
+      <p id="calib" style="max-width:84ch">Loading…</p>
+      <section style="margin-top:36px">
+        <h2 data-t="hTries">How many tries does it take?</h2>
+        <p data-t="triesP" style="max-width:72ch">Try enough rules and one will look brilliant by luck alone. The deflated Sharpe ratio (Bailey and López de Prado, 2014) estimates how likely a rule’s true Sharpe ratio is above zero once the number of rules tried is taken into account. It is filled in from your best rule; change any number.</p>
+        <form class="calc" id="dsr" onsubmit="return false">
+          <label><span data-t="lSr">Sharpe ratio, annual</span><input id="d-sr" type="number" step="0.01" inputmode="decimal"></label>
+          <label><span data-t="lN">Rules tried</span><input id="d-n" type="number" min="1" step="1" inputmode="numeric"></label>
+          <label><span data-t="lY">Years of data</span><input id="d-y" type="number" min="0.5" step="0.5" inputmode="decimal"></label>
+          <label><span data-t="lS">Skewness of daily returns</span><input id="d-s" type="number" step="0.1" inputmode="decimal"></label>
+          <label><span data-t="lK">Kurtosis of daily returns</span><input id="d-k" type="number" min="1" step="0.5" inputmode="decimal"></label>
+        </form>
+        <p class="out" id="dsrout" aria-live="polite">&nbsp;</p>
+        <p class="note" data-t="dsrNote">The formula treats the rules as unrelated attempts; related rules count as fewer, so the true probability lies between this figure and the unadjusted one. Nullwalk’s own verdict needs no such formula, because it measures luck directly.</p>
+      </section>
+    </div>
+  </section>
+  <section class="band" id="m-rules">
+    <div class="wrap">
+      <h2 data-t="hCatalogue">The 66 rules</h2>
+      <p data-t="catLede" style="max-width:72ch">Every rule was fixed before it was run. Each group below is explained in one line, followed by the exact versions tested.</p>
+      <div class="catalogue" id="catalogue"></div>
+    </div>
+  </section>
+  <section class="band panel" id="m-limits">
+    <div class="wrap">
+      <h2 data-t="hLimits">Limitations</h2>
+      <p data-t="limLede" style="max-width:72ch">What this study cannot tell you, and where its results should be read with care.</p>
+      <ol class="limits">
+        <li data-t="lim1">“No evidence of an edge” is not proof that no edge exists. Ten years of data can only reveal large edges; the detection limit in step 8 shows how large.</li>
+        <li data-t="lim2">Each rule is tested with settings fixed in advance. Tuned versions were not tested, and tuning would raise the bar that luck sets.</li>
+        <li data-t="lim3">Trading is simulated at the daily close with a flat cost of 0.05% per trade, also checked at 0%, 0.10% and 0.20%. Real spreads, taxes and slippage vary by market.</li>
+        <li data-t="lim4">The main study uses index prices, which cannot be traded directly and exclude dividends, with idle cash earning nothing. The ETF check covers 15 of the 16 indices: the Shanghai fund’s data failed the quality checks, and Taiwan’s cash return uses the US Treasury bill rate.</li>
+        <li data-t="lim5">Each rule is tested on its own, either invested or in cash, with a long/short version as a robustness check. Combinations of rules, position sizing and leverage are outside the scope.</li>
+        <li data-t="lim6">“Luck” is defined by the three simulation methods. If real markets carry a kind of randomness that none of them reproduces, the p-values could be off; the calibration tests show how far each method can be misled.</li>
+        <li data-t="lim7">Prices come from one main source, Yahoo Finance, cross-checked against FRED for four indices and against each index’s ETF. Errors elsewhere cannot be ruled out entirely.</li>
+        <li data-t="lim8">The thirty-year study uses two of the three methods, which together were misled 8% to 9% of the time in calibration, so its results deserve extra caution.</li>
+        <li data-t="lim9">The 0.31% threshold allows for 16 indices within one group of rules and one study, not for every group and study combined.</li>
+        <li data-t="lim10">All results describe the past. Markets change, and a pattern that once existed can fade.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<!-- ============ Q&A ============ -->
+<div class="view" data-view="qa" hidden>
+  <section class="band intro">
+    <div class="wrap narrow">
+      <h2 class="title" data-t="qTitle">Questions and answers</h2>
+      <p class="lede" data-t="qLede">Plain answers to the questions people ask most often about Nullwalk.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap narrow qa">
+      <details><summary data-t="q1">What does Nullwalk actually test?</summary><div class="ans" data-t="a1"><p>Whether the best of a group of popular trading rules did better on a real stock index than the best of the same rules did on 2,000 simulated versions of that index with every directional pattern removed. In the simulations any success is pure luck, so if they regularly match the real result, the “winning” rule proves nothing.</p></div></details>
+      <details><summary data-t="q2">What is the p-value shown in the software?</summary><div class="ans" data-t="a2"><p>The share of simulated markets in which the best rule did at least as well as the best rule did on the real market: p = (1 + k) ÷ (2,000 + 1), where k is the number of simulated markets that matched or beat the real result. A p-value of 3% means luck matched the real result about 60 times in 2,000.</p></div></details>
+      <details><summary data-t="q3">Why compare the best rule with the best rule, rather than one rule at a time?</summary><div class="ans" data-t="a3"><p>Because trying many rules and keeping the best is itself a source of luck. Test 64 rules and one of them will look good even in a market with no pattern. Comparing the best real result with the best simulated result charges for every rule tried. This is the idea behind White’s Reality Check (2000).</p></div></details>
+      <details><summary data-t="q4">Why build the simulated markets three different ways?</summary><div class="ans" data-t="a4"><p>Each method removes directional patterns differently, and each can be misled by certain kinds of market. In calibration tests on 450 simulated markets with no directional pattern but harsher volatility than real ones, a single method raised false alarms between 1% and 18% of the time, while requiring all three kept false alarms between 1% and 3%. The verdict therefore requires a pass under all three.</p></div></details>
+      <details><summary data-t="q5">Does “no evidence of an edge” mean that trading rules do not work?</summary><div class="ans" data-t="a5"><p>No. It means the evidence is not strong enough to rule out luck. Ten years of data can only reveal large edges: to be detected four times in five on one index, the best rule in a group would typically need a Sharpe ratio about 1.2 to 1.3 above what luck gives it. Smaller edges could exist and go unnoticed.</p></div></details>
+      <details><summary data-t="q6">The best rule beat buy-and-hold on every index. Is that not proof?</summary><div class="ans" data-t="a6"><p>No. When many rules are tried, the best of them beats buy-and-hold even in markets with no pattern. On the S&amp;P 500 (SPX), the best real rule scored a Sharpe ratio of 0.80 against 0.69 for buy-and-hold, but the best of the 64 rules in a patternless market typically scores 1.10, higher than the real result.</p></div></details>
+      <details><summary data-t="q7">What about the result for Singapore’s Straits Times Index (STI)?</summary><div class="ans" data-t="a7"><p>Over 30 years, an Elder-Ray rule on the STI beat all 2,000 simulated markets on both benchmarks planned for that test, and the version chosen using data to 2016 also beat luck in the decade after. However, it is one index out of 14; its test on the later decade misses the stricter threshold needed when 14 indices are tested (p below 0.36%); and Singapore had already stood out before this test was designed, so the lead is not an independent discovery. It is treated as a lead to test on new data, not as proof.</p></div></details>
+      <details><summary data-t="q8">Why are the rules frozen, and what happens next?</summary><div class="ans" data-t="a8"><p>Any choice made after seeing results can flatter them. All 66 rules were fixed on 25 November 2026, so prices after that date played no part in choosing anything. Every quarter, Nullwalk re-tests the frozen rules on the new data; the first check is due after 25 February 2027.</p></div></details>
+      <details><summary data-t="q9">Can I use Nullwalk to decide how to trade?</summary><div class="ans" data-t="a9"><p>No. Nullwalk is an educational research project, not investment advice. It measures whether past results stand out from luck, and a rule that beat luck in the past can stop working.</p></div></details>
+      <details><summary data-t="q10">Who built Nullwalk, and can I check the work?</summary><div class="ans" data-t="a10"><p>Hyunsang Yoo designed the study and interpreted the results; the code was written by an AI assistant (Claude, by Anthropic) under his direction and verified with automated tests. Every design decision was recorded before results were seen. The code, the decision log, the data fingerprints and the full results are on GitHub, and the software on this site recalculates every verdict in your browser from precomputed tables.</p></div></details>
+    </div>
+  </section>
+</div>
+
+<!-- ============ References ============ -->
+<div class="view" data-view="references" hidden>
+  <section class="band intro">
+    <div class="wrap narrow">
+      <h2 class="title" data-t="rTitle">References</h2>
+      <p class="lede" data-t="rLede">The research Nullwalk builds on, the sources of its data, and the software and typefaces it uses.</p>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap narrow refs">
+      <h2 data-t="rLit">Research</h2>
+      <ol class="reflist">
+        <li>Brock, W., Lakonishok, J., &amp; LeBaron, B. (1992). Simple technical trading rules and the stochastic properties of stock returns. <i>The Journal of Finance</i>, 47(5), 1731–1764. <a href="https://doi.org/10.1111/j.1540-6261.1992.tb04681.x">doi.org/10.1111/j.1540-6261.1992.tb04681.x</a><span class="why" data-t="r1">The classic test of moving-average and trading-range rules against simulated benchmarks, on a century of Dow Jones data.</span></li>
+        <li>Sullivan, R., Timmermann, A., &amp; White, H. (1999). Data-snooping, technical trading rule performance, and the bootstrap. <i>The Journal of Finance</i>, 54(5), 1647–1691. <a href="https://doi.org/10.1111/0022-1082.00163">doi.org/10.1111/0022-1082.00163</a><span class="why" data-t="r2">Re-examined those rules while correcting for data snooping: the closest ancestor of this project.</span></li>
+        <li>White, H. (2000). A reality check for data snooping. <i>Econometrica</i>, 68(5), 1097–1126. <a href="https://doi.org/10.1111/1468-0262.00152">doi.org/10.1111/1468-0262.00152</a><span class="why" data-t="r3">Compare the best of many models with the best under luck. Nullwalk’s p-values follow this idea.</span></li>
+        <li>Harvey, C. R., Liu, Y., &amp; Zhu, H. (2016). … and the cross-section of expected returns. <i>The Review of Financial Studies</i>, 29(1), 5–68. <a href="https://doi.org/10.1093/rfs/hhv059">doi.org/10.1093/rfs/hhv059</a><span class="why" data-t="r4">Why findings that come from many tests need a higher bar in finance.</span></li>
+        <li>Bailey, D. H., &amp; López de Prado, M. (2014). The deflated Sharpe ratio: Correcting for selection bias, backtest overfitting, and non-normality. <i>The Journal of Portfolio Management</i>, 40(5), 94–107. <a href="https://doi.org/10.3905/jpm.2014.40.5.094">doi.org/10.3905/jpm.2014.40.5.094</a><span class="why" data-t="r5">The deflated Sharpe ratio behind the “How many tries does it take?” calculator.</span></li>
+        <li>Glosten, L. R., Jagannathan, R., &amp; Runkle, D. E. (1993). On the relation between the expected value and the volatility of the nominal excess return on stocks. <i>The Journal of Finance</i>, 48(5), 1779–1801. <a href="https://doi.org/10.1111/j.1540-6261.1993.tb05128.x">doi.org/10.1111/j.1540-6261.1993.tb05128.x</a><span class="why" data-t="r6">The GJR-GARCH volatility model behind the volatility-preserving method.</span></li>
+        <li>Barone-Adesi, G., Giannopoulos, K., &amp; Vosper, L. (1999). VaR without correlations for portfolios of derivative securities. <i>Journal of Futures Markets</i>, 19(5), 583–602.<span class="why" data-t="r7">Filtered historical simulation: reshuffling standardised returns while a volatility model rebuilds calm and turbulent periods.</span></li>
+        <li>Wu, C. F. J. (1986). Jackknife, bootstrap and other resampling methods in regression analysis. <i>The Annals of Statistics</i>, 14(4), 1261–1295. <a href="https://doi.org/10.1214/aos/1176350142">doi.org/10.1214/aos/1176350142</a><span class="why" data-t="r8">An origin of the wild bootstrap: each observation stays in place and is randomised.</span></li>
+        <li>Liu, R. Y. (1988). Bootstrap procedures under some non-i.i.d. models. <i>The Annals of Statistics</i>, 16(4), 1696–1708. <a href="https://doi.org/10.1214/aos/1176351062">doi.org/10.1214/aos/1176351062</a><span class="why" data-t="r9">Developed the wild bootstrap further; Nullwalk’s version flips the direction of each day at random.</span></li>
+        <li>Bouman, S., &amp; Jacobsen, B. (2002). The Halloween indicator, “Sell in May and go away”: Another puzzle. <i>American Economic Review</i>, 92(5), 1618–1635. <a href="https://doi.org/10.1257/000282802762024683">doi.org/10.1257/000282802762024683</a><span class="why" data-t="r10">Documented the “Sell in May” effect across international markets.</span></li>
+        <li>Ariel, R. A. (1987). A monthly effect in stock returns. <i>Journal of Financial Economics</i>, 18(1), 161–174.<span class="why" data-t="r11">An early study of returns concentrated around the turn of the month.</span></li>
+        <li>Lakonishok, J., &amp; Smidt, S. (1988). Are seasonal anomalies real? A ninety-year perspective. <i>The Review of Financial Studies</i>, 1(4), 403–425. <a href="https://doi.org/10.1093/rfs/1.4.403">doi.org/10.1093/rfs/1.4.403</a><span class="why" data-t="r12">Ninety years of evidence on turn-of-the-month and other calendar effects.</span></li>
+      </ol>
+      <h2 data-t="rData">Data</h2>
+      <ul class="plain">
+        <li data-t="d1">Index and ETF prices: Yahoo Finance.</li>
+        <li data-t="d2">Short-term interest rates, and a second price source for four indices: FRED, Federal Reserve Bank of St. Louis.</li>
+        <li data-t="d3">Cash rates for Hong Kong and Singapore: Hong Kong Monetary Authority; Monetary Authority of Singapore.</li>
+        <li data-t="d4">The raw price files are not redistributed; the project records a SHA-256 fingerprint of every file downloaded.</li>
+      </ul>
+      <h2 data-t="rSoft">Software and typefaces</h2>
+      <ol class="reflist">
+        <li>Harris, C. R., et al. (2020). Array programming with NumPy. <i>Nature</i>, 585, 357–362. <a href="https://doi.org/10.1038/s41586-020-2649-2">doi.org/10.1038/s41586-020-2649-2</a></li>
+        <li>McKinney, W. (2010). Data structures for statistical computing in Python. <i>Proceedings of the 9th Python in Science Conference</i>, 56–61. <a href="https://doi.org/10.25080/Majora-92bf1922-00a">doi.org/10.25080/Majora-92bf1922-00a</a></li>
+        <li data-t="s3x">Typefaces: Geist and Geist Mono (Vercel), Inter Tight, Noto Sans KR and Noto Sans SC, all under the SIL Open Font License, served by Google Fonts. Flags: flag-icons by Panayiotis Lipiridis (MIT licence).</li>
+      </ol>
+      <h2 data-t="rLic">Licence</h2>
+      <p data-t="rLicP">Nullwalk’s code and text are released under the MIT licence, © 2026 Hyunsang Yoo. The price data are not included and remain subject to their providers’ terms.</p>
+    </div>
+  </section>
+</div>
 
 <footer class="band foot">
   <div class="wrap">
-    <p><strong>Educational project, not investment advice.</strong> A rule that beat luck in the past can stop working.</p>
-    <p>NullBench is by <strong>Hyunsang Yoo</strong>. The research question, design and interpretation are the author's own; the code was written by an AI assistant (Claude, by Anthropic) under the author's direction and checked by automated tests. <span id="repo"></span></p>
+    <p data-t="foot1"><strong>Educational project. Not investment advice.</strong> A rule that beat luck in the past can stop working.</p>
+    <p class="motto" lang="en">In faith, we trust.</p>
+    <p class="fine" data-t="fine">© 2026 Hyunsang Yoo · MIT licence</p>
   </div>
 </footer>
 
-<div class="mini" id="mini"><span id="minitext"></span><button type="button" id="minigo">See result</button></div>
-<noscript><p class="band">NullBench needs JavaScript to work out its results.</p></noscript>
+<div class="mini" id="mini"><span id="minitext"></span><button type="button" id="minigo" data-t="seeResult">See result</button></div>
+<noscript><p class="band">Nullwalk needs JavaScript to calculate its results.</p></noscript>
 
 <script>
 {
-const REPO_URL = '';
+// Score tables are raw float32 files; where a host cannot serve .bin files, the same bytes are read from base64 text.
+const getTable = (stem, n) => fetch(`x/${stem}/${n}.bin`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+  .catch(() => fetch(`x/${stem}/${n}.b64.txt`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+    const b = atob(t.trim()), u = new Uint8Array(b.length);
+    for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+    return u.buffer;
+  }));
+const REPO_URL = 'https://github.com/Syndicate-Securities/nullwalk';
 const $ = s => document.querySelector(s);
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const fmtDate = s => { const [y, m, d] = s.split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
-const fmtP = p => p < 0.1 ? (p * 100).toFixed(1) + '%' : Math.round(p * 100) + '%';
+const fmtP = p => p < 0.001 ? '<0.1%' : p < 0.1 ? (p * 100).toFixed(1) + '%' : Math.round(p * 100) + '%';
 const fmt2 = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2).replace('-', '−');
 const pct = (v, d = 0) => (v * 100).toFixed(d) + '%';
 const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 100).toFixed(1) + '%';
 const years = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 3.15576e10);
-const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const word = k => WORDS[k] || String(k);
-const VERDICT = { pass: 'Beats luck', borderline: 'Too close to call', none: 'No evidence of an edge' };
-const CONFIRMED = { pass: 'Held up', borderline: 'Too close to call', none: 'Not distinguishable from luck' };
-const CHART = { pass: 'Luck rarely matches the real result', borderline: 'The real result sits at the edge of what luck produces', none: 'The real result is ordinary for a market with no pattern' };
 
 /* core:start */
 const core = {
@@ -262,85 +649,971 @@ const core = {
   },
   verdict(p, se, alpha) {
     if (p + 2 * se < alpha) return 'pass';
-    if (p - 2 * se >= alpha) return 'none';
+    if (p - 2 * se > alpha) return 'none';
     return 'borderline';
+  },
+  // the strict verdict: beats luck only if every benchmark says so; otherwise the least favourable one speaks
+  strict(tests, alpha) {
+    let worst = tests[0];
+    for (const x of tests) if (x.p > worst.p) worst = x;
+    const v = tests.every(x => this.verdict(x.p, x.se, alpha) === 'pass') ? 'pass' : this.verdict(worst.p, worst.se, alpha);
+    return { v, p: worst.p, se: worst.se, worst };
   },
   median(a) {
     const s = Float64Array.from(a).sort(), h = s.length >> 1;
     return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  },
+  quantile(a, q) {
+    const s = Float64Array.from(a).sort(), h = q * (s.length - 1), lo = Math.floor(h);
+    return lo + 1 < s.length ? s[lo] + (h - lo) * (s[lo + 1] - s[lo]) : s[lo];
+  },
+  // smallest true Sharpe boost that passes 4 times in 5: on each benchmark, the luck quantile a strict pass must beat,
+  // minus the rule's typical luck score, plus 0.84 of its spread; the largest over the benchmarks; the median over the rules
+  detect(tables, R, C, cols, pline) {
+    const need = cols.map(() => -Infinity);
+    for (const t of tables) {
+      const c = this.quantile(this.bestRow(t, R, C, cols).subarray(1), 1 - pline);
+      cols.forEach((j, k) => {
+        const x = new Float64Array(R - 1);
+        for (let r = 1; r < R; r++) x[r - 1] = t[r * C + j];
+        let m = 0; for (const v of x) m += v; m /= x.length;
+        let s = 0; for (const v of x) s += (v - m) ** 2;
+        need[k] = Math.max(need[k], c - this.median(x) + 0.84 * Math.sqrt(s / (x.length - 1)));
+      });
+    }
+    return this.median(need);
+  },
+  Phi(z) {
+    const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2);
+    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2);
+    return z >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+  },
+  invPhi(p) {
+    const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+    const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+    const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+    const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+    const lo = 0.02425;
+    if (p < lo) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    if (p > 1 - lo) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    const q = p - 0.5, r = q * q;
+    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  },
+  // deflated Sharpe ratio (Bailey and Lopez de Prado 2014), daily data, n unrelated tries
+  dsr(sharpe, n, yrs, skew, kurt) {
+    const q = 252, T = Math.max(2, Math.round(yrs * q)), sr = sharpe / Math.sqrt(q), g = 0.5772156649015329;
+    const sr0 = n > 1 ? Math.sqrt(1 / T) * ((1 - g) * this.invPhi(1 - 1 / n) + g * this.invPhi(1 - 1 / (n * Math.E))) : 0;
+    const den = Math.sqrt(Math.max(1e-12, 1 - skew * sr + (kurt - 1) / 4 * sr * sr));
+    return { deflated: this.Phi((sr - sr0) * Math.sqrt(T - 1) / den), plain: this.Phi(sr * Math.sqrt(T - 1) / den), luckBar: sr0 * Math.sqrt(q) };
   }
 };
 /* core:end */
 
-const state = { meta: null, data: {}, market: 0, sel: new Set(), tried: {}, looks: {}, res: null };
+/* ---------- Languages ----------
+   English is written into the page itself; Korean and Simplified Chinese replace it on request.
+   Flags: flag-icons 7.6.0 by Panayiotis Lipiridis, drawn as images so they show on every system.
+   Its licence, which asks for this notice to travel with the flags:
 
-function decode(b64) {
-  const bin = atob(b64), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new Float32Array(bytes.buffer);
+   The MIT License (MIT)
+
+   Copyright (c) 2013 Panayiotis Lipiridis
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of
+   this software and associated documentation files (the "Software"), to deal in
+   the Software without restriction, including without limitation the rights to
+   use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+   of the Software, and to permit persons to whom the Software is furnished to do
+   so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE. */
+const FLAG_SVG = {
+  ko: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480"><defs><clipPath id="kr-a"><path fill-opacity=".7" d="M-95.8-.4h682.7v512H-95.8z"/></clipPath></defs><g fill-rule="evenodd" clip-path="url(#kr-a)" transform="translate(89.8 .4)scale(.9375)"><path fill="#fff" d="M-95.8-.4H587v512H-95.8Z"/><g transform="rotate(-56.3 361.6 -101.3)scale(10.66667)"><g id="kr-c"><path id="kr-b" fill="#000001" d="M-6-26H6v2H-6Zm0 3H6v2H-6Zm0 3H6v2H-6Z"/><use xlink:href="#kr-b" width="100%" height="100%" y="44"/></g><path stroke="#fff" d="M0 17v10"/><path fill="#cd2e3a" d="M0-12a12 12 0 0 1 0 24Z"/><path fill="#0047a0" d="M0-12a12 12 0 0 0 0 24A6 6 0 0 0 0 0Z"/><circle cy="-6" r="6" fill="#cd2e3a"/></g><g transform="rotate(-123.7 191.2 62.2)scale(10.66667)"><use xlink:href="#kr-c" width="100%" height="100%"/><path stroke="#fff" d="M0-23.5v3M0 17v3.5m0 3v3"/></g></g></svg>',
+  en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><path fill="#bd3d44" d="M0 0h640v480H0"/><path stroke="#fff" stroke-width="37" d="M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640"/><path fill="#192f5d" d="M0 0h364.8v258.5H0"/><marker id="us-a" markerHeight="30" markerWidth="30"><path fill="#fff" d="m14 0 9 27L0 10h28L5 27z"/></marker><path fill="none" marker-mid="url(#us-a)" d="m0 0 16 11h61 61 61 61 60L47 37h61 61 60 61L16 63h61 61 61 61 60L47 89h61 61 60 61L16 115h61 61 61 61 60L47 141h61 61 60 61L16 166h61 61 61 61 60L47 192h61 61 60 61L16 218h61 61 61 61 60z"/></svg>',
+  zh: '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480"><defs><path id="cn-a" fill="#ff0" d="M-.6.8 0-1 .6.8-1-.3h2z"/></defs><path fill="#ee1c25" d="M0 0h640v480H0z"/><use xlink:href="#cn-a" width="30" height="20" transform="matrix(71.9991 0 0 72 120 120)"/><use xlink:href="#cn-a" width="30" height="20" transform="matrix(-12.33562 -20.5871 20.58684 -12.33577 240.3 48)"/><use xlink:href="#cn-a" width="30" height="20" transform="matrix(-3.38573 -23.75998 23.75968 -3.38578 288 95.8)"/><use xlink:href="#cn-a" width="30" height="20" transform="matrix(6.5991 -23.0749 23.0746 6.59919 288 168)"/><use xlink:href="#cn-a" width="30" height="20" transform="matrix(14.9991 -18.73557 18.73533 14.99929 240 216)"/></svg>'
+};
+const FLAG = Object.fromEntries(Object.entries(FLAG_SVG).map(([k, s]) => [k, 'data:image/svg+xml,' + encodeURIComponent(s)]));
+const LANGS = ['ko', 'en', 'zh'];
+const LANG_NAME = { ko: '한국어', en: 'English', zh: '简体中文' };
+const HTML_LANG = { ko: 'ko', en: 'en', zh: 'zh-CN' };
+const FONT = { ko: 'Noto+Sans+KR:wght@400;500;600;700', zh: 'Noto+Sans+SC:wght@400;500;600;700' };
+
+// Rule labels are built from each rule's parameters; these turn the English label into the other languages.
+const RULE_PATTERNS = [
+  [/^In the market while (SMA|EMA)\((\d+)\) is above (?:SMA|EMA)\((\d+)\)$/,
+    (m, a, b) => `${m}(${a})가 ${m}(${b}) 위에 있는 동안 보유`, (m, a, b) => `${m}(${a})在${m}(${b})之上时持有`],
+  [/^In the market while MACD\((\d+),(\d+)\) is above its (\d+)-day signal line$/,
+    (a, b, c) => `MACD(${a},${b})가 ${c}일 시그널선 위에 있는 동안 보유`, (a, b, c) => `MACD(${a},${b})在${c}日信号线之上时持有`],
+  [/^(RSI|Stochastic RSI|Stochastic %K|Williams %R|Ultimate Oscillator)(\([\d,]+\)): buy below (-?[\d.]+), sell above (-?[\d.]+)$/,
+    (n, p, a, b) => `${({ RSI: 'RSI', 'Stochastic RSI': '스토캐스틱 RSI', 'Stochastic %K': '스토캐스틱 %K', 'Williams %R': '윌리엄스 %R', 'Ultimate Oscillator': '얼티밋 오실레이터' })[n]}${p}: ${a} 아래에서 매수, ${b} 위에서 매도`,
+    (n, p, a, b) => `${({ RSI: 'RSI', 'Stochastic RSI': '随机RSI', 'Stochastic %K': '随机指标%K', 'Williams %R': '威廉指标%R', 'Ultimate Oscillator': '终极震荡指标' })[n]}${p}：低于${a}买入，高于${b}卖出`],
+  [/^Bollinger Bands\((\d+), ([\d.]+)\): buy below the lower band, sell above the middle band$/,
+    (n, k) => `볼린저 밴드(${n}, ${k}): 하단 밴드 아래에서 매수, 중심선 위에서 매도`, (n, k) => `布林带(${n}, ${k})：跌破下轨买入，升破中轨卖出`],
+  [/^Elder-Ray\((\d+)\): buy when the EMA is rising and bear power is negative but rising; sell when the EMA falls$/,
+    n => `엘더레이(${n}): EMA가 오르고 약세력(베어 파워)이 음수지만 오를 때 매수, EMA가 내리면 매도`, n => `艾达透视指标(${n})：EMA上升且空头力量为负但回升时买入；EMA下降时卖出`],
+  [/^Sell in May: in the market November to April, in cash May to October$/,
+    () => '5월에 팔아라: 11월부터 4월까지 보유, 5월부터 10월까지 현금', () => '五月卖出：11月至次年4月持有，5月至10月持币'],
+  [/^Turn of the month: in the market for the last (\d+) and first (\d+) trading days$/,
+    (a, b) => `월말·월초: 월말 ${a}거래일과 월초 ${b}거래일 동안 보유`, (a, b) => `月末月初：在月末${a}个和月初${b}个交易日持有`],
+  [/^Breakout: buy above the (\d+)-day high, sell below the (\d+)-day low$/,
+    (a, b) => `돌파: ${a}일 최고가를 넘으면 매수, ${b}일 최저가 아래로 내려가면 매도`, (a, b) => `突破：升破${a}日高点买入，跌破${b}日低点卖出`],
+  [/^Breakout and retest \((\d+) days\): buy when a breakout level holds on a dip within (\d+) days$/,
+    (a, b) => `돌파 후 되돌림(${a}일): 돌파한 가격대가 ${b}일 안의 조정에서 지켜지면 매수`, (a, b) => `突破回踩（${a}日）：突破位在${b}日内的回调中守住时买入`],
+  [/^Higher highs and higher lows \(peaks and troughs over (\d+) days each side\)$/,
+    n => `고점·저점 상승(고점과 저점은 양쪽 ${n}일 기준)`, n => `高点低点抬升（高点与低点按两侧各${n}日判定）`],
+  [/^Fibonacci retracement: buy a ([\d.]+)% pullback after a rise of (\d+)% or more$/,
+    (a, b) => `피보나치 되돌림: ${b}% 이상 오른 뒤 ${a}% 되돌리면 매수`, (a, b) => `斐波那契回撤：上涨${b}%以上后回撤${a}%时买入`],
+  [/^Candlestick: (bullish engulfing|hammer) after three lower closes, hold (\d+) days$/,
+    (k, d) => `캔들: 종가가 사흘 연속 내린 뒤 ${k === 'hammer' ? '망치형' : '상승 장악형'}이 나오면 ${d}일 보유`, (k, d) => `K线：连续三日收低后出现${k === 'hammer' ? '锤子线' : '看涨吞没'}，持有${d}天`],
+  [/^Buy the dip: buy (\d+)% below the 252-day high, sell when it is regained$/,
+    a => `저가 매수: 252일 최고가보다 ${a}% 낮으면 매수, 그 고점을 되찾으면 매도`, a => `逢低买入：比252日高点低${a}%时买入，收复该高点时卖出`],
+  [/^Trailing stop: sell (\d+)% below the peak, buy back (\d+)% above the trough$/,
+    (a, b) => `트레일링 스톱: 고점보다 ${a}% 내리면 매도, 저점보다 ${b}% 오르면 다시 매수`, (a, b) => `移动止损：从高点回落${a}%卖出，从低点回升${b}%买回`],
+  [/^Volatility timing: in the market when (\d+)-day volatility is at or below its 1-year median$/,
+    n => `변동성 타이밍: ${n}일 변동성이 1년 중앙값 이하일 때 보유`, n => `波动率择时：${n}日波动率不高于其一年中位数时持有`],
+  [/^Gap fade: buy at an open ([\d.]+)% or more below the last close, sell at the close$/,
+    a => `갭 메우기: 시가가 전날 종가보다 ${a}% 이상 낮으면 시가에 매수, 그날 종가에 매도`, a => `缺口回补：开盘价比前一日收盘价低${a}%以上时开盘买入，当日收盘卖出`]
+];
+const REASON_PATTERNS = [
+  [/^the index's own opens are stale, so the fund's opens cannot be checked$/,
+    () => '지수 자체의 시가가 갱신되지 않아 펀드의 시가를 확인할 수 없음', () => '指数本身的开盘价不随行情更新，无法核对基金的开盘价'],
+  [/^its fund's price data failed the quality check$/,
+    () => '펀드의 가격 자료가 품질 검사를 통과하지 못함', () => '其基金的价格数据未通过质量检查'],
+  [/^its ETF's price data failed the quality check \(daily moves correlate ([-\d.]+) with the index\)$/,
+    x => `ETF의 가격 자료가 품질 검사를 통과하지 못함(지수와의 일간 변동 상관계수 ${x})`, x => `其ETF的价格数据未通过质量检查（与指数日涨跌的相关系数为${x}）`],
+  [/^its fund's opens look misprinted \(gap and rest of day correlate ([-\d.]+)\)$/,
+    x => `펀드의 시가가 잘못 기록된 것으로 보임(갭과 장중 움직임의 상관계수 ${x})`, x => `其基金的开盘价似乎有误（缺口与日内走势的相关系数为${x}）`]
+];
+const translate = (patterns, k) => s => { for (const [re, ...f] of patterns) { const m = re.exec(s); if (m) return f[k](...m.slice(1)); } return s; };
+
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const EN_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const pl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+
+// Each index's widely used code, shown after its name wherever the name does not already contain it.
+const CODE = { '^GSPC': 'SPX', '^IXIC': 'IXIC', '^DJI': 'DJIA', '^GSPTSE': 'TSX', '^FTSE': 'UKX', '^GDAXI': 'DAX', '^FCHI': 'CAC', '^STOXX50E': 'SX5E', '^KS11': 'KOSPI',
+  '^STI': 'STI', '^HSI': 'HSI', '^N225': 'N225', '^AXJO': 'XJO', '000001.SS': 'SSEC', '^NSEI': 'NIFTY', '^TWII': 'TAIEX' };
+// Short labels for the index buttons, the same in every language.
+const BTN = { '^GSPC': 'S&P 500', '^IXIC': 'Nasdaq', '^DJI': 'DJIA', '^GSPTSE': 'TSX', '^FTSE': 'FTSE 100', '^GDAXI': 'DAX', '^FCHI': 'CAC 40', '^STOXX50E': 'Euro Stoxx 50', '^KS11': 'KOSPI',
+  '^STI': 'STI', '^HSI': 'HSI', '^N225': 'Nikkei 225', '^AXJO': 'ASX 200', '000001.SS': 'SSEC', '^NSEI': 'Nifty 50', '^TWII': 'TAIEX' };
+const NAMES_EN = { '^GSPC': 'S&P 500', '^IXIC': 'Nasdaq Composite', '^DJI': 'Dow Jones Industrial Average', '^GSPTSE': 'S&P/TSX Composite', '^FTSE': 'FTSE 100', '^GDAXI': 'DAX', '^FCHI': 'CAC 40',
+  '^STOXX50E': 'Euro Stoxx 50', '^KS11': 'KOSPI', '^STI': 'Straits Times Index', '^HSI': 'Hang Seng Index', '^N225': 'Nikkei 225', '^AXJO': 'S&P/ASX 200', '000001.SS': 'Shanghai Composite',
+  '^NSEI': 'Nifty 50', '^TWII': 'Taiwan Weighted Index' };
+
+const TX = {
+  en: {
+    date: s => { const [y, m, d] = s.split('-'); return `${+d} ${EN_MONTHS[+m - 1]} ${y}`; },
+    yrs: k => EN_WORDS[k] || String(k),
+    list: a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''),
+    paren: (b, c) => `${b} (${c})`,
+    the: name => `the ${name}`,
+    etfOf: (sym, name) => `${sym}, an ETF tracking the ${name}`,
+    names: NAMES_EN,
+    verdict: { pass: 'Beats luck', borderline: 'Inconclusive', none: 'No evidence of an edge' },
+    shortv: { pass: 'beats luck', borderline: 'inconclusive', none: 'no edge' },
+    confirmed: { pass: 'Held up', borderline: 'Inconclusive', none: 'Indistinguishable from luck' },
+    chart: { pass: 'Luck rarely matches the real result', borderline: 'The real result sits at the edge of what luck produces', none: 'For a market with no pattern, the real result is ordinary' },
+    bench: { turbulence: 'Volatility-preserving', shuffle: 'Day shuffle', wild: 'Wild bootstrap' },
+    regions: { Americas: 'Americas', Europe: 'Europe', 'Asia-Pacific': 'Asia-Pacific' },
+    families: { indicators: 'Indicator rules', tactics: 'Tactics' },
+    th: { rule: 'Rule', sharpe: 'Sharpe ratio', ret: 'Return a year', inMkt: 'Time invested', trades: 'Trades a year', pAlone: 'p, alone', market: 'Index', ind45: '45 indicator rules', tac19: '19 tactics', all64: 'All 64',
+      fundInt: 'ETF, total return', from: 'From', all64y30: 'All 64, 30 years', best2016: 'Best rule to 2016', next: 'The decade after', fund: 'ETF', flip: 'Sign flip', resh: 'Reshuffled', method: 'Method', margin: '± margin', result: 'Result' },
+    loading: 'Loading…',
+    pickOne: 'Select at least one rule',
+    loadErr: 'The data could not be loaded. Open the published site, or run run_site.bat on your computer.',
+    loadingMarket: s => `Loading ${s}…`,
+    chartDefault: 'What luck produces',
+    big: (N, subj, idx) => `of ${N} simulated markets for ${subj} produced a result as good or better` + (idx ? ', under the most conservative of three methods.' : '.'),
+    best: (n, label, a, b) => `Best of your ${pl(n, 'rule')}: “${label}”. Sharpe ratio ${a}, against ${b} for buy-and-hold.`,
+    mini: (v, p, n) => `${v} · luck ${p} · ${n} rules`,
+    ex: {
+      none: (p, N, subj, n, idx) => `In ${p} of the ${N} simulated markets for ${subj}, the best of the same ${pl(n, 'rule')} did at least as well as the best rule did on the real market${idx ? ', under the most conservative of the three methods' : ''}. A result that luck matches this often is no evidence of an edge.`,
+      borderline: (p, N, idx, x) => `Luck matched the result in ${p} of ${N} simulated markets${idx ? ' under the most conservative method' : ''}, give or take ${x} percentage points of simulation noise, so the result cannot be called either way.`,
+      pass: (p, N, n, idx) => idx ? `Luck matched the result in at most ${p} of ${N} simulated markets under each of the three methods: below the 5% threshold, even after allowing for choosing the best of ${n} rules.` : `Luck matched the result in only ${p} of ${N} simulated markets for the ETF: below the 5% threshold, even after allowing for choosing the best of ${n} rules.`,
+      beatMed: (best, bh, n, med) => `The best rule outperformed buy-and-hold (Sharpe ratio ${best} against ${bh}), but in markets with no pattern the best of ${n} rules typically reaches ${med}, which is at least as high: choosing the best of many rules is enough to make one look good.`,
+      beatRare: (best, bh, n, med, p) => `The best rule outperformed buy-and-hold (Sharpe ratio ${best} against ${bh}). In markets with no pattern the best of ${n} rules typically reaches ${med}, and ${p} of them reach ${best} or more: not rare enough to rule out luck.`,
+      noBeat: (best, bh) => `None of these rules outperformed buy-and-hold (best ${best} against ${bh}).`,
+      fewTrades: k => `The best rule traded only about ${k} times in nine years, so a few fortunate trades could explain its score.`,
+      shufflePass: p => `The day-shuffle method alone would count this as a success (p ${p}). Shuffling, however, also removes calm and turbulent periods, which flatters rules that step aside during turbulence; once those periods are preserved, the result no longer stands out.`,
+      wildFail: p => `It passes the volatility-preserving method but not the wild bootstrap (p ${p}), which keeps every real day on its own date and randomises only its direction. This suggests timing that matched this market’s particular history of calm and turbulence, rather than a pattern in direction.`,
+      allAgree: 'All three simulation methods agree.',
+      heldNot: (y1, y2) => `However, the rule chosen on the first ${y1} years did not clearly hold up over the next ${y2}, which suggests luck played a part.`,
+      heldOnly: (y1, y2) => `The rule chosen on the first ${y1} years did unusually well over the next ${y2}, but one strong period in one market is weak evidence on its own.`,
+      heldBoth: (y1, y2) => `The rule chosen on the first ${y1} years also kept beating luck over the next ${y2}.`,
+      subset: (N, subj, p) => `This is one of many possible combinations. With all ${N} rules, luck matches the best result on ${subj} ${p} of the time (volatility-preserving method), which is the fairer test unless these rules were chosen before looking.`
+    },
+    session0: 'Try other rules: Nullwalk counts every rule you look at on each index and reports how often luck matches the best of all of them.',
+    session: (t, N, subj, k, p, fails) => `During this visit you have looked at ${t} of the ${N} rules on ${subj}, across ${pl(k, 'selection')}. Counting all of them, luck matches your best result ${p} of the time (volatility-preserving method)` + (fails ? ', so this finding does not survive your own search.' : '.'),
+    hist: { hold: 'Buy-and-hold', holdShort: 'Hold', real: 'Real market', realShort: 'Real', aria: (n, a, p) => `Histogram of the best Sharpe ratio in ${n} simulated markets. Real market ${a}; ${p} of simulated markets did at least as well.` },
+    dsrFill: 'Fill in every field.',
+    dsr: (p, n, bar, y, plain) => `<strong>${p}</strong> probability that the true Sharpe ratio is above zero, after ${n} ${n > 1 ? 'attempts' : 'attempt'}. ` + (n > 1 ? `Luck alone would give the best of ${n} unrelated rules a Sharpe ratio of about ${bar} over ${y} years. ` : '') + `Without adjusting for attempts: ${plain}.`,
+    fam: { apart: 'tested separately', notHere: 'not available here', of: (on, u) => `${on} of ${u}`, rules: u => pl(u, 'rule'), show: g => `Show the ${g} rules` },
+    modeIndex: left => 'Index price only: dividends excluded, and idle cash earns nothing.' + (left ? ` The ETF version is not available for this index: ${left}.` : ''),
+    modeEtf: (sym, name, tw) => `${sym}, an ETF tracking the ${name}, with dividends reinvested. Idle cash earns ${tw ? 'the US Treasury bill rate (no Taiwanese rate was available)' : 'the local short-term interest rate'}, and scores are measured above it.`,
+    status: (k, off) => `${pl(k, 'rule')} selected` + (off ? ` (${off} not available for this index)` : '') + '.',
+    pickStatus: 'Select at least one rule.',
+    acrossLede: line => `Every index and every group of rules, each tested with all of its rules under all three simulation methods. The strict verdict uses the least favourable p-value. Testing 16 indices gives luck 16 chances, so a claim that a group works somewhere needs p below ${line}.`,
+    acrossNote: (a, b, c, p, where, below, line) => `Indices where a group beats luck under the strict test: indicator rules ${a}, tactics ${b}, all 64 rules ${c}. Lowest strict p for all 64 rules: ${p}, for the ${where}, ${below ? 'below' : 'above'} the ${line} threshold. `,
+    pooledNote: (p1, p2, p3, v) => `Testing all 16 indices together on one shared calendar, with Asian markets aligned one day later and the best rule judged by its average Sharpe ratio across indices: luck matches it ${p1} of the time under the volatility-preserving method, ${p2} under the day shuffle and ${p3} under the wild bootstrap: ${v}.`,
+    clickHint: ' Select an index to open it in the software.',
+    longLede: n => `${n} indices with at least 20 years of prices, all 64 rules, tested from 1996 under the volatility-preserving method. Then the out-of-sample version: the best rule is chosen using data to November 2016 only, and that single rule is tested on the decade after.`,
+    standOut: (name, every, p, n, label, pass, pc) => `The ${name} stands out: over 30 years its best rule did better than ${every ? 'every one' : 'all but ' + p} of the simulated markets under both methods this test uses, even allowing for ${n} indices, and “${label}”, chosen on data to 2016, then ${pass ? 'beat' : 'did not clearly beat'} luck over the decade after (p ${pc}).`,
+    standTail: n => ` One index out of ${n}: a lead to keep testing on new data, not proof. The cautions are set out in the project’s README.`,
+    leftOut: r => `excluded: ${r}`,
+    leftOutCell: 'excluded',
+    calib: o => `On simulated markets with no pattern, the method raised false alarms ${o.a} of the time. With calm and turbulent periods present, the day shuffle alone raised them ${o.b} of the time and the volatility-preserving method ${o.c}. On harder simulated markets (volatility lasting years, sudden jumps, very heavy tails), false alarms were: volatility-preserving ${o.t}; day shuffle ${o.s}; wild bootstrap ${o.w}.` +
+      (o.j ? ` Requiring all three, as the verdict does: ${o.j}.` : '') + ' Ten years of data reveal only strong patterns, so the absence of evidence of an edge is not proof that none exists.',
+    gapNote: (k, line, met) => `Gaps of at least 0.5% and 1%. With ${k} indices tested, an edge somewhere needs p below ${line} on both tests: ${met ? 'met for ' + met : 'not met anywhere'}. Days on which an ETF’s opening price differed from its index’s by more than 5 percentage points were treated as data errors and skipped.`,
+    live: (d, a, b) => `Tested on ${d} trading days from ${a} to ${b}.`,
+    repo: link => `Source code and full results: ${link}.`,
+    langLabel: 'Language',
+    groups: null,
+    gdesc: {
+      'SMA crossover': 'Two simple moving averages of the closing price. The rule stays invested while the shorter average is above the longer one.',
+      'EMA crossover': 'The same idea with exponential moving averages, which give more weight to recent prices.',
+      MACD: 'The gap between a fast and a slow exponential average. The rule stays invested while that gap is above its own smoothed signal line.',
+      RSI: 'The Relative Strength Index compares recent gains with recent losses on a 0 to 100 scale. The rule buys when it is low (oversold) and sells when it recovers.',
+      'Stochastic RSI': 'Where the RSI sits within its own recent range, on a 0 to 1 scale, which makes it more sensitive. Buy when low, sell when high.',
+      'Stochastic %K': 'Where the close sits within the recent high-to-low range, on a 0 to 100 scale. Buy near the bottom of the range, sell higher up.',
+      'Williams %R': 'The same measure counted down from the top of the range, from 0 to −100. Buy when deeply negative, sell as it rises.',
+      'Ultimate Oscillator': 'Buying pressure over three time spans (7, 14 and 28 days) blended into one 0 to 100 reading. Buy when low, sell when high.',
+      'Bollinger Bands': 'A 20-day average with bands a set number of standard deviations above and below. Buy below the lower band, sell above the average.',
+      'Elder-Ray': 'Compares each day’s low with an exponential average (“bear power”). Buys pullbacks while the average is rising, and sells when it turns down.',
+      'Sell in May': 'Invested from November to April, in cash from May to October.',
+      'Turn of the month': 'Invested only around the turn of each month: the last few and the first few trading days.',
+      Breakout: 'Buy when the price closes above its highest level of recent weeks; sell when it falls below a shorter-term low.',
+      'Breakout and retest': 'After a breakout, wait up to ten days for a dip back to the breakout level; buy if the level holds, and exit if it breaks.',
+      'Higher highs and higher lows': 'Invested while the latest swing high and swing low are both above the previous ones, the textbook uptrend; out if the price breaks the latest low.',
+      'Fibonacci retracement': 'After a rise of 5% or more, buy when the price gives back 50% or 61.8% of the rise.',
+      'Candlestick patterns': 'A bullish engulfing or hammer candle after three lower closes; buy and hold for five days.',
+      'Buy the dip': 'Buy when the index is 10% or 20% below its one-year high, and sell when the high is regained.',
+      'Trailing stop': 'Sell when the price falls a set percentage below its peak; buy back when it rises the same percentage above its trough.',
+      'Volatility timing': 'Invested only when recent volatility is at or below its one-year median.',
+      'Gap fade': 'Buy at the open after the market opens sharply lower, and sell at the same day’s close. Tested separately because it trades within the day.'
+    },
+    confirm1: (d1, d2, label, a, b) => `Chosen using ${d1} to ${d2} only: <strong>“${label}”</strong>, with a Sharpe ratio of ${a} in that period, against ${b} for buy-and-hold.`,
+    confirm2: (d3, c, e, none, tim, tpy) => `From then to ${d3} it scored <strong>${c}</strong>, against ${e} for buy-and-hold. ` + (none ? 'It did not trade at all in these years.' : `It was invested ${tim} of the time and traded about ${tpy} times a year.`),
+    confirm3: (p, x) => `Luck does this well ${p} of the time (± ${x} points, volatility-preserving method).`,
+    rulesTitle: (n, subj) => `Your ${pl(n, 'rule')} on ${subj}`,
+    rulesNote: (a, ret, dd, idx, cash, series) => `Buy-and-hold: Sharpe ratio ${a}, ${ret} a year, largest fall ${dd}.` + (idx ? '' : ` Returns are measured above cash, which earned about ${cash} a year (${series}).`) +
+      ' “p, alone” treats each rule as if it were the only one tested (volatility-preserving method), so it does not allow for choosing among rules; the verdict does.',
+    steps: {
+      ctx: (name, basis, n) => `Current selection: ${name} · ${basis} · ${pl(n, 'rule')}.`,
+      basisIdx: 'index prices',
+      basisEtf: sym => `${sym}, ETF total return`,
+      t1: 'Score every rule on the real market',
+      b1: (d1, d2, etf) => `Each rule’s daily returns from ${d1} to ${d2}, after trading costs${etf ? ' and measured above cash' : ''}, are turned into an annualised Sharpe ratio: the average daily return divided by its standard deviation, scaled to a year.`,
+      f1: 'SR = (mean of daily returns ÷ their standard deviation) × √252',
+      r1: (n, label, sr, bh) => `Best of your ${pl(n, 'rule')}: “${label}”, with SR = ${sr}. Buy-and-hold: SR = ${bh}.`,
+      t2: 'Run the same rules on simulated markets',
+      b2: (N, n, med) => `The same ${pl(n, 'rule')} run on ${N} simulated markets from which every directional pattern has been removed, so any success there is luck. In each one only the best Sharpe ratio is kept, exactly as for the real market. The typical (median) best is ${med}.`,
+      t3: 'Count how often luck did as well',
+      f3: (k, N, p) => `p = (1 + ${k}) ÷ (${N} + 1) = ${p}`,
+      b3: (k, N, real, method) => `Under the ${method.toLowerCase()} method, ${k} of the ${N} simulated markets produced a best result of ${real} or higher. Adding one to the count and to the total treats the real market as one more draw, the standard convention for simulation-based p-values.`,
+      t4: 'Allow for simulation noise',
+      f4: (N, se, m) => `SE = √(p × (1 − p) ÷ ${N}) = ${se} points\nmargin = ± 2 SE = ± ${m} points`,
+      b4: 'Because the number of simulations is finite, p is itself an estimate. The margin covers about 95% of the noise that comes from the simulation.',
+      t5: 'Repeat with three simulation methods',
+      b5: 'Each method removes directional patterns in a different way. The verdict uses the least favourable result.',
+      b5etf: 'For ETF prices, only the volatility-preserving method was run.',
+      t6: 'Apply the decision rule',
+      f6: 'Beats luck     p + 2 SE < 5% under every method\nNo evidence    p − 2 SE > 5%\nOtherwise      inconclusive',
+      r6: (p, m) => `p = ${p} ± ${m} points.`,
+      t7: 'Check that the winner holds up',
+      t8: 'Know what the test can detect',
+      f8: 'δ ≈ c − m + 0.84 σ',
+      b8: d => `The smallest edge this test would catch four times in five: a rule about ${d} of Sharpe ratio better than luck typically makes it look. Here c is the threshold a strict pass must beat, m the rule’s typical score in simulated markets and σ their spread; 0.84 is the 80th percentile of the normal distribution. The largest value across the methods is used, and the median across your rules is shown.`,
+      t9: 'Account for your own search'
+    },
+    markets: null, rule: s => s, reason: s => s
+  },
+  ko: {
+    date: s => { const [y, m, d] = s.split('-'); return `${y}년 ${+m}월 ${+d}일`; },
+    yrs: k => String(k),
+    list: a => a.join(', '),
+    paren: (b, c) => `${b}(${c})`,
+    the: name => name,
+    etfOf: (sym, name) => `${name} 추종 ETF ${sym}`,
+    names: { '^GSPC': 'S&P 500', '^IXIC': '나스닥 종합지수', '^DJI': '다우존스 산업평균지수', '^GSPTSE': 'S&P/TSX 종합지수', '^FTSE': 'FTSE 100', '^GDAXI': '독일 DAX', '^FCHI': '프랑스 CAC 40',
+      '^STOXX50E': '유로 스톡스 50', '^KS11': '코스피', '^STI': '스트레이츠 타임스 지수', '^HSI': '항셍지수', '^N225': '닛케이 225', '^AXJO': 'S&P/ASX 200', '000001.SS': '상하이 종합지수',
+      '^NSEI': '니프티 50', '^TWII': '대만 가권지수' },
+    verdict: { pass: '운 이상의 성과', borderline: '판단 유보', none: '우위의 근거 없음' },
+    shortv: { pass: '운 이상', borderline: '유보', none: '우위 없음' },
+    confirmed: { pass: '유지됨', borderline: '판단 유보', none: '운과 구별되지 않음' },
+    chart: { pass: '운이 실제 결과에 도달하는 경우는 드뭅니다', borderline: '실제 결과는 운이 만들어 내는 범위의 경계에 있습니다', none: '패턴이 없는 시장에서도 실제 결과는 흔한 수준입니다' },
+    bench: { turbulence: '변동성 구조 보존', shuffle: '거래일 재배열', wild: '와일드 부트스트랩' },
+    regions: { Americas: '미주', Europe: '유럽', 'Asia-Pacific': '아시아·태평양' },
+    families: { indicators: '지표 규칙', tactics: '매매 전술' },
+    th: { rule: '규칙', sharpe: '샤프 지수', ret: '연 수익률', inMkt: '투자 비중', trades: '연 거래 횟수', pAlone: '단독 p값', market: '지수', ind45: '지표 규칙 45개', tac19: '매매 전술 19개', all64: '전체 64개',
+      fundInt: 'ETF 총수익', from: '시작 연도', all64y30: '전체 64개, 30년', best2016: '2016년까지의 최고 규칙', next: '이후 10년', fund: 'ETF', flip: '부호 반전', resh: '재배열', method: '방식', margin: '± 오차', result: '결과' },
+    loading: '불러오는 중…',
+    pickOne: '규칙을 하나 이상 선택하세요',
+    loadErr: '데이터를 불러오지 못했습니다. 공개된 사이트를 열거나, 컴퓨터에서 run_site.bat를 실행하세요.',
+    loadingMarket: s => `${s} 불러오는 중…`,
+    chartDefault: '운이 만들어 내는 결과',
+    big: (N, subj, idx) => `${subj}의 모의 시장 ${N}개 가운데 실제와 같거나 더 나은 결과를 낸 비율` + (idx ? '(세 가지 방식 중 가장 보수적인 기준).' : '.'),
+    best: (n, label, a, b) => `선택한 규칙 ${n}개 중 최고: “${label}”. 샤프 지수 ${a}, 매수 후 보유 ${b}.`,
+    mini: (v, p, n) => `${v} · 운 ${p} · 규칙 ${n}개`,
+    ex: {
+      none: (p, N, subj, n, idx) => `${subj}의 모의 시장 ${N}개 중 ${p}에서, 같은 규칙 ${n}개 가운데 최고의 성과가 실제 시장의 최고 규칙과 같거나 더 나았습니다${idx ? '(세 가지 방식 중 가장 보수적인 기준)' : ''}. 운이 이만큼 자주 따라잡는 결과는 우위의 근거가 되지 못합니다.`,
+      borderline: (p, N, idx, x) => `모의 시장 ${N}개 중 ${p}에서 운이 이 결과를 따라잡았습니다${idx ? '(가장 보수적인 방식 기준)' : ''}. 시뮬레이션 자체의 오차가 ±${x}%포인트이므로 어느 쪽으로도 판단할 수 없습니다.`,
+      pass: (p, N, n, idx) => idx ? `세 가지 방식 각각에서 모의 시장 ${N}개 중 운이 이 결과를 따라잡은 비율은 최대 ${p}였습니다. 규칙 ${n}개 중 최고를 골랐다는 점을 감안해도 5% 임계값 아래입니다.` : `ETF의 모의 시장 ${N}개 중 운이 이 결과를 따라잡은 비율은 ${p}에 불과했습니다. 규칙 ${n}개 중 최고를 골랐다는 점을 감안해도 5% 임계값 아래입니다.`,
+      beatMed: (best, bh, n, med) => `최고 규칙은 매수 후 보유보다 나은 성과를 냈습니다(샤프 지수 ${best} 대 ${bh}). 그러나 패턴이 없는 시장에서도 규칙 ${n}개 중 최고는 보통 ${med}에 이르러 그 이상입니다. 여러 규칙 중 최고를 고르는 것만으로도 하나는 좋아 보이게 됩니다.`,
+      beatRare: (best, bh, n, med, p) => `최고 규칙은 매수 후 보유보다 나은 성과를 냈습니다(샤프 지수 ${best} 대 ${bh}). 패턴이 없는 시장에서 규칙 ${n}개 중 최고는 보통 ${med}이며, 그중 ${p}가 ${best} 이상에 이릅니다. 운을 배제할 만큼 드물지 않습니다.`,
+      noBeat: (best, bh) => `이 규칙들 중 매수 후 보유보다 나은 성과를 낸 규칙은 없습니다(최고 ${best} 대 ${bh}).`,
+      fewTrades: k => `최고 규칙은 9년 동안 약 ${k}번만 거래했으므로, 운 좋은 거래 몇 번만으로도 그 성과를 설명할 수 있습니다.`,
+      shufflePass: p => `거래일 재배열 방식만으로는 이 결과를 성공으로 판정합니다(p ${p}). 그러나 재배열은 안정기와 변동기의 구분도 함께 없애므로, 변동기를 피하는 규칙이 유리해 보입니다. 변동성 구조를 보존하면 이 결과는 더 이상 두드러지지 않습니다.`,
+      wildFail: p => `변동성 구조 보존 방식은 통과하지만 와일드 부트스트랩은 통과하지 못합니다(p ${p}). 와일드 부트스트랩은 실제 거래일을 제 날짜에 둔 채 방향만 무작위로 정합니다. 이는 방향의 패턴이라기보다, 이 시장 특유의 안정기와 변동기의 흐름에 맞아떨어진 타이밍을 시사합니다.`,
+      allAgree: '세 가지 시뮬레이션 방식의 결론이 모두 같습니다.',
+      heldNot: (y1, y2) => `다만 처음 ${y1}년의 자료로 고른 규칙은 이후 ${y2}년 동안 뚜렷하게 유지되지 않았으므로, 운이 작용했을 가능성이 있습니다.`,
+      heldOnly: (y1, y2) => `처음 ${y1}년의 자료로 고른 규칙이 이후 ${y2}년 동안 이례적으로 좋은 성과를 냈지만, 한 시장의 한 시기만으로는 근거가 약합니다.`,
+      heldBoth: (y1, y2) => `처음 ${y1}년의 자료로 고른 규칙은 이후 ${y2}년 동안에도 계속 운을 넘어섰습니다.`,
+      subset: (N, subj, p) => `이는 선택 가능한 수많은 조합 중 하나입니다. 규칙 ${N}개 전체로 보면 ${subj}에서 운이 최고 결과를 따라잡는 비율은 ${p}입니다(변동성 구조 보존 방식). 결과를 보기 전에 규칙을 정한 것이 아니라면 이쪽이 더 공정한 검정입니다.`
+    },
+    session0: '다른 규칙도 시험해 보세요. Nullwalk는 지수마다 살펴본 규칙을 모두 집계해, 그 전체 중 최고 결과를 운이 얼마나 자주 따라잡는지 알려 줍니다.',
+    session: (t, N, subj, k, p, fails) => `이번 방문에서 ${subj}의 규칙 ${N}개 중 ${t}개를 ${k}번의 선택에 걸쳐 살펴보았습니다. 이를 모두 감안하면 운이 최고 결과를 따라잡는 비율은 ${p}입니다(변동성 구조 보존 방식)` + (fails ? '. 따라서 본인의 탐색 과정을 감안하면 이 결과는 유지되지 않습니다.' : '.'),
+    hist: { hold: '매수 후 보유', holdShort: '보유', real: '실제 시장', realShort: '실제', aria: (n, a, p) => `모의 시장 ${n}개의 최고 샤프 지수 히스토그램. 실제 시장 ${a}. 모의 시장의 ${p}가 그 이상을 기록했습니다.` },
+    dsrFill: '모든 항목을 입력하세요.',
+    dsr: (p, n, bar, y, plain) => `<strong>${p}</strong>: ${n}번의 시도를 감안할 때 실제 샤프 지수가 0보다 클 확률. ` + (n > 1 ? `운만으로도 서로 무관한 규칙 ${n}개 중 최고는 ${y}년 동안 샤프 지수 약 ${bar}를 얻습니다. ` : '') + `시도 횟수를 감안하지 않으면 ${plain}입니다.`,
+    fam: { apart: '별도 검정', notHere: '이 지수에는 없음', of: (on, u) => `${u}개 중 ${on}개`, rules: u => `규칙 ${u}개`, show: g => `${g} 규칙 보기` },
+    modeIndex: left => '지수 가격만 사용: 배당 제외, 대기 현금 수익 없음.' + (left ? ` 이 지수는 ETF 버전을 제공하지 않습니다: ${left}.` : ''),
+    modeEtf: (sym, name, tw) => `${name} 추종 ETF ${sym}, 배당 재투자. 대기 현금은 ${tw ? '미국 단기 국채 금리를 받습니다(대만 금리를 구할 수 없었음)' : '현지 단기 금리를 받습니다'}. 성과는 이 현금 수익을 초과하는 부분으로 측정합니다.`,
+    status: (k, off) => `규칙 ${k}개 선택됨` + (off ? ` (${off}개는 이 지수에서 사용할 수 없음)` : '') + '.',
+    pickStatus: '규칙을 하나 이상 선택하세요.',
+    acrossLede: line => `모든 지수와 규칙군을 각각의 전체 규칙으로, 세 가지 시뮬레이션 방식 모두에서 검정했습니다. 엄격한 판정은 가장 불리한 p값을 사용합니다. 16개 지수를 검정하면 운에 16번의 기회를 주는 셈이므로, 어떤 규칙군이 ‘어딘가에서’ 통한다고 주장하려면 p값이 ${line} 미만이어야 합니다.`,
+    acrossNote: (a, b, c, p, where, below, line) => `엄격한 검정에서 규칙군이 운을 넘어선 지수의 수: 지표 규칙 ${a}개, 매매 전술 ${b}개, 전체 64개 규칙 ${c}개. 전체 64개 규칙의 최저 엄격 p값: ${where}의 ${p}로, ${line} 임계값${below ? ' 미만' : ' 초과'}. `,
+    pooledNote: (p1, p2, p3, v) => `16개 지수 전체를 하나의 공통 달력으로 묶어 검정한 결과(아시아 시장은 하루 늦게 정렬하고, 지수 평균 샤프 지수가 가장 높은 규칙을 기준으로 함), 운이 이를 따라잡는 비율은 변동성 구조 보존 ${p1}, 거래일 재배열 ${p2}, 와일드 부트스트랩 ${p3}였습니다: ${v}.`,
+    clickHint: ' 지수를 선택하면 소프트웨어에서 열립니다.',
+    longLede: n => `20년 이상의 가격 자료가 있는 ${n}개 지수에서 64개 규칙 전체를 1996년부터 변동성 구조 보존 방식으로 검정했습니다. 이어서 표본 외 검정을 실시했습니다. 2016년 11월까지의 자료만으로 최고 규칙을 고른 뒤, 그 규칙 하나를 이후 10년에 검정했습니다.`,
+    standOut: (name, every, p, n, label, pass, pc) => `${name}이(가) 두드러집니다. 30년 동안 이 지수의 최고 규칙은 이 검정이 쓰는 두 방식 모두에서 모의 시장 ${every ? '전부' : `중 ${p}를 제외한 전부`}보다 나은 성과를 냈고, ${n}개 지수를 감안해도 마찬가지입니다. 2016년까지의 자료로 고른 “${label}”은(는) 이후 10년 동안 운을 ${pass ? '넘어섰습니다' : '뚜렷하게 넘어서지 못했습니다'}(p ${pc}).`,
+    standTail: n => ` ${n}개 지수 중 하나일 뿐이므로, 증명이 아니라 새 데이터로 계속 검증할 단서입니다. 주의할 점은 프로젝트 README에 정리되어 있습니다.`,
+    leftOut: r => `제외: ${r}`,
+    leftOutCell: '제외',
+    calib: o => `패턴이 없는 모의 시장에서 이 방법이 잘못된 경보를 낸 비율은 ${o.a}였습니다. 안정기와 변동기가 있는 시장에서는 거래일 재배열만 쓰면 ${o.b}, 변동성 구조 보존 방식은 ${o.c}였습니다. 더 까다로운 모의 시장(수년간 지속되는 변동성, 급격한 점프, 매우 두꺼운 꼬리)에서 잘못된 경보의 비율은 변동성 구조 보존 ${o.t}, 거래일 재배열 ${o.s}, 와일드 부트스트랩 ${o.w}였습니다.` +
+      (o.j ? ` 판정처럼 세 방식을 모두 요구하면 ${o.j}입니다.` : '') + ' 10년의 자료로는 강한 패턴만 드러나므로, 우위의 근거가 없다는 것이 우위가 없다는 증명은 아닙니다.',
+    gapNote: (k, line, met) => `갭 기준은 0.5% 이상과 1% 이상입니다. ${k}개 지수를 검정했으므로, 어딘가에서 우위가 있다고 하려면 두 검정 모두에서 p값이 ${line} 미만이어야 합니다: ${met ? met + '에서 충족' : '어디에서도 충족되지 않음'}. ETF의 시가가 지수의 시가와 5%포인트 넘게 차이 난 날은 자료 오류로 보고 제외했습니다.`,
+    live: (d, a, b) => `${a}부터 ${b}까지 ${d}거래일에 대해 검정했습니다.`,
+    repo: link => `소스 코드와 전체 결과: ${link}.`,
+    langLabel: '언어',
+    groups: { 'SMA crossover': 'SMA 교차', 'EMA crossover': 'EMA 교차', MACD: 'MACD', RSI: 'RSI', 'Stochastic RSI': '스토캐스틱 RSI', 'Stochastic %K': '스토캐스틱 %K', 'Williams %R': '윌리엄스 %R', 'Ultimate Oscillator': '얼티밋 오실레이터', 'Bollinger Bands': '볼린저 밴드', 'Elder-Ray': '엘더레이', 'Sell in May': '5월에 팔아라', 'Turn of the month': '월말·월초 효과', Breakout: '돌파', 'Breakout and retest': '돌파 후 되돌림', 'Higher highs and higher lows': '고점·저점 상승', 'Fibonacci retracement': '피보나치 되돌림', 'Candlestick patterns': '캔들 패턴', 'Buy the dip': '저가 매수', 'Trailing stop': '트레일링 스톱', 'Volatility timing': '변동성 타이밍', 'Gap fade': '갭 메우기' },
+    gdesc: {
+      'SMA crossover': '종가의 단순 이동평균 두 개를 비교합니다. 단기 평균이 장기 평균보다 위에 있는 동안 투자합니다.',
+      'EMA crossover': '같은 원리를 최근 가격에 더 큰 가중치를 두는 지수 이동평균으로 적용합니다.',
+      MACD: '단기와 장기 지수 이동평균의 차이입니다. 이 차이가 자체 신호선보다 위에 있는 동안 투자합니다.',
+      RSI: '상대강도지수는 최근 상승폭과 하락폭을 0~100 척도로 비교합니다. 낮을 때(과매도) 매수하고 회복하면 매도합니다.',
+      'Stochastic RSI': 'RSI가 최근 자체 범위에서 어디에 있는지를 0~1 척도로 나타내 더 민감하게 반응합니다. 낮을 때 매수, 높을 때 매도합니다.',
+      'Stochastic %K': '종가가 최근 고가·저가 범위에서 어디에 있는지를 0~100 척도로 나타냅니다. 범위 하단에서 매수하고 위쪽에서 매도합니다.',
+      'Williams %R': '같은 지표를 범위의 꼭대기에서부터 0~−100으로 셉니다. 크게 음수일 때 매수하고 올라오면 매도합니다.',
+      'Ultimate Oscillator': '세 기간(7·14·28일)의 매수 압력을 0~100의 한 값으로 합칩니다. 낮을 때 매수, 높을 때 매도합니다.',
+      'Bollinger Bands': '20일 평균의 위아래로 일정한 표준편차만큼 떨어진 밴드를 둡니다. 하단 밴드 아래에서 매수하고 평균 위에서 매도합니다.',
+      'Elder-Ray': '매일의 저가를 지수 이동평균과 비교합니다(‘약세력’). 평균이 오르는 동안의 조정에서 매수하고, 평균이 꺾이면 매도합니다.',
+      'Sell in May': '11월부터 4월까지 투자하고, 5월부터 10월까지는 현금으로 보유합니다.',
+      'Turn of the month': '매달 월말 며칠과 월초 며칠의 거래일에만 투자합니다.',
+      Breakout: '최근 몇 주의 최고가를 넘어 마감하면 매수하고, 더 짧은 기간의 최저가 아래로 내려가면 매도합니다.',
+      'Breakout and retest': '돌파 후 최대 10일 동안 돌파 가격대로의 조정을 기다립니다. 그 가격대가 지켜지면 매수하고, 무너지면 청산합니다.',
+      'Higher highs and higher lows': '최근 고점과 저점이 모두 직전보다 높은 교과서적 상승 추세 동안 투자하고, 최근 저점이 깨지면 빠져나옵니다.',
+      'Fibonacci retracement': '5% 이상 오른 뒤 상승분의 50% 또는 61.8%를 되돌리면 매수합니다.',
+      'Candlestick patterns': '종가가 사흘 연속 하락한 뒤 상승 장악형이나 망치형 캔들이 나오면 매수해 5일간 보유합니다.',
+      'Buy the dip': '지수가 1년 최고가보다 10% 또는 20% 낮을 때 매수하고, 그 고점을 회복하면 매도합니다.',
+      'Trailing stop': '가격이 고점에서 일정 비율 하락하면 매도하고, 저점에서 같은 비율 상승하면 다시 매수합니다.',
+      'Volatility timing': '최근 변동성이 1년 중앙값 이하일 때만 투자합니다.',
+      'Gap fade': '시장이 크게 낮게 시작한 날 시가에 매수해 같은 날 종가에 매도합니다. 하루 안에서 거래하므로 별도로 검정합니다.'
+    },
+    confirm1: (d1, d2, label, a, b) => `${d1}부터 ${d2}까지의 자료만으로 선택: <strong>“${label}”</strong>. 해당 기간 샤프 지수 ${a}, 매수 후 보유 ${b}.`,
+    confirm2: (d3, c, e, none, tim, tpy) => `그 후 ${d3}까지 샤프 지수는 <strong>${c}</strong>, 매수 후 보유는 ${e}였습니다. ` + (none ? '이 기간에는 한 번도 거래하지 않았습니다.' : `기간의 ${tim} 동안 투자했고, 연평균 약 ${tpy}번 거래했습니다.`),
+    confirm3: (p, x) => `운이 이만큼의 성과를 내는 비율: ${p}(±${x}%포인트, 변동성 구조 보존 방식).`,
+    rulesTitle: (n, subj) => `${subj}에서 선택한 규칙 ${n}개`,
+    rulesNote: (a, ret, dd, idx, cash, series) => `매수 후 보유: 샤프 지수 ${a}, 연 ${ret}, 최대 낙폭 ${dd}.` + (idx ? '' : ` 수익률은 현금 수익을 초과하는 부분이며, 현금은 연 약 ${cash}를 벌었습니다(${series}).`) +
+      ' ‘단독 p값’은 각 규칙을 유일하게 검정한 규칙처럼 계산한 값(변동성 구조 보존 방식)으로, 여러 규칙 중에서 고른 효과를 보정하지 않습니다. 판정은 이를 보정합니다.',
+    steps: {
+      ctx: (name, basis, n) => `현재 선택: ${name} · ${basis} · 규칙 ${n}개.`,
+      basisIdx: '지수 가격',
+      basisEtf: sym => `${sym}, ETF 총수익`,
+      t1: '실제 시장에서 모든 규칙의 성과 측정',
+      b1: (d1, d2, etf) => `${d1}부터 ${d2}까지 각 규칙의 일별 수익률을 거래 비용을 차감해${etf ? ' 현금 수익 초과분으로' : ''} 연율화된 샤프 지수로 환산합니다. 일평균 수익률을 그 표준편차로 나눈 뒤 연 단위로 환산한 값입니다.`,
+      f1: 'SR = (일평균 수익률 ÷ 일별 수익률의 표준편차) × √252',
+      r1: (n, label, sr, bh) => `선택한 규칙 ${n}개 중 최고: “${label}”, SR = ${sr}. 매수 후 보유: SR = ${bh}.`,
+      t2: '같은 규칙을 모의 시장에서 실행',
+      b2: (N, n, med) => `같은 규칙 ${n}개를 방향성 패턴을 모두 제거한 모의 시장 ${N}개에서 실행합니다. 그곳에서의 성공은 모두 운입니다. 실제 시장과 똑같이 각 모의 시장에서 최고 샤프 지수만 남깁니다. 그 중앙값은 ${med}입니다.`,
+      t3: '운이 같은 성과를 낸 횟수 세기',
+      f3: (k, N, p) => `p = (1 + ${k}) ÷ (${N} + 1) = ${p}`,
+      b3: (k, N, real, method) => `${method} 방식에서 모의 시장 ${N}개 중 ${k}개가 ${real} 이상의 최고 성과를 냈습니다. 분자와 분모에 1을 더하는 것은 실제 시장을 또 하나의 표본으로 취급하는 것으로, 시뮬레이션 기반 p값의 표준 관행입니다.`,
+      t4: '시뮬레이션 오차 반영',
+      f4: (N, se, m) => `SE = √(p × (1 − p) ÷ ${N}) = ${se}%포인트\n오차 범위 = ± 2 SE = ± ${m}%포인트`,
+      b4: '시뮬레이션 횟수가 유한하므로 p 자체도 추정값입니다. 이 오차 범위는 시뮬레이션에서 생기는 오차의 약 95%를 포괄합니다.',
+      t5: '세 가지 시뮬레이션 방식으로 반복',
+      b5: '각 방식은 방향성 패턴을 서로 다른 방법으로 제거합니다. 판정은 가장 불리한 결과를 사용합니다.',
+      b5etf: 'ETF 가격에는 변동성 구조 보존 방식만 적용했습니다.',
+      t6: '판정 규칙 적용',
+      f6: '운 이상의 성과   모든 방식에서 p + 2 SE < 5%\n우위의 근거 없음  p − 2 SE > 5%\n그 밖의 경우     판단 유보',
+      r6: (p, m) => `p = ${p} ± ${m}%포인트.`,
+      t7: '최고 규칙이 이후에도 유지되는지 확인',
+      t8: '검정이 포착할 수 있는 수준 파악',
+      f8: 'δ ≈ c − m + 0.84 σ',
+      b8: d => `이 검정이 다섯 번 중 네 번 포착할 수 있는 가장 작은 우위는, 운이 보통 만들어 내는 수준보다 샤프 지수가 약 ${d} 높은 규칙입니다. 여기서 c는 엄격한 기준을 통과하기 위해 넘어야 할 임계값, m은 모의 시장에서 그 규칙의 전형적인 성과, σ는 그 분산 정도이며, 0.84는 정규분포의 80번째 백분위수입니다. 여러 방식 중 가장 큰 값을 쓰고, 선택한 규칙들의 중앙값을 표시합니다.`,
+      t9: '본인의 탐색 과정 반영'
+    },
+    markets: null,
+    rule: translate(RULE_PATTERNS, 0),
+    reason: translate(REASON_PATTERNS, 0),
+    st: {
+      docTitle: 'Nullwalk: 매매 규칙은 운을 이길 수 있을까?',
+      homeAria: 'Nullwalk 홈', navAria: '섹션',
+      nAbout: '소개', nSoftware: '소프트웨어', nFindings: '연구 결과', nMethod: '방법론', nQa: 'Q&amp;A', nRefs: '참고문헌',
+      aTitle: '매매 규칙은 운을 이길 수 있을까?',
+      aIntro: 'Nullwalk는 이동평균 교차부터 ‘5월에 팔아라’까지, 널리 쓰이는 매매 규칙 66개를 하나의 엄격한 기준으로 검증하는 독립 연구 프로젝트입니다. 질문은 하나입니다. 그중 가장 좋은 규칙이 순전히 우연으로 얻을 수 있는 성과보다 나았는가? 주요 주가지수 16개를 10년간, 그중 역사가 긴 14개는 30년간 분석했습니다.',
+      aTry: '소프트웨어 사용하기', aSee: '연구 결과 보기',
+      f1: '미주·유럽·아시아태평양의 주요 주가지수',
+      f2: '매매 규칙: 기술적 지표 기반 45개와 경험칙 매매 전술 21개',
+      f3: '지수마다 만든 모의 시장. 세 가지 방식으로 각각 생성',
+      f4: '역사가 긴 14개 지수의 일별 가격 기간(년). 16개 전체는 10년',
+      hShort: '핵심 결론',
+      short1: '10년 기준으로는 운을 넘어서는 규칙을 보인 지수가 없습니다. 16개 지수 모두에서 최고 규칙이 매수 후 보유보다 나았지만, 패턴이 전혀 없는 모의 시장에서도 같은 규칙들 중 최고는 대개 그만큼의 성과를 냈습니다. S&amp;P 500(SPX)에서 실제 최고 규칙의 샤프 지수는 0.80으로 매수 후 보유(0.69)보다 높았지만, 패턴 없는 시장에서 64개 규칙 중 최고는 보통 1.10에 이릅니다.',
+      hLead: '주목할 단서 하나',
+      short2: '30년 기준으로 싱가포르 스트레이츠 타임스 지수(STI)의 추세 추종 규칙 하나가, 그 검정에 미리 정해 둔 두 기준 모두에서 모든 모의 시장보다 나은 성과를 냈습니다. 다만 가장 엄격한 기준은 통과하지 못해, 규칙 선택에 쓰이지 않은 새 데이터로 분기마다 다시 검증하고 있습니다.',
+      hHow: '작동 원리 요약',
+      how1: '각 규칙은 매일 종가 기준으로 지수와 현금 중 무엇을 보유할지 정하며, 거래할 때마다 0.05%의 비용을 냅니다. 성과는 샤프 지수(위험 한 단위당 수익)로 평가합니다. 이어서 같은 규칙들을 방향성 패턴을 모두 제거한 모의 시장 2,000개에서 실행합니다. 그곳에서의 성공은 모두 순전한 운입니다.',
+      how2: 'p값은 최고 규칙의 성과가 실제 시장의 최고 규칙과 같거나 더 나았던 모의 시장의 비율입니다. 세 가지 모의 시장 생성 방식 모두에서 이 비율이 5% 미만일 때만 운을 넘어선 것으로 판정합니다. 방법론 섹션에서 모든 단계를 실제 수치로 보여 줍니다.',
+      hName: '이름에 대하여',
+      name1: 'Nullwalk라는 이름은 이 프로젝트의 핵심인 두 개념을 합친 것입니다. 규칙에 실제 우위가 없다는 귀무가설(null hypothesis), 그리고 가격이 오직 우연에 따라 움직이는 시장인 랜덤워크(random walk)입니다. 이 사이트의 모든 결과는 이 기준에 비추어 측정됩니다.',
+      hWho: '만든 사람',
+      who1: 'Nullwalk는 <strong>Hyunsang Yoo</strong>가 만들었습니다. 연구 질문, 설계 결정, 해석과 글은 저자 본인의 것이며, 코드는 저자의 지시에 따라 AI 어시스턴트(Anthropic의 Claude)가 작성하고 자동화 테스트로 검증했습니다. 모든 설계 결정은 결과를 보기 전에 기록했고, 이후의 모든 변경 사항도 문서로 남겼습니다.',
+      swTitle: '직접 검증해 보세요',
+      swLede: '지수와 규칙을 선택하세요. Nullwalk가 그중 최고 규칙의 10년 성과와, 순전히 운만으로 그만큼의 성과가 나온 빈도를 보여 줍니다.',
+      s1: '지수 선택', s2: '규칙 선택', s3: '결과 확인',
+      hBasis: '가격 기준', basisAria: '가격 기준', modeIndex: '지수(가격만)', modeEtf: 'ETF(총수익)',
+      pAll: '전체 64개', pInd: '지표 규칙', pTac: '매매 전술', pCal: '달력 효과', pClear: '선택 해제',
+      pickRules: '규칙 직접 선택',
+      caption: '막대는 모의 시장을 그 안의 최고 규칙의 샤프 지수별로 센 것입니다. 진한 막대는 실제 결과 이상의 성과를 낸 모의 시장이며, 점선은 매수 후 보유입니다.',
+      controlsAria: '검정할 항목 선택',
+      hMeans: '결과의 의미',
+      hDeeper: '전체 계산 과정 보기',
+      deeperP: '방법론 섹션에서 이 결과를 단계별로 따라갑니다. 모든 규칙의 성과, 모의 시장 2,000개, 실제 수치를 넣은 p값 공식, 세 가지 시뮬레이션 방식, 최고 규칙이 이후에도 유지되었는지, 그리고 이 검정이 포착할 수 있는 가장 작은 우위까지 보여 줍니다.',
+      toMethod: '방법론 섹션 열기',
+      fTitle: '연구 결과',
+      fLede: '2026년 11월 25일까지의 가격으로 모든 지수와 규칙군을 검정한 결과입니다. 각 판정은 방법론 섹션에 설명된 전체 방법을 따릅니다.',
+      hAcross: '16개 지수 한눈에 보기', hLong: '30년', hGap: '갭 메우기, 별도 검정',
+      gapP: '시장이 낮게 시작한 날 시가에 사서 같은 날 종가에 파는 것은, 그날 남은 시간 동안 갭이 되돌려진다는 데 거는 것입니다. 주요 시뮬레이션 방식은 거래일을 통째로 유지하므로 이를 판단할 수 없습니다. 여기서는 모의 시장이 실제 시가 갭을 모두 그대로 두고 하루의 나머지 움직임만 바꿉니다. 그 방향을 무작위로 뒤집거나, 장중 움직임을 날짜 간에 재배열합니다. 시가가 실제 체결 가격인 ETF를 사용하며, 배당과 이자를 포함합니다.',
+      hFrozen: '고정된 규칙, 새로운 데이터',
+      frozenP: '66개 규칙 전부를 2026년 11월 25일에 확정했습니다. 그 이후의 성과를 아무도 알 수 없던 시점입니다. Nullwalk는 분기마다 그 이후의 거래일로 다시 검정합니다. 어떤 규칙의 선택에도 쓰이지 않은 데이터입니다.',
+      liveFirst: '첫 점검: 2027년 2월 25일 이후.',
+      mTitle: '방법론',
+      mLede: '소프트웨어의 모든 수치가 어떻게 계산되는지 보여 줍니다. 첫 부분은 현재 선택을 단계별로 따라가고, 이어서 전체 방법, 66개 규칙, 연구의 한계를 설명합니다.',
+      tocAria: '이 페이지의 구성', tocSteps: '내 결과, 단계별로', tocFull: '전체 방법', tocRules: '66개 규칙', tocLimits: '한계',
+      hSteps: '내 결과, 단계별로',
+      stepsNote: '소프트웨어에서 지수나 규칙을 바꾸면 아래 단계도 함께 바뀝니다.',
+      hFull: '전체 방법',
+      hRulesScores: '규칙과 성과 측정',
+      m1: '45개 규칙은 이동평균 교차와 RSI 같은 10가지 기술적 지표에서 나옵니다. 19개는 지표를 쓰지 않는 대중적인 매매 전술입니다: 5월에 팔아라, 월말·월초 효과, 돌파와 되돌림, 고점·저점 상승, 피보나치 되돌림, 캔들 패턴, 저가 매수, 트레일링 스톱, 변동성 타이밍. 시가 갭에 역행하는 나머지 2개는 하루 안에서 거래하므로 별도로 검정합니다.',
+      m2: '각 규칙은 매일 종가에 지수 투자와 현금 보유 중 하나를 정하고 다음 날부터 적용하며, 포지션을 바꿀 때마다 0.05%의 비용을 냅니다. 성과는 9년간의 연율화된 샤프 지수이며, 첫해의 자료는 지표 계산을 준비하는 데만 씁니다. 최고 규칙이 이후에도 유지되는지 보기 위해, 앞부분 기간만으로 최고 규칙을 고른 뒤 그 이후 기간에 검정하기도 합니다.',
+      hLuck: '운을 측정하는 세 가지 방식',
+      m3: '<strong>변동성 구조 보존:</strong> 실제 각 거래일의 움직임을 GJR-GARCH 모형이 그날 예상한 변동성으로 나눈 뒤, 이렇게 표준화한 거래일을 무작위 순서로 놓고 모형이 안정기와 변동기를 다시 만들어 냅니다. <strong>거래일 재배열:</strong> 실제 거래일을 하루 단위로 통째로 유지한 채 무작위 순서로 놓습니다. <strong>와일드 부트스트랩:</strong> 실제 거래일이 제 날짜와 제 크기를 유지하고, 방향만 무작위로 정합니다.',
+      m4: '판정은 선택한 규칙 중 최고를 각 모의 시장에서 같은 규칙들 중 최고와 비교합니다. p값에 시뮬레이션 오차 범위를 더해도 세 방식 모두에서 5% 미만일 때만 운을 넘어선 것으로 보고, 오차 범위가 5%에 걸치면 판단을 유보합니다.',
+      hMulti: '많은 규칙, 많은 시장',
+      m5: '최고끼리 비교하면 시도한 모든 규칙의 대가를 치르게 되며, 이것이 White의 리얼리티 체크(Reality Check)의 핵심 아이디어입니다. 16개 지수를 검정하면 운에 16번의 기회를 더 주는 셈이므로, 어떤 규칙군이 어딘가에서 통한다고 주장하려면 p값이 5% ÷ 16 = 0.31% 미만이어야 합니다. 모든 설계 결정은 결과를 보기 전에 기록했고, 이후의 변경 사항은 GitHub에 모두 남겨 두었습니다.',
+      m6: '데이터: Yahoo Finance의 일별 가격, 2016년 11월 26일부터 2026년 11월 25일까지이며, 장기 분석은 30년입니다. 종가는 FRED에 해당 지수가 있으면 FRED와, 그 밖에는 각 지수의 ETF와 대조했고, ETF 가격이 명백히 잘못된 날은 제외했습니다.',
+      hChecks: '보정 검증(캘리브레이션)',
+      hTries: '몇 번 시도해야 할까?',
+      triesP: '규칙을 충분히 많이 시도하면 그중 하나는 운만으로도 뛰어나 보입니다. 디플레이티드 샤프 지수(Bailey와 López de Prado, 2014)는 시도한 규칙의 수를 감안할 때 규칙의 실제 샤프 지수가 0보다 클 확률을 추정합니다. 최고 규칙의 값이 미리 입력되어 있으니, 원하는 숫자로 바꿔 보세요.',
+      lSr: '연간 샤프 지수', lN: '시도한 규칙 수', lY: '자료 기간(년)', lS: '일별 수익률의 왜도', lK: '일별 수익률의 첨도',
+      dsrNote: '이 공식은 규칙들을 서로 무관한 시도로 취급합니다. 서로 관련된 규칙은 더 적은 시도로 계산해야 하므로, 실제 확률은 이 값과 보정하지 않은 값 사이에 있습니다. Nullwalk의 판정은 운을 직접 측정하므로 이런 공식이 필요하지 않습니다.',
+      hCatalogue: '66개 규칙',
+      catLede: '모든 규칙은 실행 전에 확정했습니다. 아래에 규칙군마다 한 줄 설명과 실제로 검정한 세부 버전을 정리했습니다.',
+      hLimits: '한계',
+      limLede: '이 연구가 알려 줄 수 없는 것, 그리고 결과를 신중하게 읽어야 하는 부분입니다.',
+      lim1: '‘우위의 근거 없음’이 우위가 없다는 증명은 아닙니다. 10년의 자료로는 큰 우위만 드러나며, 그 크기는 8단계의 포착 한계에서 확인할 수 있습니다.',
+      lim2: '각 규칙은 미리 정한 설정으로만 검정했습니다. 최적화한 버전은 검정하지 않았으며, 최적화를 하면 운이 넘어야 할 기준도 높아집니다.',
+      lim3: '거래는 매일 종가에, 거래당 0.05%의 고정 비용으로 시뮬레이션했고 0%, 0.10%, 0.20%에서도 확인했습니다. 실제 호가 차이, 세금, 슬리피지는 시장마다 다릅니다.',
+      lim4: '본 분석은 직접 거래할 수 없고 배당이 빠진 지수 가격을 쓰며, 대기 현금에는 수익이 없습니다. ETF 검정은 16개 지수 중 15개를 포괄합니다. 상하이 지수의 펀드 자료는 품질 검사를 통과하지 못했고, 대만의 현금 수익은 미국 단기 국채 금리를 썼습니다.',
+      lim5: '각 규칙은 투자 또는 현금 보유만을 단독으로 검정했으며, 강건성 확인을 위해 롱/숏 버전도 계산했습니다. 규칙 조합, 포지션 크기 조절, 레버리지는 범위 밖입니다.',
+      lim6: '‘운’은 세 가지 시뮬레이션 방식으로 정의됩니다. 실제 시장에 세 방식 어느 것도 재현하지 못하는 종류의 무작위성이 있다면 p값이 어긋날 수 있으며, 각 방식이 얼마나 빗나갈 수 있는지는 보정 검증에서 확인할 수 있습니다.',
+      lim7: '가격은 주로 Yahoo Finance 한 곳에서 받았고, 4개 지수는 FRED와, 나머지는 각 지수의 ETF와 대조했습니다. 그 밖의 오류 가능성을 완전히 배제할 수는 없습니다.',
+      lim8: '30년 분석은 세 방식 중 두 가지만 사용하며, 이 두 방식은 보정 검증에서 8~9%의 비율로 잘못된 경보를 냈으므로 더욱 신중하게 해석해야 합니다.',
+      lim9: '0.31% 임계값은 한 규칙군과 한 연구 안에서 16개 지수를 감안한 것이며, 모든 규칙군과 연구를 합친 경우까지 감안한 것은 아닙니다.',
+      lim10: '모든 결과는 과거에 대한 것입니다. 시장은 변하며, 한때 존재한 패턴도 사라질 수 있습니다.',
+      qTitle: '자주 묻는 질문',
+      qLede: 'Nullwalk에 대해 가장 많이 묻는 질문에 대한 간단한 답입니다.',
+      q1: 'Nullwalk는 정확히 무엇을 검정하나요?',
+      a1: '<p>대중적인 매매 규칙들 중 최고의 규칙이 실제 주가지수에서, 방향성 패턴을 모두 제거한 같은 지수의 모의 시장 2,000개에서 같은 규칙들 중 최고보다 나은 성과를 냈는지를 검정합니다. 모의 시장에서의 성공은 모두 운이므로, 모의 시장이 실제 결과를 자주 따라잡는다면 ‘최고의’ 규칙은 아무것도 증명하지 못합니다.</p>',
+      q2: '소프트웨어에 나오는 p값은 무엇인가요?',
+      a2: '<p>최고 규칙의 성과가 실제 시장의 최고 규칙과 같거나 더 나았던 모의 시장의 비율입니다: p = (1 + k) ÷ (2,000 + 1). 여기서 k는 실제 결과에 도달하거나 이를 넘어선 모의 시장의 수입니다. p값 3%는 운이 2,000번 중 약 60번 실제 결과를 따라잡았다는 뜻입니다.</p>',
+      q3: '왜 규칙 하나씩이 아니라 최고끼리 비교하나요?',
+      a3: '<p>여러 규칙을 시도해 그중 최고를 고르는 것 자체가 운의 원천이기 때문입니다. 규칙을 64개 시험하면 패턴이 없는 시장에서도 하나쯤은 좋아 보입니다. 실제 최고 결과를 모의 시장의 최고 결과와 비교하면 시도한 모든 규칙의 대가를 치르게 됩니다. 이것이 White의 리얼리티 체크(2000)의 핵심 아이디어입니다.</p>',
+      q4: '모의 시장을 왜 세 가지 방식으로 만드나요?',
+      a4: '<p>각 방식은 방향성 패턴을 서로 다르게 제거하며, 각각 특정한 종류의 시장에서 빗나갈 수 있습니다. 방향성 패턴은 없지만 실제보다 거친 변동성을 지닌 모의 시장 450개로 보정 검증을 한 결과, 단일 방식은 1%에서 18% 사이의 비율로 잘못된 경보를 냈지만, 세 방식을 모두 요구하면 잘못된 경보는 1%에서 3% 사이로 유지되었습니다. 그래서 판정은 세 방식 모두의 통과를 요구합니다.</p>',
+      q5: '‘우위의 근거 없음’은 매매 규칙이 통하지 않는다는 뜻인가요?',
+      a5: '<p>아닙니다. 운을 배제할 만큼 근거가 강하지 않다는 뜻입니다. 10년의 자료로는 큰 우위만 드러납니다. 한 지수에서 다섯 번 중 네 번 포착되려면, 규칙군의 최고 규칙은 보통 운이 주는 수준보다 샤프 지수가 약 1.2~1.3 높아야 합니다. 그보다 작은 우위는 존재하더라도 드러나지 않을 수 있습니다.</p>',
+      q6: '최고 규칙이 모든 지수에서 매수 후 보유를 이겼는데, 그것이 증명이 아닌가요?',
+      a6: '<p>아닙니다. 많은 규칙을 시도하면 패턴이 없는 시장에서도 그중 최고는 매수 후 보유를 이깁니다. S&amp;P 500(SPX)에서 실제 최고 규칙의 샤프 지수는 0.80, 매수 후 보유는 0.69였지만, 패턴이 없는 시장에서 64개 규칙 중 최고는 보통 1.10으로 실제 결과보다 높습니다.</p>',
+      q7: '싱가포르 스트레이츠 타임스 지수(STI)의 결과는 어떻게 봐야 하나요?',
+      a7: '<p>30년 동안 STI의 엘더레이 규칙은 그 검정에 미리 정해 둔 두 기준 모두에서 모의 시장 2,000개 전부를 넘어섰고, 2016년까지의 자료로 고른 버전도 이후 10년 동안 운을 넘어섰습니다. 그러나 14개 지수 중 하나일 뿐이고, 이후 10년의 검정은 14개 지수를 검정할 때 필요한 더 엄격한 임계값(p 0.36% 미만)에 미치지 못하며, 싱가포르는 이 검정을 설계하기 전부터 이미 눈에 띈 시장이었으므로 독립적인 발견으로 보기 어렵습니다. 그래서 증명이 아니라 새 데이터로 검증할 단서로 다룹니다.</p>',
+      q8: '규칙을 왜 고정했고, 앞으로는 어떻게 되나요?',
+      a8: '<p>결과를 본 뒤에 내린 선택은 결과를 부풀릴 수 있습니다. 66개 규칙 전부를 2026년 11월 25일에 확정했으므로, 그 이후의 가격은 어떤 선택에도 쓰이지 않았습니다. Nullwalk는 분기마다 고정된 규칙을 새 데이터로 다시 검정하며, 첫 점검은 2027년 2월 25일 이후입니다.</p>',
+      q9: 'Nullwalk를 매매 결정에 활용해도 되나요?',
+      a9: '<p>아닙니다. Nullwalk는 교육용 연구 프로젝트이며 투자 조언이 아닙니다. 과거의 결과가 운과 구별되는지를 측정할 뿐이며, 과거에 운을 넘어선 규칙도 앞으로는 통하지 않을 수 있습니다.</p>',
+      q10: 'Nullwalk는 누가 만들었고, 검증할 수 있나요?',
+      a10: '<p>Hyunsang Yoo가 연구를 설계하고 결과를 해석했으며, 코드는 그의 지시에 따라 AI 어시스턴트(Anthropic의 Claude)가 작성하고 자동화 테스트로 검증했습니다. 모든 설계 결정은 결과를 보기 전에 기록했습니다. 코드, 의사결정 기록, 데이터 지문(fingerprint), 전체 결과는 GitHub에 있으며, 이 사이트의 소프트웨어는 미리 계산한 표를 이용해 모든 판정을 브라우저에서 다시 계산합니다.</p>',
+      rTitle: '참고문헌',
+      rLede: 'Nullwalk의 바탕이 된 연구, 데이터 출처, 사용한 소프트웨어와 서체입니다.',
+      rLit: '연구',
+      r1: '이동평균과 거래 범위 돌파 규칙을 모의 기준과 비교한 고전적 검정으로, 100년에 가까운 다우존스 자료를 사용했습니다.',
+      r2: '데이터 스누핑을 보정하며 그 규칙들을 재검토한 연구로, 이 프로젝트의 가장 가까운 선행 연구입니다.',
+      r3: '여러 모형 중 최고를 운에 따른 최고와 비교하는 방법입니다. Nullwalk의 p값은 이 아이디어를 따릅니다.',
+      r4: '여러 번의 검정에서 나온 발견에는 금융에서 더 높은 기준이 필요한 이유를 다룹니다.',
+      r5: '‘몇 번 시도해야 할까?’ 계산기의 바탕인 디플레이티드 샤프 지수입니다.',
+      r6: '변동성 구조 보존 방식의 바탕인 GJR-GARCH 변동성 모형입니다.',
+      r7: '필터링된 과거 시뮬레이션: 표준화한 수익률을 재배열하면서 변동성 모형으로 안정기와 변동기를 재구성합니다.',
+      r8: '와일드 부트스트랩의 기원 중 하나로, 각 관측값을 제자리에 둔 채 무작위화합니다.',
+      r9: '와일드 부트스트랩을 발전시킨 연구입니다. Nullwalk는 거래일마다 방향을 무작위로 뒤집는 방식을 씁니다.',
+      r10: '여러 국가의 시장에서 ‘5월에 팔아라’ 효과를 보고했습니다.',
+      r11: '월말·월초에 수익률이 집중되는 현상을 다룬 초기 연구입니다.',
+      r12: '월말·월초 효과를 비롯한 달력 효과에 대한 90년간의 증거를 제시했습니다.',
+      rData: '데이터',
+      d1: '지수와 ETF 가격: Yahoo Finance.',
+      d2: '단기 금리와 4개 지수의 보조 가격 출처: FRED(미국 세인트루이스 연방준비은행).',
+      d3: '홍콩과 싱가포르의 현금 금리: 홍콩금융관리국, 싱가포르통화청.',
+      d4: '원본 가격 파일은 재배포하지 않으며, 내려받은 모든 파일의 SHA-256 지문을 기록해 두었습니다.',
+      rSoft: '소프트웨어와 서체',
+      s3x: '서체: Geist와 Geist Mono(Vercel), Inter Tight, Noto Sans KR, Noto Sans SC. 모두 SIL 오픈 폰트 라이선스이며 Google Fonts로 제공됩니다. 국기 아이콘: Panayiotis Lipiridis의 flag-icons(MIT 라이선스).',
+      rLic: '라이선스',
+      rLicP: 'Nullwalk의 코드와 글은 MIT 라이선스로 공개합니다. © 2026 Hyunsang Yoo. 가격 자료는 포함되어 있지 않으며 각 제공자의 약관을 따릅니다.',
+      foot1: '<strong>교육용 프로젝트이며 투자 조언이 아닙니다.</strong> 과거에 운을 넘어선 규칙도 앞으로는 통하지 않을 수 있습니다.',
+      fine: '© 2026 Hyunsang Yoo · MIT 라이선스',
+      seeResult: '결과 보기'
+    }
+  },
+  zh: {
+    date: s => { const [y, m, d] = s.split('-'); return `${y}年${+m}月${+d}日`; },
+    yrs: k => String(k),
+    list: a => a.join('、'),
+    paren: (b, c) => `${b}（${c}）`,
+    the: name => name,
+    etfOf: (sym, name) => `跟踪${name}的ETF ${sym}`,
+    names: { '^GSPC': '标普500指数', '^IXIC': '纳斯达克综合指数', '^DJI': '道琼斯工业平均指数', '^GSPTSE': '标普/多伦多综合指数', '^FTSE': '富时100指数', '^GDAXI': '德国DAX指数', '^FCHI': '法国CAC 40指数',
+      '^STOXX50E': '欧洲斯托克50指数', '^KS11': '韩国综合股价指数', '^STI': '海峡时报指数', '^HSI': '恒生指数', '^N225': '日经225指数', '^AXJO': '标普/澳交所200指数', '000001.SS': '上证综合指数',
+      '^NSEI': '印度Nifty 50指数', '^TWII': '台湾加权指数' },
+    verdict: { pass: '胜过运气', borderline: '无法定论', none: '无优势证据' },
+    shortv: { pass: '胜过运气', borderline: '无法定论', none: '无优势' },
+    confirmed: { pass: '经受住检验', borderline: '无法定论', none: '与运气无异' },
+    chart: { pass: '运气很少能达到真实结果', borderline: '真实结果处于运气所能达到范围的边缘', none: '对于没有规律的市场，真实结果并不出奇' },
+    bench: { turbulence: '保留波动结构', shuffle: '交易日重排', wild: '野自助法' },
+    regions: { Americas: '美洲', Europe: '欧洲', 'Asia-Pacific': '亚太' },
+    families: { indicators: '指标规则', tactics: '交易战术' },
+    th: { rule: '规则', sharpe: '夏普比率', ret: '年化收益', inMkt: '持仓时间', trades: '年交易次数', pAlone: '单独p值', market: '指数', ind45: '45条指标规则', tac19: '19种交易战术', all64: '全部64条',
+      fundInt: 'ETF总回报', from: '起始年份', all64y30: '全部64条，30年', best2016: '截至2016年的最佳规则', next: '其后十年', fund: 'ETF', flip: '符号翻转', resh: '重新打乱', method: '方法', margin: '± 误差', result: '结果' },
+    loading: '加载中…',
+    pickOne: '请至少选择一条规则',
+    loadErr: '无法加载数据。请打开已发布的网站，或在电脑上运行run_site.bat。',
+    loadingMarket: s => `正在加载${s}…`,
+    chartDefault: '运气能做到什么',
+    big: (N, subj, idx) => `${subj}的${N}个模拟市场中，取得同等或更好成绩的比例` + (idx ? '（三种方法中最保守的标准）。' : '。'),
+    best: (n, label, a, b) => `所选${n}条规则中的最佳者：“${label}”。夏普比率${a}，买入持有为${b}。`,
+    mini: (v, p, n) => `${v} · 运气${p} · ${n}条规则`,
+    ex: {
+      none: (p, N, subj, n, idx) => `在${subj}的${N}个模拟市场中，有${p}的市场里，同样${n}条规则中的最佳者表现不逊于真实市场中的最佳规则${idx ? '（三种方法中最保守的标准）' : ''}。运气能如此频繁地追平的结果，不构成存在优势的证据。`,
+      borderline: (p, N, idx, x) => `在${N}个模拟市场中，运气在${p}的情况下追平了这一结果${idx ? '（最保守的方法）' : ''}。模拟本身的误差约为±${x}个百分点，因此无法下定论。`,
+      pass: (p, N, n, idx) => idx ? `在三种方法下，${N}个模拟市场中运气追平这一结果的比例均不超过${p}：即使考虑到是从${n}条规则中挑出最佳者，也低于5%的阈值。` : `在该ETF的${N}个模拟市场中，运气追平这一结果的比例仅为${p}：即使考虑到是从${n}条规则中挑出最佳者，也低于5%的阈值。`,
+      beatMed: (best, bh, n, med) => `最佳规则跑赢了买入持有（夏普比率${best}对${bh}），但在没有规律的市场中，${n}条规则里的最佳者通常也能达到${med}，并不更低：仅仅从众多规则中挑出最佳者，就足以让其中一条显得出色。`,
+      beatRare: (best, bh, n, med, p) => `最佳规则跑赢了买入持有（夏普比率${best}对${bh}）。在没有规律的市场中，${n}条规则里的最佳者通常为${med}，其中有${p}达到${best}或更高：并没有罕见到足以排除运气。`,
+      noBeat: (best, bh) => `这些规则都没有跑赢买入持有（最佳${best}对${bh}）。`,
+      fewTrades: k => `最佳规则九年中只交易了约${k}次，几笔幸运的交易就足以解释它的成绩。`,
+      shufflePass: p => `仅用交易日重排方法，这一结果会被判为成功（p ${p}）。但重排也会抹去平静期与动荡期的区分，使避开动荡的规则显得占优；保留波动结构之后，这一结果便不再突出。`,
+      wildFail: p => `它通过了保留波动结构的检验，但未通过野自助法（p ${p}）。野自助法让每个真实交易日留在原来的日期，只随机设定涨跌方向。这提示，它的时机契合的是该市场特有的平静与动荡历程，而非方向上的规律。`,
+      allAgree: '三种模拟方法的结论一致。',
+      heldNot: (y1, y2) => `不过，用前${y1}年数据选出的规则，在之后${y2}年中并未明显站得住，这提示运气起了作用。`,
+      heldOnly: (y1, y2) => `用前${y1}年数据选出的规则在之后${y2}年表现异常出色，但单一市场的一段好表现，本身只是薄弱的证据。`,
+      heldBoth: (y1, y2) => `用前${y1}年数据选出的规则，在之后${y2}年中也继续胜过运气。`,
+      subset: (N, subj, p) => `这只是众多可能组合中的一种。若用全部${N}条规则，在${subj}上运气追平最佳结果的比例为${p}（保留波动结构）。除非这些规则是在查看结果之前就选定的，否则这才是更公平的检验。`
+    },
+    session0: '试试其他规则：Nullwalk会记录你在每个指数上查看过的所有规则，并报告运气追平其中最佳者的频率。',
+    session: (t, N, subj, k, p, fails) => `本次访问中，你在${subj}上查看了${N}条规则中的${t}条，共进行了${k}次选择。把它们全部计入，运气追平你的最佳结果的比例为${p}（保留波动结构）` + (fails ? '，因此考虑到你自己的搜索过程，这一结果站不住脚。' : '。'),
+    hist: { hold: '买入持有', holdShort: '持有', real: '真实市场', realShort: '真实', aria: (n, a, p) => `${n}个模拟市场中最佳夏普比率的直方图。真实市场${a}；${p}的模拟市场达到或超过它。` },
+    dsrFill: '请填写所有栏位。',
+    dsr: (p, n, bar, y, plain) => `<strong>${p}</strong>：考虑到尝试了${n}次之后，真实夏普比率大于零的概率。` + (n > 1 ? `仅凭运气，${n}条互不相关的规则中的最佳者在${y}年里的夏普比率约为${bar}。` : '') + `不考虑尝试次数：${plain}。`,
+    fam: { apart: '单独检验', notHere: '不适用于该指数', of: (on, u) => `${on}/${u}`, rules: u => `${u}条规则`, show: g => `显示${g}规则` },
+    modeIndex: left => '仅用指数价格：不含股息，闲置现金没有收益。' + (left ? `该指数没有ETF版本：${left}。` : ''),
+    modeEtf: (sym, name, tw) => `${sym}，跟踪${name}的ETF，股息再投资。闲置现金获得${tw ? '美国国库券利率（未能获得台湾利率）' : '当地短期利率'}，成绩按超出现金收益的部分计算。`,
+    status: (k, off) => `已选${k}条规则` + (off ? `（其中${off}条不适用于该指数）` : '') + '。',
+    pickStatus: '请至少选择一条规则。',
+    acrossLede: line => `每个指数、每类规则，都以其全部规则在三种模拟方法下检验。严格判定采用最不利的p值。检验16个指数等于给了运气16次机会，因此要声称某类规则“在某处”有效，p值必须低于${line}。`,
+    acrossNote: (a, b, c, p, where, below, line) => `在严格检验下某类规则胜过运气的指数数量：指标规则${a}个，交易战术${b}个，全部64条规则${c}个。全部64条规则的最低严格p值：${where}的${p}，${below ? '低于' : '高于'}${line}的阈值。`,
+    pooledNote: (p1, p2, p3, v) => `把16个指数放在同一日历上一起检验（亚洲市场错后一天对齐；按各指数平均夏普比率选出最佳规则）：运气追平它的比例，保留波动结构为${p1}，交易日重排为${p2}，野自助法为${p3}：${v}。`,
+    clickHint: '选择某个指数，即可在软件中打开。',
+    longLede: n => `${n}个拥有至少20年价格数据的指数，全部64条规则，从1996年起在“保留波动结构”方法下检验。随后进行样本外检验：只用截至2016年11月的数据选出最佳规则，再用之后十年检验这一条规则。`,
+    standOut: (name, every, p, n, label, pass, pc) => `${name}表现突出：30年来，在本检验采用的两种方法下，它的最佳规则都胜过了${every ? '所有' : '除' + p + '以外的所有'}模拟市场，即使考虑到${n}个指数也是如此；用截至2016年的数据选出的“${label}”，在之后十年${pass ? '胜过了' : '未能明显胜过'}运气（p ${pc}）。`,
+    standTail: n => `这只是${n}个指数中的一个：值得用新数据继续检验的线索，而非证明。需要注意之处见项目的README。`,
+    leftOut: r => `未纳入：${r}`,
+    leftOutCell: '未纳入',
+    calib: o => `在没有规律的模拟市场上，该方法的误报率为${o.a}。在存在平静期与动荡期的市场上，仅用交易日重排的误报率为${o.b}，保留波动结构则为${o.c}。在更严苛的模拟市场上（持续多年的波动、突然的跳跃、极厚的尾部），误报率分别为：保留波动结构${o.t}；交易日重排${o.s}；野自助法${o.w}。` +
+      (o.j ? `像判定那样要求三种方法同时通过：${o.j}。` : '') + '十年的数据只能揭示强烈的规律，因此缺乏优势的证据，并不等于证明没有优势。',
+    gapNote: (k, line, met) => `缺口门槛为0.5%和1%。共检验${k}个指数，因此要说“某处”存在优势，两项检验的p值都必须低于${line}：${met ? '在' + met + '满足' : '没有任何指数满足'}。ETF开盘价与指数开盘价相差超过5个百分点的交易日，被视为数据错误并剔除。`,
+    live: (d, a, b) => `在${a}至${b}的${d}个交易日上检验。`,
+    repo: link => `源代码和完整结果：${link}。`,
+    langLabel: '语言',
+    groups: { 'SMA crossover': 'SMA交叉', 'EMA crossover': 'EMA交叉', MACD: 'MACD', RSI: 'RSI', 'Stochastic RSI': '随机RSI', 'Stochastic %K': '随机指标%K', 'Williams %R': '威廉指标%R', 'Ultimate Oscillator': '终极震荡指标', 'Bollinger Bands': '布林带', 'Elder-Ray': '艾达透视指标', 'Sell in May': '五月卖出', 'Turn of the month': '月末月初效应', Breakout: '突破', 'Breakout and retest': '突破回踩', 'Higher highs and higher lows': '高点低点抬升', 'Fibonacci retracement': '斐波那契回撤', 'Candlestick patterns': 'K线形态', 'Buy the dip': '逢低买入', 'Trailing stop': '移动止损', 'Volatility timing': '波动率择时', 'Gap fade': '缺口回补' },
+    gdesc: {
+      'SMA crossover': '比较收盘价的两条简单移动平均线。短期均线位于长期均线之上时持有。',
+      'EMA crossover': '同样的思路，改用对近期价格赋予更大权重的指数移动平均线。',
+      MACD: '快慢两条指数移动平均线之差。该差值位于其自身信号线之上时持有。',
+      RSI: '相对强弱指数在0到100的尺度上比较近期涨幅与跌幅。数值偏低（超卖）时买入，回升后卖出。',
+      'Stochastic RSI': 'RSI在其自身近期区间中的位置，取值0到1，反应更灵敏。低位买入，高位卖出。',
+      'Stochastic %K': '收盘价在近期最高价与最低价区间中的位置，取值0到100。区间底部买入，较高处卖出。',
+      'Williams %R': '同一指标从区间顶部倒数，取值0到−100。深度为负时买入，回升时卖出。',
+      'Ultimate Oscillator': '把三个时间跨度（7、14、28日）的买盘压力合成一个0到100的读数。低位买入，高位卖出。',
+      'Bollinger Bands': '20日均线上下各相距若干个标准差的通道。跌破下轨买入，升破均线卖出。',
+      'Elder-Ray': '将每日最低价与指数移动平均线比较（“空头力量”）。均线上升期间逢回调买入，均线拐头向下时卖出。',
+      'Sell in May': '11月至次年4月持有，5月至10月持有现金。',
+      'Turn of the month': '只在每月月末和月初的几个交易日持有。',
+      Breakout: '收盘价突破近几周最高价时买入，跌破较短期的最低价时卖出。',
+      'Breakout and retest': '突破后，在十日内等待价格回落至突破位；若守住则买入，失守则离场。',
+      'Higher highs and higher lows': '最近的波段高点和低点都高于前一个时持有，即教科书式的上升趋势；价格跌破最近低点则离场。',
+      'Fibonacci retracement': '上涨5%以上之后，价格回吐涨幅的50%或61.8%时买入。',
+      'Candlestick patterns': '连续三日收低后出现看涨吞没或锤子线，买入并持有五天。',
+      'Buy the dip': '指数比一年最高价低10%或20%时买入，收复该高点时卖出。',
+      'Trailing stop': '价格从高点回落一定比例时卖出，从低点回升同样比例时买回。',
+      'Volatility timing': '只在近期波动率不高于其一年中位数时持有。',
+      'Gap fade': '市场大幅低开时于开盘买入，当日收盘卖出。因在一天之内交易，单独检验。'
+    },
+    confirm1: (d1, d2, label, a, b) => `仅用${d1}至${d2}的数据选出：<strong>“${label}”</strong>，该期间夏普比率${a}，买入持有为${b}。`,
+    confirm2: (d3, c, e, none, tim, tpy) => `此后至${d3}，其夏普比率为<strong>${c}</strong>，买入持有为${e}。` + (none ? '这几年里它完全没有交易。' : `它有${tim}的时间持仓，每年交易约${tpy}次。`),
+    confirm3: (p, x) => `运气达到这一水平的比例为${p}（±${x}个百分点，保留波动结构）。`,
+    rulesTitle: (n, subj) => `你在${subj}上所选的${n}条规则`,
+    rulesNote: (a, ret, dd, idx, cash, series) => `买入持有：夏普比率${a}，年化${ret}，最大回撤${dd}。` + (idx ? '' : `收益按超出现金的部分计算，现金每年收益约${cash}（${series}）。`) +
+      '“单独p值”把每条规则当作唯一被检验的规则来计算（保留波动结构），因此没有校正从多条规则中挑选带来的偏差；判定已作校正。',
+    steps: {
+      ctx: (name, basis, n) => `当前选择：${name} · ${basis} · ${n}条规则。`,
+      basisIdx: '指数价格',
+      basisEtf: sym => `${sym}，ETF总回报`,
+      t1: '在真实市场上为每条规则打分',
+      b1: (d1, d2, etf) => `将每条规则自${d1}至${d2}的日收益（扣除交易成本${etf ? '，并按超出现金的部分计算' : ''}）换算为年化夏普比率：日均收益除以其标准差，再折算为年度数值。`,
+      f1: 'SR = （日均收益 ÷ 日收益标准差）× √252',
+      r1: (n, label, sr, bh) => `所选${n}条规则中的最佳者：“${label}”，SR = ${sr}。买入持有：SR = ${bh}。`,
+      t2: '在模拟市场上运行同样的规则',
+      b2: (N, n, med) => `把同样的${n}条规则放到${N}个去除了一切方向性规律的模拟市场中运行，在那里的任何成功都纯属运气。与真实市场一样，每个模拟市场只保留最佳的夏普比率。其中位数为${med}。`,
+      t3: '统计运气取得同等成绩的次数',
+      f3: (k, N, p) => `p = (1 + ${k}) ÷ (${N} + 1) = ${p}`,
+      b3: (k, N, real, method) => `在“${method}”方法下，${N}个模拟市场中有${k}个的最佳成绩达到或超过${real}。分子和分母各加一，相当于把真实市场也视为一次抽样，这是基于模拟的p值的标准做法。`,
+      t4: '计入模拟误差',
+      f4: (N, se, m) => `SE = √(p × (1 − p) ÷ ${N}) = ${se}个百分点\n误差范围 = ± 2 SE = ± ${m}个百分点`,
+      b4: '由于模拟次数有限，p本身也是一个估计值。这一误差范围涵盖约95%的模拟误差。',
+      t5: '用三种模拟方法重复',
+      b5: '每种方法以不同方式去除方向性规律。判定采用最不利的结果。',
+      b5etf: '对于ETF价格，只运行了“保留波动结构”方法。',
+      t6: '应用判定规则',
+      f6: '胜过运气     每种方法下 p + 2 SE < 5%\n无优势证据   p − 2 SE > 5%\n其他情况     无法定论',
+      r6: (p, m) => `p = ${p} ± ${m}个百分点。`,
+      t7: '检查赢家能否站得住',
+      t8: '了解检验能发现的范围',
+      f8: 'δ ≈ c − m + 0.84 σ',
+      b8: d => `这一检验五次中能发现四次的最小优势：夏普比率比运气通常给出的水平高约${d}的规则。其中c是严格通过所必须超越的阈值，m是该规则在模拟市场中的典型成绩，σ是其离散程度；0.84是正态分布的第80百分位数。各方法中取最大值，并显示所选规则的中位数。`,
+      t9: '计入你自己的搜索过程'
+    },
+    markets: null,
+    rule: translate(RULE_PATTERNS, 1),
+    reason: translate(REASON_PATTERNS, 1),
+    st: {
+      docTitle: 'Nullwalk：交易规则能战胜运气吗？',
+      homeAria: 'Nullwalk首页', navAria: '栏目',
+      nAbout: '简介', nSoftware: '软件', nFindings: '研究结果', nMethod: '方法', nQa: '问答', nRefs: '参考文献',
+      aTitle: '交易规则能战胜运气吗？',
+      aIntro: 'Nullwalk是一个独立研究项目，用同一项严格检验评估66条流行的交易规则，从均线交叉到“五月卖出”。核心问题只有一个：其中表现最好的规则，是否胜过了纯粹的运气所能带来的结果？研究覆盖16个主要股票指数的十年数据，其中历史较长的14个指数另做了三十年的检验。',
+      aTry: '使用软件', aSee: '查看研究结果',
+      f1: '个主要股票指数，覆盖美洲、欧洲和亚太',
+      f2: '条交易规则：45条基于技术指标，21条为经验性交易战术',
+      f3: '个模拟市场（每个指数），分别用三种方法构建',
+      f4: '年：14个历史较长指数的日度数据年限；全部16个指数为十年',
+      hShort: '简要结论',
+      short1: '以十年为期，没有任何指数显示出胜过运气的规则。在全部16个指数上，最佳规则都跑赢了买入持有；但在完全没有规律的模拟市场中，同样这些规则里的最佳者通常也能取得相当的成绩。以标普500指数（SPX）为例，真实市场中最佳规则的夏普比率为0.80，买入持有为0.69；而在无规律市场中，64条规则里的最佳者通常能达到1.10。',
+      hLead: '一条值得关注的线索',
+      short2: '以三十年计，新加坡海峡时报指数（STI）上的一条趋势跟踪规则，在该检验预先设定的两种基准下都胜过了全部模拟市场。但它未能通过最严格的标准，因此每个季度都会用从未参与选择的新数据重新检验。',
+      hHow: '工作原理简述',
+      how1: '每条规则在每个交易日收盘时决定持有指数还是现金，每次交易支付0.05%的成本。其表现用夏普比率（每单位风险的收益）衡量。随后，同样的规则会在2,000个去除了一切方向性规律的模拟市场中运行，在那里的任何成功都纯属运气。',
+      how2: 'p值是这样一个比例：在多少比例的模拟市场里，最佳规则的表现不逊于真实市场中的最佳规则。只有在三种模拟方法下这一比例都低于5%，结果才被判定为胜过运气。“方法”栏目会用真实数字逐步演示每一步。',
+      hName: '名称由来',
+      name1: 'Nullwalk这个名字结合了本项目的两个核心概念：零假设（null hypothesis），即规则没有真正的优势；以及随机游走（random walk），即价格只随机变动的市场。本网站上的每一个结果，都是以此为基准来衡量的。',
+      hWho: '关于作者',
+      who1: 'Nullwalk由<strong>Hyunsang Yoo</strong>制作。研究问题、设计决策、解读和写作均出自作者本人；代码由AI助手（Anthropic的Claude）在作者指导下编写，并经自动化测试验证。所有设计决策都在看到结果之前记录在案，此后的每一处改动也都有文档记录。',
+      swTitle: '亲自检验这些规则',
+      swLede: '选择一个指数和一组规则。Nullwalk会显示其中最佳规则十年来的表现，以及纯粹靠运气取得同样表现的频率。',
+      s1: '选择指数', s2: '选择规则', s3: '查看结果',
+      hBasis: '价格口径', basisAria: '价格口径', modeIndex: '指数（仅价格）', modeEtf: 'ETF（总回报）',
+      pAll: '全部64条', pInd: '指标规则', pTac: '交易战术', pCal: '日历效应', pClear: '清除',
+      pickRules: '逐条选择规则',
+      caption: '每根柱子按其中最佳规则的夏普比率统计模拟市场的数量。深色柱子表示表现不逊于真实结果的模拟市场；虚线表示买入持有。',
+      controlsAria: '选择要检验的内容',
+      hMeans: '结果的含义',
+      hDeeper: '查看完整计算过程',
+      deeperP: '“方法”栏目会逐步演示这一结果：每条规则的得分、2,000个模拟市场、代入你的数字的p值公式、三种模拟方法、赢家在之后几年能否站得住，以及该检验能发现的最小优势。',
+      toMethod: '打开“方法”栏目',
+      fTitle: '研究结果',
+      fLede: '基于截至2026年11月25日的价格，对每个指数、每类规则的检验结果。每项判定都采用“方法”栏目中介绍的完整方法。',
+      hAcross: '16个指数一览', hLong: '三十年', hGap: '缺口回补，单独检验',
+      gapP: '在市场低开时于开盘买入、当日收盘卖出，是在赌当天余下的时间会把缺口补回来。主要模拟方法把每个交易日作为整体保留，因此无法评判它。这里的模拟市场保留每一个真实的开盘缺口，只改变每天余下的部分：随机翻转其涨跌方向，或在不同交易日之间重新打乱日内走势。检验使用开盘价为真实成交价的ETF，并计入股息和利息。',
+      hFrozen: '冻结的规则，新的数据',
+      frozenP: '全部66条规则已于2026年11月25日确定，当时还没有人能看到它们之后的表现。Nullwalk每季度用此后的交易日重新检验：这些数据从未参与任何规则的选择。',
+      liveFirst: '首次检验：2027年2月25日之后。',
+      mTitle: '方法',
+      mLede: '软件中的每个数字是如何计算的。第一部分按你当前的选择逐步演示；其余部分介绍完整方法、66条规则以及本研究的局限。',
+      tocAria: '本页内容', tocSteps: '你的结果，逐步演示', tocFull: '完整方法', tocRules: '66条规则', tocLimits: '局限',
+      hSteps: '你的结果，逐步演示',
+      stepsNote: '在软件中更换指数或规则后，以下步骤会随之更新。',
+      hFull: '完整方法',
+      hRulesScores: '规则与评分',
+      m1: '45条规则来自十种技术指标，例如均线交叉和RSI。19条来自不使用指标的流行交易战术：五月卖出、月末月初效应、突破与回踩、高点低点抬升、斐波那契回撤、K线形态、逢低买入、移动止损和波动率择时。另外两条反向押注开盘缺口的规则在一天之内交易，单独检验。',
+      m2: '每条规则在每日收盘时决定持有指数或现金，并自次日起执行，每次调整仓位支付0.05%的成本。得分为九年的年化夏普比率；第一年的数据只用于让指标预热。为了检查赢家能否站得住，还会只用前期数据选出最佳规则，再用其后的年份检验。',
+      hLuck: '度量运气的三种方法',
+      m3: '<strong>保留波动结构：</strong>将每个真实交易日的涨跌除以GJR-GARCH模型当日预期的波动率，把这些标准化后的交易日随机排序，再由模型重建平静期和动荡期。<strong>交易日重排：</strong>把真实交易日作为整体保留，随机排序。<strong>野自助法：</strong>每个真实交易日保留原来的日期和幅度，只随机设定涨跌方向。',
+      m4: '判定把你所选规则中的最佳者，与每个模拟市场中同样规则的最佳者相比较。只有p值加上模拟误差范围后在三种方法下都低于5%，才算胜过运气；如果误差范围跨过5%，则无法定论。',
+      hMulti: '多条规则，多个市场',
+      m5: '用最佳者对比最佳者，就为尝试过的每一条规则付出了代价，这正是White“现实检验”（Reality Check）的核心思想。检验16个指数又给了运气16次机会，因此要声称某类规则在某处有效，p值必须低于5% ÷ 16 = 0.31%。所有设计决策都在看到结果之前记录在案，此后的每一处改动都记录在GitHub上。',
+      m6: '数据：来自Yahoo Finance的每日价格，2016年11月26日至2026年11月25日，长期研究为三十年。收盘价在FRED收录该指数时与FRED核对，其余情况与各指数的ETF核对；ETF价格明显错误的交易日已剔除。',
+      hChecks: '校准检验',
+      hTries: '要尝试多少次？',
+      triesP: '尝试足够多的规则，总有一条会仅凭运气就显得出色。紧缩夏普比率（Bailey与López de Prado，2014）在考虑已尝试的规则数量之后，估计一条规则的真实夏普比率大于零的可能性。表格已按你的最佳规则填好；任何数字都可以修改。',
+      lSr: '年化夏普比率', lN: '尝试的规则数', lY: '数据年数', lS: '日收益偏度', lK: '日收益峰度',
+      dsrNote: '该公式把各条规则当作互不相关的尝试；相关的规则应少算几次，因此真实概率介于此值与未经调整的数值之间。Nullwalk自己的判定直接度量运气，不需要这样的公式。',
+      hCatalogue: '66条规则',
+      catLede: '每条规则在运行之前都已确定。以下每类规则附有一句说明，以及实际检验的具体版本。',
+      hLimits: '局限',
+      limLede: '本研究无法告诉你的内容，以及解读结果时需要谨慎的地方。',
+      lim1: '“无优势证据”并不证明不存在优势。十年的数据只能揭示较大的优势，其大小见第8步的检测下限。',
+      lim2: '每条规则只按事先确定的参数检验，没有检验经过优化的版本；优化本身也会抬高运气设定的门槛。',
+      lim3: '交易按每日收盘模拟，每笔交易收取0.05%的固定成本，并在0%、0.10%和0.20%下复核。实际的买卖价差、税费和滑点因市场而异。',
+      lim4: '主研究使用无法直接交易、且不含股息的指数价格，闲置现金没有收益。ETF检验覆盖16个指数中的15个：上证综合指数对应基金的数据未通过质量检查，台湾的现金收益采用美国国库券利率。',
+      lim5: '每条规则单独检验，只在持有与空仓之间切换，并另算多空版本作为稳健性检验。规则组合、仓位管理和杠杆不在研究范围之内。',
+      lim6: '“运气”由三种模拟方法来定义。如果真实市场存在三种方法都无法再现的随机性，p值可能会有偏差；校准检验显示了每种方法可能被误导的程度。',
+      lim7: '价格主要来自Yahoo Finance一个来源，其中四个指数与FRED核对，其余与各指数的ETF核对。无法完全排除其他错误。',
+      lim8: '三十年研究只使用三种方法中的两种，二者在校准检验中合计有8%至9%的误报率，因此其结果需要格外谨慎地解读。',
+      lim9: '0.31%的阈值考虑的是同一类规则、同一项研究中的16个指数，而不是所有类别和研究的总和。',
+      lim10: '所有结果都只描述过去。市场在变化，曾经存在的规律也可能消失。',
+      qTitle: '常见问题',
+      qLede: '关于Nullwalk最常被问到的问题，以及简明的回答。',
+      q1: 'Nullwalk究竟检验什么？',
+      a1: '<p>检验一组流行交易规则中的最佳者，在真实股票指数上的表现，是否优于同样这些规则在该指数的2,000个去除了一切方向性规律的模拟版本中的最佳表现。在模拟市场中，任何成功都纯属运气；如果模拟市场经常追平真实结果，那么“获胜”的规则什么也证明不了。</p>',
+      q2: '软件中显示的p值是什么？',
+      a2: '<p>在多少比例的模拟市场里，最佳规则的表现不逊于真实市场中的最佳规则：p = (1 + k) ÷ (2,000 + 1)，其中k是达到或超过真实结果的模拟市场数量。p值为3%，意味着运气在2,000次中约有60次追平了真实结果。</p>',
+      q3: '为什么用最佳者对比最佳者，而不是逐条比较？',
+      a3: '<p>因为尝试多条规则并保留最好的那条，本身就是运气的来源。检验64条规则，即使在没有规律的市场中也总有一条显得不错。把真实的最佳结果与模拟的最佳结果相比，就为尝试过的每一条规则付出了代价。这就是White“现实检验”（2000）的核心思想。</p>',
+      q4: '为什么要用三种方法构建模拟市场？',
+      a4: '<p>每种方法以不同方式去除方向性规律，也各自可能被某些类型的市场误导。在450个没有方向性规律、但波动比真实市场更剧烈的模拟市场上进行校准，单一方法的误报率在1%到18%之间，而要求三种方法同时通过，误报率保持在1%到3%之间。因此判定要求三种方法都通过。</p>',
+      q5: '“无优势证据”是否意味着交易规则无效？',
+      a5: '<p>不是。它的意思是证据不够强，不足以排除运气。十年的数据只能揭示较大的优势：要在一个指数上五次中有四次被发现，一类规则中的最佳者通常需要比运气给出的水平高出约1.2到1.3的夏普比率。更小的优势可能存在，却未被发现。</p>',
+      q6: '最佳规则在每个指数上都跑赢了买入持有，这难道不是证明吗？',
+      a6: '<p>不是。当尝试的规则很多时，即使在没有规律的市场中，其中最好的一条也会跑赢买入持有。在标普500指数（SPX）上，真实市场中最佳规则的夏普比率为0.80，买入持有为0.69；但在无规律市场中，64条规则里的最佳者通常能达到1.10，高于真实结果。</p>',
+      q7: '新加坡海峡时报指数（STI）的结果该如何看待？',
+      a7: '<p>三十年来，STI上的一条艾达透视指标规则，在该检验预先设定的两种基准下都胜过了全部2,000个模拟市场；用截至2016年的数据选出的版本，在之后十年也胜过了运气。然而，它只是14个指数中的一个；其后十年的检验未能达到检验14个指数时所需的更严格阈值（p低于0.36%）；而且新加坡在设计这项检验之前就已引人注目，因此这并非一项独立的发现。所以它被视为一条有待新数据检验的线索，而非证明。</p>',
+      q8: '为什么要冻结规则？接下来会怎样？',
+      a8: '<p>看到结果之后再做的任何选择，都可能美化结果。全部66条规则已于2026年11月25日确定，因此此后的价格从未参与任何选择。Nullwalk每季度用新数据重新检验这些冻结的规则；首次检验在2027年2月25日之后。</p>',
+      q9: '我可以用Nullwalk来决定如何交易吗？',
+      a9: '<p>不可以。Nullwalk是一个教育性质的研究项目，不构成投资建议。它衡量的是过去的结果能否与运气区分开来；过去胜过运气的规则，将来也可能失效。</p>',
+      q10: 'Nullwalk由谁开发？我可以核查吗？',
+      a10: '<p>Hyunsang Yoo设计了这项研究并解读结果；代码由AI助手（Anthropic的Claude）在他的指导下编写，并经自动化测试验证。所有设计决策都在看到结果之前记录在案。代码、决策记录、数据指纹和完整结果均在GitHub上；本网站的软件会用预先计算的表格，在你的浏览器中重新计算每一项判定。</p>',
+      rTitle: '参考文献',
+      rLede: 'Nullwalk所依据的研究、数据来源，以及所使用的软件和字体。',
+      rLit: '研究文献',
+      r1: '用模拟基准检验均线和区间突破规则的经典研究，使用了近一个世纪的道琼斯数据。',
+      r2: '在校正数据窥探的同时重新检验了这些规则：本项目最直接的前身。',
+      r3: '把众多模型中的最佳者与运气下的最佳者相比较。Nullwalk的p值即遵循这一思想。',
+      r4: '阐述为什么在金融研究中，来自大量检验的发现需要更高的门槛。',
+      r5: '“要尝试多少次？”计算器所依据的紧缩夏普比率。',
+      r6: '“保留波动结构”方法所依据的GJR-GARCH波动率模型。',
+      r7: '过滤历史模拟：在重排标准化收益的同时，由波动率模型重建平静期与动荡期。',
+      r8: '野自助法的起源之一：每个观测值留在原位并加以随机化。',
+      r9: '进一步发展了野自助法；Nullwalk的版本随机翻转每个交易日的方向。',
+      r10: '记录了国际市场中的“五月卖出”效应。',
+      r11: '关于收益集中在月末月初的早期研究。',
+      r12: '关于月末月初效应及其他日历效应的九十年证据。',
+      rData: '数据',
+      d1: '指数与ETF价格：Yahoo Finance。',
+      d2: '短期利率，以及四个指数的第二价格来源：FRED（圣路易斯联邦储备银行）。',
+      d3: '香港和新加坡的现金利率：香港金融管理局；新加坡金融管理局。',
+      d4: '原始价格文件不予再分发；项目为每个下载的文件记录了SHA-256指纹。',
+      rSoft: '软件与字体',
+      s3x: '字体：Geist与Geist Mono（Vercel）、Inter Tight、Noto Sans KR与Noto Sans SC，均采用SIL开源字体许可证，由Google Fonts提供。国旗图标：Panayiotis Lipiridis的flag-icons（MIT许可证）。',
+      rLic: '许可证',
+      rLicP: 'Nullwalk的代码和文字以MIT许可证发布，© 2026 Hyunsang Yoo。价格数据不包含在内，并受其提供方条款约束。',
+      foot1: '<strong>教育项目，不构成投资建议。</strong>过去胜过运气的规则，将来也可能失效。',
+      fine: '© 2026 Hyunsang Yoo · MIT许可证',
+      seeResult: '查看结果'
+    }
+  }
+};
+
+const saved = (() => { try { return localStorage.getItem('nullwalk-lang'); } catch (e) { return null; } })();
+const fromHash = location.hash.slice(1);
+const fromBrowser = (navigator.languages || [navigator.language || '']).map(l => String(l).toLowerCase().slice(0, 2)).find(l => LANGS.includes(l) || l === 'zh' || l === 'ko');
+let lang = LANGS.includes(fromHash) ? fromHash : LANGS.includes(saved) ? saved : (fromBrowser === 'ko' ? 'ko' : fromBrowser === 'zh' ? 'zh' : 'en');
+let T = TX[lang];
+
+// Index names carry their widely used code, e.g. Hang Seng Index (HSI), unless the name already contains it.
+const nameOf = (ticker, fallback) => {
+  const b = (T.names && T.names[ticker]) || NAMES_EN[ticker] || fallback, c = CODE[ticker];
+  return c && !b.toUpperCase().includes(c.toUpperCase()) ? T.paren(b, c) : b;
+};
+const mName = m => nameOf(m.ticker, m.name);
+const mShort = m => BTN[m.ticker] || m.short;
+const tName = (t, fallback) => nameOf(t, fallback);
+const gName = g => T.groups?.[g] || g;
+const label = c => T.rule(state.meta.rules[c].label);
+const labelOf = key => T.rule(state.meta.rules.find(r => r.key === key).label);
+const subj = r => r.idx ? T.the(mName(r.m)) : T.etfOf(r.v.symbol, mName(r.m));
+const fmtP2 = p => p < 0.01 ? (p * 100).toFixed(2) + '%' : (p * 100).toFixed(1) + '%';
+const num = n => n.toLocaleString('en-GB');
+
+// English text is read from the page once, so switching back restores it exactly.
+const EN_ST = {};
+for (const el of document.querySelectorAll('[data-t]')) EN_ST[el.dataset.t] ??= el.innerHTML;
+for (const el of document.querySelectorAll('[data-ta]')) EN_ST['aria:' + el.dataset.ta] ??= el.getAttribute('aria-label');
+EN_ST.docTitle = document.title;
+
+function applyStatic() {
+  const st = T.st || {};
+  for (const el of document.querySelectorAll('[data-t]')) {
+    const k = el.dataset.t, th = k.startsWith('th:') ? T.th[k.slice(3)] : null;
+    el.innerHTML = th ?? st[k] ?? EN_ST[k];
+  }
+  for (const el of document.querySelectorAll('[data-ta]')) el.setAttribute('aria-label', st[el.dataset.ta] ?? EN_ST['aria:' + el.dataset.ta]);
+  document.title = st.docTitle ?? EN_ST.docTitle;
 }
 
-async function loadMarket(i) {
-  if (state.data[i]) return state.data[i];
-  const raw = await fetch('data/' + state.meta.indices[i].file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const d = { rows: raw.rows, cols: raw.cols };
-  for (const k of ['turbulence_full', 'shuffle_full', 'turbulence_confirmation', 'in_sample_real']) d[k] = decode(raw[k]);
-  return (state.data[i] = d);
+function loadFont(l) {
+  if (!FONT[l] || document.getElementById('font-' + l)) return;
+  const k = document.createElement('link');
+  k.id = 'font-' + l; k.rel = 'stylesheet';
+  k.href = `https://fonts.googleapis.com/css2?family=${FONT[l]}&display=swap`;
+  document.head.appendChild(k);
 }
+
+function langUI() {
+  $('#langflag').src = FLAG[lang];
+  $('#langbtn').setAttribute('aria-label', `${T.langLabel}: ${LANG_NAME[lang]}`);
+  $('#langmenu').innerHTML = LANGS.map(l => `<li role="none"><button type="button" role="menuitemradio" aria-checked="${l === lang}" data-lang="${l}" lang="${HTML_LANG[l]}"><img class="flag" src="${FLAG[l]}" alt="" width="24" height="18"><span>${LANG_NAME[l]}</span></button></li>`).join('');
+}
+
+function setLang(l) {
+  if (!TX[l]) return;
+  lang = l; T = TX[l];
+  document.documentElement.lang = HTML_LANG[l];
+  try { localStorage.setItem('nullwalk-lang', l); } catch (e) { /* private mode: the choice lasts this visit only */ }
+  loadFont(l);
+  applyStatic();
+  langUI();
+  if (!state.meta) return;
+  buildControls();
+  buildSummaries();
+  buildCatalogue();
+  refresh();
+  if (state.res) render(state.res); else if (emptyMsg === null) update();
+}
+
+function menu(open) {
+  const m = $('#langmenu'), b = $('#langbtn');
+  m.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  if (open) (m.querySelector('[aria-checked=true]') || m.querySelector('button')).focus();
+}
+
+/* ---------- Sections: one is shown at a time, named in the address (#about, #software, …) ---------- */
+const VIEWS = ['about', 'software', 'findings', 'method', 'qa', 'references'];
+const viewFromHash = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : null; };
+function showView(v, top) {
+  if (!VIEWS.includes(v)) v = 'about';
+  for (const el of document.querySelectorAll('.view')) el.hidden = el.dataset.view !== v;
+  for (const a of document.querySelectorAll('.nav a')) { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  document.body.dataset.view = v;
+  if (top) window.scrollTo(0, 0);
+  if (v === 'software') drawHist();
+}
+
+const state = { meta: null, data: {}, market: 0, mode: 'index', sel: new Set(), tried: {}, looks: {}, res: null };
+
+async function loadMarket(i, mode) {
+  const key = i + mode;
+  if (state.data[key]) return state.data[key];
+  const m = state.meta.markets[i], names = mode === 'index' ? ['turbulence', 'shuffle', 'wild', 'confirm'] : ['etf', 'etf_confirm'];
+  const arrays = await Promise.all(names.map(n => getTable(m.stem, n)));
+  const d = {};
+  names.forEach((n, k) => d[n] = new Float32Array(arrays[k]));
+  return (state.data[key] = d);
+}
+
+const market = () => state.meta.markets[state.market];
+const view = () => state.mode === 'index' ? market() : market().etf;
+const avail = () => view().available;
 
 function selectedCols() {
-  const cols = [];
-  state.meta.indicators.forEach((ind, k) => { if (state.sel.has(k)) cols.push(...ind.rules); });
-  return cols.sort((a, b) => a - b);
+  const ok = avail();
+  return [...state.sel].filter(c => ok[c]).sort((a, b) => a - b);
 }
 
 function compute() {
-  const i = state.market, d = state.data[i], idx = state.meta.indices[i];
-  const cols = selectedCols(), R = d.rows, C = d.cols;
-  const main = core.test(d.turbulence_full, R, C, cols);
-  const shuf = core.test(d.shuffle_full, R, C, cols);
-  const chosen = core.pick(d.in_sample_real, cols);
-  const conf = core.test(d.turbulence_confirmation, R, C, [chosen]);
-  const tried = state.tried[i] || (state.tried[i] = new Set());
+  const M = state.meta, i = state.market, m = market(), v = view(), d = state.data[i + state.mode];
+  const cols = selectedCols(), R = M.n_simulations + 1, C = M.rules.length, a = M.alpha;
+  const allCols = avail().map((x, k) => x ? k : -1).filter(k => k >= 0);
+  let tests, conf;
+  if (state.mode === 'index') {
+    tests = ['turbulence', 'shuffle', 'wild'].map(n => ({ name: n, ...core.test(d[n], R, C, cols) }));
+    conf = d.confirm;
+  } else {
+    tests = [{ name: 'turbulence', ...core.test(d.etf, R, C, cols) }];
+    conf = d.etf_confirm;
+  }
+  const main = tests[0];
+  const strict = core.strict(tests, a);
+  const chosen = core.pick(v.in_sample_real, cols);
+  const confirm = core.test(conf, R, C, [chosen]);
+  const key = i + state.mode, tried = state.tried[key] || (state.tried[key] = new Set());
   cols.forEach(c => tried.add(c));
-  state.looks[i] = (state.looks[i] || 0) + 1;
-  const all = [...tried].sort((a, b) => a - b);
-  const sess = all.length > cols.length ? core.test(d.turbulence_full, R, C, all) : null;
-  const alone = cols.map(c => ({ c, p: core.test(d.turbulence_full, R, C, [c]).p }));
-  const every = { ...core.test(d.turbulence_full, R, C, [...Array(C).keys()]), cols: C };
-  return { idx, cols, main, shuf, chosen, chosenThen: d.in_sample_real[chosen], conf, sess, alone, every, tried: all.length, looks: state.looks[i] };
+  state.looks[key] = (state.looks[key] || 0) + 1;
+  const all = [...tried].sort((x, y) => x - y);
+  const table = state.mode === 'index' ? d.turbulence : d.etf;
+  const strictTables = state.mode === 'index' ? [d.turbulence, d.shuffle, d.wild] : [d.etf];
+  const sess = all.length > cols.length ? core.test(table, R, C, all) : null;
+  const alone = cols.map(c => ({ c, p: core.test(table, R, C, [c]).p }));
+  const every = core.test(table, R, C, allCols);
+  const detect = core.detect(strictTables, R, C, cols, M.strict_p_line);
+  return { m, v, idx: state.mode === 'index', cols, tests, main, strict, chosen, chosenThen: v.in_sample_real[chosen], confirm, sess, alone, every, allCount: allCols.length,
+           detect, tried: all.length, looks: state.looks[key] };
 }
 
 function explain(r) {
-  const a = state.meta.alpha, short = r.idx.say, n = r.cols.length, N = state.meta.n_simulations.toLocaleString('en-GB');
-  const v = core.verdict(r.main.p, r.main.se, a), vs = core.verdict(r.shuf.p, r.shuf.se, a), vc = core.verdict(r.conf.p, r.conf.se, a);
-  const bh = r.idx.buy_and_hold.full.sharpe, best = r.main.real, med = core.median(r.main.luck);
-  const yrs = word(years(r.idx.scored_from, r.idx.last_day)), y1 = word(years(r.idx.scored_from, r.idx.confirmation_starts)), y2 = word(years(r.idx.confirmation_starts, r.idx.last_day));
+  const M = state.meta, a = M.alpha, n = r.cols.length, N = num(M.n_simulations), idx = r.idx, X = T.ex, s = subj(r);
+  const v = r.strict.v, vc = core.verdict(r.confirm.p, r.confirm.se, a);
+  const bh = r.v.buy_and_hold.full.sharpe, best = r.main.real, med = core.median(r.main.luck);
+  const y1 = T.yrs(years(r.m.scored_from, r.m.confirmation_starts)), y2 = T.yrs(years(r.m.confirmation_starts, r.m.last_day));
   const out = [];
-  if (v === 'none') out.push(`In ${fmtP(r.main.p)} of ${N} patternless copies of the ${short}, the best of the same ${n} rules did at least as well as the best rule did on the real ${short}. A result that luck matches this often is no evidence of an edge.`);
-  if (v === 'borderline') out.push(`Luck matched the result in ${fmtP(r.main.p)} of ${N} patternless copies, give or take ${(2 * r.main.se * 100).toFixed(1)} points from the simulation itself, so it cannot be called either way.`);
-  if (v === 'pass') out.push(`Luck matched the result in only ${fmtP(r.main.p)} of ${N} patternless copies: below the 5% line, even allowing for picking the best of ${n} rules.`);
-  if (best > bh && v !== 'pass') out.push(med >= best
-    ? `The best rule beat holding the index (Sharpe ${fmt2(best)} against ${fmt2(bh)}), but in markets with no pattern the best of ${n} rules typically scores ${fmt2(med)}, just as high: picking the best of many rules is enough to make one look good.`
-    : `The best rule beat holding the index (Sharpe ${fmt2(best)} against ${fmt2(bh)}). In markets with no pattern the best of ${n} rules typically scores ${fmt2(med)}, and ${fmtP(r.main.p)} of them reach ${fmt2(best)} or more: not rare enough to rule out luck.`);
-  if (best <= bh) out.push(`None of these rules beat simply holding the ${short} (best ${fmt2(best)} against ${fmt2(bh)}).`);
-  const trades = r.idx.rules[r.main.rule].full.position_changes;
-  if (trades < 10) out.push(`The best rule traded only ${trades} time${trades === 1 ? '' : 's'} in ${yrs} years, so a few lucky trades can explain its score.`);
-  if (vs === 'pass' && v !== 'pass') out.push(`Against the simpler shuffled-days benchmark this would pass (p ${fmtP(r.shuf.p)}). Shuffling also removes calm and stormy spells, so rules that sit out storms can look clever there; with the storms kept, the result no longer stands out.`);
-  else if (v === 'pass' && vs !== 'pass') out.push(`It passes with stormy spells kept but not against simply shuffled days (p ${fmtP(r.shuf.p)}), so treat it with care.`);
-  else out.push(`The simpler shuffled-days benchmark agrees (p ${fmtP(r.shuf.p)}).`);
-  if (v === 'pass' && vc !== 'pass') out.push(`But the rule picked on the first ${y1} years did not clearly hold up on the next ${y2}, which suggests luck played a part.`);
-  if (v !== 'pass' && vc === 'pass') out.push(`The rule picked on the first ${y1} years did unusually well on the next ${y2}, but one good spell in one market is weak evidence on its own.`);
-  if (v === 'pass' && vc === 'pass') out.push(`And the rule picked on the first ${y1} years kept beating luck on the next ${y2}.`);
-  if (v === 'pass' && n < r.every.cols) out.push(`Keep in mind that this is one of many combinations you could pick. With all ${r.every.cols} rules, luck matches the best result on the ${short} ${fmtP(r.every.p)} of the time, which is the fairer test unless you chose these indicators before looking.`);
+  if (v === 'none') out.push(X.none(fmtP(r.strict.p), N, s, n, idx));
+  if (v === 'borderline') out.push(X.borderline(fmtP(r.strict.p), N, idx, (2 * r.strict.se * 100).toFixed(1)));
+  if (v === 'pass') out.push(X.pass(fmtP(r.strict.p), N, n, idx));
+  if (best > bh && v !== 'pass') out.push(med >= best ? X.beatMed(fmt2(best), fmt2(bh), n, fmt2(med)) : X.beatRare(fmt2(best), fmt2(bh), n, fmt2(med), fmtP(r.main.p)));
+  if (best <= bh) out.push(X.noBeat(fmt2(best), fmt2(bh)));
+  const tpy = r.v.rules[r.main.rule].full.trades_per_year;
+  if (tpy * 9 < 10) out.push(X.fewTrades(Math.round(tpy * 9)));
+  if (idx) {
+    const [t, sh, w] = r.tests.map(x => core.verdict(x.p, x.se, a));
+    if (sh === 'pass' && t !== 'pass') out.push(X.shufflePass(fmtP(r.tests[1].p)));
+    if (t === 'pass' && w !== 'pass') out.push(X.wildFail(fmtP(r.tests[2].p)));
+    if (t === 'pass' && sh === 'pass' && w === 'pass') out.push(X.allAgree);
+  }
+  if (v === 'pass' && vc !== 'pass') out.push(X.heldNot(y1, y2));
+  if (v !== 'pass' && vc === 'pass') out.push(X.heldOnly(y1, y2));
+  if (v === 'pass' && vc === 'pass') out.push(X.heldBoth(y1, y2));
+  if (v === 'pass' && n < r.allCount) out.push(X.subset(r.allCount, s, fmtP(r.every.p)));
   return out;
 }
 
 function sessionNote(r) {
-  if (!r.sess) return 'Try other combinations: NullBench keeps count of every rule you look at on each market and reports how often luck matches the best of all of them.';
-  const a = state.meta.alpha, v = core.verdict(r.main.p, r.main.se, a), vs = core.verdict(r.sess.p, r.sess.se, a);
-  return `This visit you have looked at ${r.tried} of the ${state.meta.rules.length} rules on the ${r.idx.say}, over ${r.looks} selections. Counting all of them, luck matches your best result ${fmtP(r.sess.p)} of the time` +
-    (v === 'pass' && vs !== 'pass' ? ', so this finding does not survive your own search.' : '.');
+  if (!r.sess) return T.session0;
+  const a = state.meta.alpha, v = r.strict.v, vs = core.verdict(r.sess.p, r.sess.se, a);
+  return T.session(r.tried, r.allCount, subj(r), r.looks, fmtP(r.sess.p), v === 'pass' && vs !== 'pass');
 }
 
 function niceStep(range, target) {
@@ -352,7 +1625,7 @@ function drawHist() {
   const s = $('#hist'), W = s.clientWidth, H = s.clientHeight, r = state.res;
   if (!W || !H) return;
   if (!r) { s.innerHTML = ''; return; }
-  const luck = r.main.luck, real = r.main.real, bh = r.idx.buy_and_hold.full.sharpe, narrow = W < 520;
+  const luck = r.main.luck, real = r.main.real, bh = r.v.buy_and_hold.full.sharpe, narrow = W < 520;
   const m = { l: 8, r: 8, t: 48, b: 30 };
   let lo = Math.min(real, bh), hi = Math.max(real, bh);
   for (const v of luck) { if (v < lo) lo = v; if (v > hi) hi = v; }
@@ -375,104 +1648,263 @@ function drawHist() {
     const xv = x(k * step);
     o += `<line x1="${xv}" x2="${xv}" y1="${H - m.b}" y2="${H - m.b + 5}" stroke="var(--muted)"/><text x="${xv}" y="${H - 9}" text-anchor="middle">${fmt2(k * step)}</text>`;
   }
-  const label = (xv, yv, text, cls) => {
-    const right = xv > W - 170;
+  const lab = (xv, yv, text, cls, left) => {
+    const right = left || xv > W - 170;
     return `<text class="${cls}" x="${right ? xv - 6 : xv + 6}" y="${yv}" text-anchor="${right ? 'end' : 'start'}">${esc(text)}</text>`;
   };
   const xb = x(bh), xr = x(real);
   o += `<line x1="${xb}" x2="${xb}" y1="38" y2="${H - m.b}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
   o += `<line x1="${xr}" x2="${xr}" y1="20" y2="${H - m.b}" stroke="var(--ink)" stroke-width="2"/>`;
-  o += label(xb, 38, `${narrow ? 'Holding' : 'Holding the index'} ${fmt2(bh)}`, '');
-  o += label(xr, 20, `${narrow ? 'Real' : 'Real market'} ${fmt2(real)}`, 'lab');
+  o += lab(xb, 38, `${narrow ? T.hist.holdShort : T.hist.hold} ${fmt2(bh)}`, '', xr > xb && xr - xb < 170 && xb > 150);
+  o += lab(xr, 20, `${narrow ? T.hist.realShort : T.hist.real} ${fmt2(real)}`, 'lab');
   s.innerHTML = o;
-  s.setAttribute('aria-label', `Histogram of the best Sharpe ratio in ${luck.length} patternless markets. Real market ${fmt2(real)}; ${fmtP(r.main.p)} of patternless markets did at least as well.`);
+  s.setAttribute('aria-label', T.hist.aria(luck.length, fmt2(real), fmtP(r.main.p)));
 }
 
+let emptyMsg = null;
 function renderEmpty(msg) {
+  emptyMsg = msg;
   state.res = null;
   $('#verdict').textContent = msg;
-  for (const id of ['#pbig', '#biglabel', '#pline', '#best']) $(id).innerHTML = '&nbsp;';
-  $('#charttitle').textContent = 'What luck produces';
-  $('#confirm').innerHTML = $('#explain').innerHTML = '';
+  for (const id of ['#pbig', '#biglabel', '#best']) $(id).innerHTML = '&nbsp;';
+  $('#charttitle').textContent = T.chartDefault;
+  $('#explain').innerHTML = '';
+  $('#steps').innerHTML = '';
+  $('#stepsctx').textContent = msg;
   $('#rules tbody').innerHTML = '';
-  $('#session').textContent = $('#rulesnote').textContent = '';
+  $('#rulesnote').textContent = '';
   $('#minitext').textContent = msg;
   drawHist();
 }
 
+// The Method section: the current result worked through, with its own numbers in every formula.
+function renderSteps(r) {
+  const M = state.meta, a = M.alpha, S = T.steps, N = M.n_simulations, Nf = num(N), n = r.cols.length, idx = r.idx, bh = r.v.buy_and_hold;
+  const k = Math.round(r.main.p * (N + 1)) - 1, med = core.median(r.main.luck);
+  $('#stepsctx').textContent = S.ctx(mName(r.m), idx ? S.basisIdx : S.basisEtf(r.v.symbol), n);
+  const li = (t, html) => `<li><div><h3>${esc(t)}</h3>${html}</div></li>`;
+  const f = s => `<p class="formula">${esc(s)}</p>`;
+  const p = s => `<p>${esc(s)}</p>`;
+  const rows = r.tests.map(x => {
+    const vv = core.verdict(x.p, x.se, a);
+    return `<tr><td data-l="${esc(T.th.method)}">${esc(T.bench[x.name])}</td><td class="n" data-l="p">${fmtP2(x.p)}</td><td class="n" data-l="${esc(T.th.margin)}">± ${(2 * x.se * 100).toFixed(1)}</td><td data-l="${esc(T.th.result)}"><span class="tag ${vv}">${esc(T.shortv[vv])}</span></td></tr>`;
+  }).join('');
+  const vc = core.verdict(r.confirm.p, r.confirm.se, a), ci = r.v.rules[r.chosen].confirmation;
+  $('#steps').innerHTML = [
+    li(S.t1, p(S.b1(T.date(r.m.scored_from), T.date(r.m.last_day), !idx)) + f(S.f1) + p(S.r1(n, label(r.main.rule), fmt2(r.main.real), fmt2(bh.full.sharpe)))),
+    li(S.t2, p(S.b2(Nf, n, fmt2(med)))),
+    li(S.t3, f(S.f3(num(k), Nf, fmtP2(r.main.p))) + p(S.b3(num(k), Nf, fmt2(r.main.real), T.bench.turbulence))),
+    li(S.t4, f(S.f4(Nf, (r.main.se * 100).toFixed(2), (2 * r.main.se * 100).toFixed(1))) + p(S.b4)),
+    li(S.t5, p(idx ? S.b5 : S.b5etf) + `<div class="scroll bt"><table class="stack"><thead><tr><th>${esc(T.th.method)}</th><th class="n">p</th><th class="n">${esc(T.th.margin)}</th><th>${esc(T.th.result)}</th></tr></thead><tbody>${rows}</tbody></table></div>`),
+    li(S.t6, f(S.f6) + `<p class="cv"><span class="tag ${r.strict.v}">${esc(T.verdict[r.strict.v])}</span><span>${esc(S.r6(fmtP2(r.strict.p), (2 * r.strict.se * 100).toFixed(1)))}</span></p>`),
+    li(S.t7, `<p>${T.confirm1(esc(T.date(r.m.scored_from)), esc(T.date(r.m.confirmation_starts)), esc(label(r.chosen)), fmt2(r.chosenThen), fmt2(bh.in_sample.sharpe))}</p>` +
+      `<p>${T.confirm2(esc(T.date(r.m.last_day)), fmt2(r.confirm.real), fmt2(bh.confirmation.sharpe), ci.time_in_market === 0, pct(ci.time_in_market), Math.round(ci.trades_per_year))}</p>` +
+      `<p class="cv"><span class="tag ${vc}">${esc(T.confirmed[vc])}</span><span>${esc(T.confirm3(fmtP(r.confirm.p), (2 * r.confirm.se * 100).toFixed(1)))}</span></p>`),
+    li(S.t8, f(S.f8) + p(S.b8(fmt2(r.detect)))),
+    li(S.t9, p(sessionNote(r)))
+  ].join('');
+}
+
 function render(r) {
-  const M = state.meta, a = M.alpha, idx = r.idx, n = r.cols.length, rules = M.rules;
-  const v = core.verdict(r.main.p, r.main.se, a), vc = core.verdict(r.conf.p, r.conf.se, a);
-  const bh = idx.buy_and_hold;
-  $('#verdict').textContent = VERDICT[v];
-  $('#pbig').textContent = fmtP(r.main.p);
-  $('#biglabel').textContent = `of ${M.n_simulations.toLocaleString('en-GB')} patternless copies of the ${idx.say} did as well or better`;
-  $('#pline').textContent = `p = ${(r.main.p * 100).toFixed(1)}% ± ${(2 * r.main.se * 100).toFixed(1)} · stormy spells kept · best of ${n} rules`;
-  $('#best').textContent = `Best rule on the real ${idx.say}: “${rules[r.main.rule].label}”. Sharpe ${fmt2(r.main.real)}; holding the index ${fmt2(bh.full.sharpe)}.`;
-  $('#charttitle').textContent = CHART[v];
-  const ci = idx.rules[r.chosen].confirmation;
-  $('#confirm').innerHTML =
-    `<p>Picked using ${esc(fmtDate(idx.scored_from))} to ${esc(fmtDate(idx.confirmation_starts))} only: <strong>“${esc(rules[r.chosen].label)}”</strong>, Sharpe ${fmt2(r.chosenThen)} then, against ${fmt2(bh.in_sample.sharpe)} for holding the index.</p>` +
-    `<p>From then to ${esc(fmtDate(idx.last_day))} it scored <strong>${fmt2(r.conf.real)}</strong>, against ${fmt2(bh.confirmation.sharpe)} for holding the index. ` +
-    (ci.position_changes === 0 && ci.time_in_market === 0 ? 'It did not trade at all in these years.' : `It was in the market ${pct(ci.time_in_market)} of the time and traded ${ci.position_changes} times.`) + `</p>` +
-    `<p class="cv"><span class="tag ${vc}">${CONFIRMED[vc]}</span><span>Luck does this well ${fmtP(r.conf.p)} of the time (± ${(2 * r.conf.se * 100).toFixed(1)}).</span></p>`;
+  const M = state.meta, n = r.cols.length, idx = r.idx, bh = r.v.buy_and_hold, a = M.alpha;
+  const fresh = r !== state.res;
+  emptyMsg = null;
+  $('#verdict').textContent = T.verdict[r.strict.v];
+  $('#pbig').textContent = fmtP(r.strict.p);
+  $('#biglabel').textContent = T.big(num(M.n_simulations), subj(r), idx);
+  $('#best').textContent = T.best(n, label(r.main.rule), fmt2(r.main.real), fmt2(bh.full.sharpe));
+  $('#charttitle').textContent = T.chart[core.verdict(r.main.p, r.main.se, a)];
   $('#explain').innerHTML = explain(r).map(t => `<p>${esc(t)}</p>`).join('');
-  $('#session').textContent = sessionNote(r);
-  $('#rulestitle').textContent = `Your ${n} rules on the ${idx.say}`;
-  const rows = r.alone.map(x => ({ ...x, f: idx.rules[x.c].full })).sort((p, q) => q.f.sharpe - p.f.sharpe || p.c - q.c);
-  $('#rules tbody').innerHTML = rows.map(x => `<tr class="${x.c === r.main.rule ? 'top' : ''}"><td data-l="Rule">${esc(rules[x.c].label)}</td><td class="n" data-l="Sharpe">${fmt2(x.f.sharpe)}</td><td class="n" data-l="Return a year">${signed(x.f.annual_return)}</td><td class="n" data-l="In the market">${pct(x.f.time_in_market)}</td><td class="n" data-l="Trades">${x.f.position_changes}</td><td class="n" data-l="p alone">${fmtP(x.p)}</td></tr>`).join('');
-  $('#rulesnote').textContent = `Holding the ${idx.say}: Sharpe ${fmt2(bh.full.sharpe)}, ${signed(bh.full.annual_return)} a year, largest fall ${pct(-bh.full.max_drawdown, 1)}. Trades count every move into or out of the index. "p alone" treats a rule as if it were the only one tested, so it is not adjusted for picking; the verdict above is.`;
-  $('#minitext').textContent = `${VERDICT[v]} · luck ${fmtP(r.main.p)} · ${n} rules`;
+  renderSteps(r);
+  $('#rulestitle').textContent = T.rulesTitle(n, subj(r));
+  const th = T.th, rows = r.alone.map(x => ({ ...x, f: r.v.rules[x.c].full })).sort((p, q) => q.f.sharpe - p.f.sharpe || p.c - q.c);
+  $('#rules tbody').innerHTML = rows.map(x => `<tr class="${x.c === r.main.rule ? 'top' : ''}"><td data-l="${esc(th.rule)}">${esc(label(x.c))}</td><td class="n" data-l="${esc(th.sharpe)}">${fmt2(x.f.sharpe)}</td><td class="n" data-l="${esc(th.ret)}">${signed(x.f.annual_return)}</td><td class="n" data-l="${esc(th.inMkt)}">${pct(x.f.time_in_market)}</td><td class="n" data-l="${esc(th.trades)}">${x.f.trades_per_year.toFixed(1)}</td><td class="n" data-l="${esc(th.pAlone)}">${fmtP(x.p)}</td></tr>`).join('');
+  $('#rulesnote').textContent = T.rulesNote(fmt2(bh.full.sharpe), signed(bh.full.annual_return), pct(-bh.full.max_drawdown, 1), idx, idx ? '' : pct(r.v.cash_rate_annual, 1), r.v.cash_series);
+  $('#minitext').textContent = T.mini(T.verdict[r.strict.v], fmtP(r.strict.p), n);
+  if (fresh) {
+    const f = r.v.rules[r.main.rule].full;
+    $('#d-sr').value = r.main.real.toFixed(2); $('#d-n').value = n; $('#d-y').value = (f.days / 252).toFixed(1);
+    $('#d-s').value = f.skew.toFixed(1); $('#d-k').value = f.kurtosis.toFixed(1);
+  }
+  dsrUpdate();
+  for (const tr of document.querySelectorAll('#across tbody tr')) tr.classList.toggle('here', +tr.dataset.i === state.market);
   state.res = r;
   drawHist();
 }
 
-async function update() {
-  const k = state.sel.size;
-  $('#status').textContent = k < 2 ? 'Pick at least two indicators.' : `${selectedCols().length} rules from ${k} indicators.`;
+function dsrUpdate() {
+  const g = id => parseFloat($(id).value);
+  const sr = g('#d-sr'), n = Math.max(1, Math.round(g('#d-n'))), y = g('#d-y'), s = g('#d-s'), k = g('#d-k');
+  if (![sr, n, y, s, k].every(Number.isFinite) || y <= 0) { $('#dsrout').textContent = T.dsrFill; return; }
+  const d = core.dsr(sr, n, y, s, k);
+  $('#dsrout').innerHTML = T.dsr(fmtP(d.deflated), n, fmt2(d.luckBar), y, fmtP(d.plain));
+}
+
+function familyState() {
+  for (const g of document.querySelectorAll('.grp')) {
+    const cols = JSON.parse(g.dataset.rules), ok = avail(), on = cols.filter(c => state.sel.has(c) && ok[c]).length, usable = cols.filter(c => ok[c]).length;
+    const box = g.querySelector('.gh input');
+    box.checked = usable > 0 && on === usable;
+    box.indeterminate = on > 0 && on < usable;
+    box.disabled = usable === 0;
+    const apart = cols.every(c => state.meta.tested_separately.includes(c));
+    g.querySelector('.gh .n').textContent = apart ? T.fam.apart : usable === 0 ? T.fam.notHere : (on && on < usable ? T.fam.of(on, usable) : T.fam.rules(usable));
+    for (const c of g.querySelectorAll('.rl input')) { const k = +c.dataset.c; c.checked = state.sel.has(k) && ok[k]; c.disabled = !ok[k]; c.parentElement.classList.toggle('off', !ok[k]); }
+  }
+}
+
+// everything around the result that depends on the choice, but not the result itself
+function refresh() {
+  const m = market();
   for (const b of document.querySelectorAll('#markets button')) b.setAttribute('aria-pressed', String(+b.dataset.i === state.market));
-  for (const c of document.querySelectorAll('#indicators input')) c.checked = state.sel.has(+c.dataset.k);
-  if (k < 2) return renderEmpty('Pick at least two indicators');
-  const want = state.market;
-  if (!state.data[want]) {
-    renderEmpty(`Loading the ${state.meta.indices[want].short}…`);
-    try { await loadMarket(want); } catch (e) { return renderEmpty('The data could not be loaded. Open the published site, or run run_site.bat on your computer.'); }
-    if (want !== state.market) return;
+  if (state.mode === 'etf' && !m.etf) state.mode = 'index';
+  $('#mode-index').setAttribute('aria-pressed', String(state.mode === 'index'));
+  $('#mode-etf').setAttribute('aria-pressed', String(state.mode === 'etf'));
+  $('#mode-etf').disabled = !m.etf;
+  $('#modenote').textContent = state.mode === 'index' ? T.modeIndex(m.etf ? '' : T.reason(m.etf_left_out))
+    : T.modeEtf(m.etf.symbol, mName(m), m.etf.cash_series === 'DTB3' && m.ticker === '^TWII');
+  familyState();
+  const cols = selectedCols(), off = [...state.sel].length - cols.length;
+  $('#status').textContent = cols.length ? T.status(cols.length, off) : T.pickStatus;
+  return cols;
+}
+
+async function update() {
+  const m = market(), cols = refresh();
+  if (!cols.length) return renderEmpty(T.pickOne);
+  const want = state.market, mode = state.mode;
+  if (!state.data[want + mode]) {
+    renderEmpty(T.loadingMarket(mShort(m)));
+    try { await loadMarket(want, mode); } catch (e) { console.error(e); return renderEmpty(T.loadErr); }
+    if (want !== state.market || mode !== state.mode) return;
   }
   render(compute());
 }
 
-function setSel(names) {
-  state.sel = new Set(state.meta.indicators.map((d, k) => names.includes(d.name) ? k : -1).filter(k => k >= 0));
+function preset(name) {
+  const R = state.meta.rules;
+  const pick = { all: () => true, indicators: r => r.family === 'indicators', tactics: r => r.family === 'tactics', calendar: r => r.group === 'Sell in May' || r.group === 'Turn of the month', clear: () => false }[name];
+  state.sel = new Set(R.map((r, k) => pick(r) ? k : -1).filter(k => k >= 0));
   update();
 }
 
-function build() {
-  const M = state.meta;
-  $('#markets').innerHTML = M.indices.map((d, i) => `<button type="button" id="m-${i}" data-i="${i}" aria-pressed="false">${esc(d.short)}</button>`).join('');
-  $('#indicators').innerHTML = M.indicators.map((d, k) => `<label class="check" for="ind-${k}"><input type="checkbox" id="ind-${k}" data-k="${k}"><span>${esc(d.name)}</span><span class="n">${d.rules.length} rules</span></label>`).join('');
-  $('#markets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.market = +b.dataset.i; update(); } });
-  $('#indicators').addEventListener('change', e => { const k = +e.target.dataset.k; e.target.checked ? state.sel.add(k) : state.sel.delete(k); update(); });
-  $('#p-all').addEventListener('click', () => setSel(M.indicators.map(d => d.name)));
-  $('#p-trend').addEventListener('click', () => setSel(['SMA crossover', 'EMA crossover', 'MACD', 'Elder-Ray']));
-  $('#p-osc').addEventListener('click', () => setSel(['RSI', 'Stochastic RSI', 'Stochastic %K', 'Williams %R', 'Ultimate Oscillator', 'Bollinger Bands']));
-  $('#p-clear').addEventListener('click', () => setSel([]));
-  $('#minigo').addEventListener('click', () => $('#result').scrollIntoView({ behavior: 'smooth' }));
-  const c = M.calibration;
-  $('#calib').textContent = `Tested on made-up markets with no pattern, NullBench raised false alarms ${pct(c.no_pattern)} of the time. When those markets also had stormy spells, simply shuffling days raised false alarms ${pct(c.turbulent_vs_shuffle)} of the time (moving-average rules ${pct(c.turbulent_vs_shuffle_moving_averages)}); keeping the storms, as this site does, brought it to ${pct(c.turbulent_vs_turbulence)}. Ten years of data only reveal strong patterns: a pattern where each day's move partly reverses the next day (correlation −0.2) was caught ${pct(c.bounce_detection['-0.2'])} of the time. No evidence of an edge is not proof that none exists.`;
-  if (matchMedia('(min-width: 900px)').matches) $('#rulesbox').open = true;
-  if (REPO_URL) $('#repo').innerHTML = `Source code and full results: <a href="${esc(REPO_URL)}">${esc(REPO_URL.replace(/^https?:\/\//, ''))}</a>.`;
+function tagCell(x, lab) {
+  if (!x) return '<td>–</td>';
+  return `<td data-l="${esc(lab)}"><span class="tag ${x.verdict}">${esc(T.shortv[x.verdict])}</span> ${fmtP(x.p)}</td>`;
 }
+
+function buildSummaries() {
+  const M = state.meta, th = T.th;
+  $('#across tbody').innerHTML = M.markets.map((m, i) => {
+    const s = M.index_summary[m.ticker], e = M.realistic_summary[m.ticker];
+    const etf = e && !e.left_out ? { verdict: e.all.verdict, p: e.all.p } : null;
+    return `<tr data-i="${i}" class="${i === state.market ? 'here' : ''}"><td data-l="${esc(th.market)}">${esc(mName(m))}</td>${tagCell(s.indicators.strict, th.ind45)}${tagCell(s.tactics.strict, th.tac19)}${tagCell(s.all.strict, th.all64)}${etf ? tagCell(etf, th.fundInt) : `<td data-l="${esc(th.fundInt)}">${esc(T.leftOutCell)}</td>`}</tr>`;
+  }).join('');
+  const A = M.across, P = M.pooled, line = pct(A.all.pass_line, 2);
+  const beat = f => A[f].indices_beating_luck.length;
+  $('#acrosslede').textContent = T.acrossLede(line);
+  $('#acrossnote').textContent = T.acrossNote(beat('indicators'), beat('tactics'), beat('all'), fmtP(A.all.lowest_strict_p), mName(M.markets.find(m => m.ticker === A.all.where)), A.all.works_somewhere, line) +
+    (P && P.strict ? T.pooledNote(fmtP(P.turbulence.all.p), fmtP(P.shuffle.all.p), fmtP(P.wild.all.p), T.shortv[P.strict.all.verdict]) : '') + T.clickHint;
+  const L = Object.entries(M.long);
+  const stand = L.filter(([t, x]) => { const f = x.families.all; return ['turbulence', 'shuffle'].every(n => f[n].p + 2 * f[n].se < A.all.pass_line); });
+  $('#longlede').textContent = T.longLede(L.length) + (stand.length ? ' ' + stand.map(([t, x]) => { const f = x.families.all;
+    return T.standOut(tName(t, x.name), f.turbulence.p < 0.001, fmtP(f.turbulence.p), L.length, labelOf(f.chosen), f.confirm.verdict === 'pass', fmtP(f.confirm.p)); }).join(' ') + T.standTail(L.length) : '');
+  $('#long tbody').innerHTML = L.map(([t, x]) => { const f = x.families.all, vc = f.confirm.verdict;
+    return `<tr><td data-l="${esc(th.market)}">${esc(tName(t, x.name))}</td><td data-l="${esc(th.from)}">${x.first_date.slice(0, 4)}</td><td class="n" data-l="${esc(th.all64y30)}">${fmtP(f.turbulence.p)}</td><td data-l="${esc(th.best2016)}">${esc(labelOf(f.chosen))}</td><td data-l="${esc(th.next)}"><span class="tag ${vc}">${esc(T.shortv[vc])}</span> ${fmtP(f.confirm.p)}</td></tr>`; }).join('');
+  const c = M.calibration, c1 = M.calibration_first, J = M.calibration_joint, kinds = ['long_memory', 'jumps', 'heavy_tails'];
+  const rates = n => T.list(kinds.map(k => pct(c[k][`${n}/all`].false_alarm_rate)));
+  if (c) $('#calib').textContent = T.calib({ a: pct(c1.no_pattern_vs_shuffle), b: pct(c1.turbulent_vs_shuffle), c: pct(c1.turbulent_vs_turbulence),
+    t: rates('turbulence'), s: rates('shuffle'), w: rates('wild'), j: J ? T.list(kinds.map(k => pct(J[k].all_three))) : '' });
+  const G = M.gap_fade;
+  if (G) {
+    $('#gap tbody').innerHTML = Object.entries(G.markets).map(([t, x]) => x.left_out ? `<tr><td data-l="${esc(th.market)}">${esc(tName(t, x.name))}</td><td colspan="5" data-l="">${esc(T.leftOut(T.reason(x.left_out)))}</td></tr>` :
+      `<tr><td data-l="${esc(th.market)}">${esc(tName(t, x.name))}</td><td data-l="${esc(th.fund)}">${esc(x.etf)}</td><td class="n" data-l="${esc(th.trades)}">${(x.trades.gap_05 / 9).toFixed(0)} / ${(x.trades.gap_10 / 9).toFixed(0)}</td><td class="n" data-l="${esc(th.sharpe)}">${fmt2(x.sharpe.gap_05)} / ${fmt2(x.sharpe.gap_10)}</td>` +
+      `${tagCell(x.sign_flip, th.flip)}${tagCell(x.reshuffled, th.resh)}</tr>`).join('');
+    const S = G.summary, met = S.below_line_on_both.map(t => tName(t, G.markets[t]?.name || t));
+    $('#gapnote').textContent = T.gapNote(S.markets_tested, pct(S.pass_line_across_markets, 2), met.length ? T.list(met) : '');
+  }
+  if (M.live && M.live.markets) {
+    $('#live').innerHTML = `<p>${esc(T.live(M.live.days, T.date(M.live.from), T.date(M.live.to)))}</p>` + M.live.summary.map(t => `<p>${esc(t)}</p>`).join('');
+  }
+  if (REPO_URL) $('#repo').innerHTML = T.repo(`<a href="${esc(REPO_URL)}">${esc(REPO_URL.replace(/^https?:\/\//, ''))}</a>`);
+}
+
+function buildControls() {
+  const M = state.meta;
+  const open = new Set([...document.querySelectorAll('.grp.open')].map(g => g.dataset.g));
+  const regions = ['Americas', 'Europe', 'Asia-Pacific'];
+  $('#markets').innerHTML = regions.map(g => `<h4>${esc(T.regions[g])}</h4><div class="seg" role="group" aria-label="${esc(T.regions[g])}">` +
+    M.markets.map((d, i) => d.region === g ? `<button type="button" data-i="${i}" aria-pressed="${i === state.market}" title="${esc(mName(d))}">${esc(mShort(d))}</button>` : '').join('') + '</div>').join('');
+  const fam = f => M.groups.filter(g => g.family === f).map(g => {
+    const k = M.groups.indexOf(g), o = open.has(String(k)), nm = esc(gName(g.name));
+    return `<div class="grp${o ? ' open' : ''}" data-g="${k}" data-rules="${JSON.stringify(g.rules)}"><div class="gh"><label><input type="checkbox" data-g="${k}"><span>${nm}</span></label><span class="n"></span>` +
+      `<button type="button" data-open="${k}" aria-expanded="${o}" aria-label="${esc(T.fam.show(gName(g.name)))}">${o ? '▴' : '▾'}</button></div>` +
+      `<div class="rl">${g.rules.map(c => `<label><input type="checkbox" data-c="${c}"><span>${esc(label(c))}</span></label>`).join('')}</div></div>`;
+  }).join('');
+  $('#families').innerHTML = `<div class="fam"><h4>${esc(T.families.indicators)}</h4>${fam('indicators')}</div><div class="fam"><h4>${esc(T.families.tactics)}</h4>${fam('tactics')}</div>`;
+}
+
+function buildCatalogue() {
+  const M = state.meta;
+  $('#catalogue').innerHTML = ['indicators', 'tactics'].map(f => `<h3 class="famhead">${esc(T.families[f])}</h3>` + M.groups.filter(g => g.family === f).map(g => {
+    const apart = g.rules.every(c => M.tested_separately.includes(c));
+    return `<div class="cat"><h3>${esc(gName(g.name))}${apart ? ` <small>${esc(T.fam.apart)}</small>` : ''}</h3><p>${esc(T.gdesc[g.name] || TX.en.gdesc[g.name] || '')}</p><ul>${g.rules.map(c => `<li>${esc(label(c))}</li>`).join('')}</ul></div>`;
+  }).join('')).join('');
+}
+
+function bindOnce() {
+  const M = state.meta;
+  $('#markets').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.market = +b.dataset.i; update(); } });
+  $('#mode-index').addEventListener('click', () => { state.mode = 'index'; update(); });
+  $('#mode-etf').addEventListener('click', () => { state.mode = 'etf'; update(); });
+  $('#families').addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.g !== undefined) { const ok = avail(); for (const c of M.groups[+t.dataset.g].rules) if (ok[c]) t.checked ? state.sel.add(c) : state.sel.delete(c); }
+    if (t.dataset.c !== undefined) { const c = +t.dataset.c; t.checked ? state.sel.add(c) : state.sel.delete(c); }
+    update();
+  });
+  $('#families').addEventListener('click', e => { const b = e.target.closest('button[data-open]'); if (!b) return; const g = b.closest('.grp'); g.classList.toggle('open'); b.setAttribute('aria-expanded', String(g.classList.contains('open'))); b.textContent = g.classList.contains('open') ? '▴' : '▾'; });
+  for (const b of document.querySelectorAll('[data-preset]')) b.addEventListener('click', () => preset(b.dataset.preset));
+  for (const id of ['#d-sr', '#d-n', '#d-y', '#d-s', '#d-k']) $(id).addEventListener('input', dsrUpdate);
+  $('#across tbody').addEventListener('click', e => { const tr = e.target.closest('tr[data-i]'); if (tr) { state.market = +tr.dataset.i; update(); location.hash = 'software'; } });
+}
+
+// the language menu, the section menu and the page buttons work before the data arrives
+$('#langbtn').addEventListener('click', () => menu($('#langmenu').hidden));
+$('#langmenu').addEventListener('click', e => { const b = e.target.closest('button[data-lang]'); if (!b) return; menu(false); $('#langbtn').focus(); if (b.dataset.lang !== lang) setLang(b.dataset.lang); });
+$('#langmenu').addEventListener('keydown', e => {
+  const items = [...$('#langmenu').querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  if (e.key === 'Escape') { e.preventDefault(); menu(false); $('#langbtn').focus(); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
+  if (e.key === 'Tab') menu(false);
+});
+document.addEventListener('click', e => { if (!$('#langmenu').hidden && !e.target.closest('#lang')) menu(false); });
+for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => document.getElementById(b.dataset.go).scrollIntoView({ behavior: 'smooth' }));
+$('#minigo').addEventListener('click', () => $('#result').scrollIntoView({ behavior: 'smooth' }));
+window.addEventListener('hashchange', () => { const v = viewFromHash(); if (v) showView(v, true); });
+
+document.documentElement.lang = HTML_LANG[lang];
+loadFont(lang);
+applyStatic();
+langUI();
+showView(viewFromHash() || 'about', false);
+$('#verdict').textContent = T.loading;
 
 const ro = new ResizeObserver(() => drawHist());
 ro.observe($('#hist'));
-const io = new IntersectionObserver(([e]) => $('#mini').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0));
+// on a phone, a slim bar carries the verdict while the result itself is off screen
+const io = new IntersectionObserver(([e]) => $('#mini').classList.toggle('show', !e.isIntersecting && e.boundingClientRect.height > 0));
 io.observe($('#result'));
 
-fetch('data/meta.json')
+fetch('x/meta.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(meta => { state.meta = meta; build(); setSel(['RSI', 'Ultimate Oscillator']); })
-  .catch(() => renderEmpty('The data could not be loaded. Open the published site, or run run_site.bat on your computer.'));
+  .then(meta => {
+    state.meta = meta;
+    buildControls(); bindOnce(); buildSummaries(); buildCatalogue();
+    const k = meta.groups.filter(g => ['RSI', 'Ultimate Oscillator', 'Sell in May', 'Breakout'].includes(g.name)).flatMap(g => g.rules);
+    state.sel = new Set(k); update();
+  })
+  .catch(e => { console.error(e); renderEmpty(T.loadErr); });
 }
 </script>
 </body>

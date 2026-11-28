@@ -1,4 +1,8 @@
 """
+Retired on 28 November 2026: the first study's own web page was merged into the current site
+(docs/index.html covers its six indices and 45 rules), so run_full.bat no longer calls this script.
+Kept for the record.
+
 Export what the website needs into docs/data/.
 
 docs/data/meta.json      rules, indices, dates, real-data figures and calibration figures

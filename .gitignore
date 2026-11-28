@@ -10,3 +10,7 @@ __pycache__/
 
 # Streamlit secrets (never commit)
 .streamlit/secrets.toml
+
+# Extended-study score tables: large, and rebuilt by run_extended.bat (fingerprints are kept)
+results/extended/tables/
+results/extended/*.log

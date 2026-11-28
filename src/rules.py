@@ -17,10 +17,18 @@ from src import indicators as ind
 @dataclass(frozen=True)
 class Rule:
     key: str             # short unique id, e.g. "rsi_14_30_50"
-    indicator: str       # indicator family, e.g. "RSI"
+    indicator: str       # indicator or tactic family, e.g. "RSI"
     label: str           # plain-English description of the rule
     uses_high_low: bool  # needs daily highs and lows (not just closes)
     params: tuple        # ((name, value), ...)
+    uses_open: bool = False   # needs opening prices
+    timing: str = "close"     # "close": decided at a close, held from the next day;
+                              # "open_to_close": bought at an open and sold at that day's close
+    family: str = "indicators"
+
+    @property
+    def closes_only(self) -> bool:
+        return not (self.uses_high_low or self.uses_open)
 
 
 def hold_between(enter: pd.DataFrame, exit_: pd.DataFrame) -> pd.DataFrame:

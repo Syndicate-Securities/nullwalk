@@ -1,4 +1,4 @@
-# NullBench v1: S&P 500, RSI and the Ultimate Oscillator
+# Nullwalk v1: S&P 500, RSI and the Ultimate Oscillator
 
 Scored from 2017-11-28 to 2026-11-25 (the year before is used to warm up the indicators). 13 rules, 2,000 patternless markets made by shuffling the real days, cost 0.05% per change of position, random seed 20261127.
 
@@ -49,6 +49,6 @@ The p-value here treats each rule on its own, as if it were the only rule tested
 
 The last two columns describe the index on the days each rule held it; the shuffled figure is the median over 500 shuffled markets. They are descriptive, not tests.
 
-Python 3.15.2, NumPy 2.5.5, pandas 3.1.1.
+Python 3.13.18, NumPy 2.5.3, pandas 3.0.5.
 
 *Educational project. Not investment advice.*

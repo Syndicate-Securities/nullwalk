@@ -11,7 +11,7 @@ if not defined PY (
     pause
     exit /b 1
 )
-echo NullBench is running at http://localhost:8000
+echo Nullwalk is running at http://localhost:8000
 echo Close this window to stop it.
 start "" cmd /c "timeout /t 2 /nobreak >nul & start http://localhost:8000"
 %PY% -m http.server 8000 --directory docs

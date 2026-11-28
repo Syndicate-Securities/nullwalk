@@ -1,0 +1,326 @@
+{
+ "summary": {
+  "markets_tested": 12,
+  "pass_line_across_markets": 0.00417,
+  "strict_passes": [],
+  "below_line_on_both": []
+ },
+ "markets": {
+  "^GSPC": {
+   "name": "S&P 500",
+   "etf": "SPY",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.013,
+   "trades": {
+    "gap_05": 321,
+    "gap_10": 122
+   },
+   "sharpe": {
+    "gap_05": -0.249,
+    "gap_10": 0.067
+   },
+   "sign_flip": {
+    "p": 0.21789,
+    "se": 0.00923,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.08346,
+    "se": 0.00618,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^IXIC": {
+   "name": "Nasdaq Composite",
+   "etf": "ONEQ",
+   "misprinted_days": 1,
+   "gap_rest_correlation": -0.057,
+   "trades": {
+    "gap_05": 397,
+    "gap_10": 182
+   },
+   "sharpe": {
+    "gap_05": -0.428,
+    "gap_10": 0.167
+   },
+   "sign_flip": {
+    "p": 0.08846,
+    "se": 0.00635,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.02249,
+    "se": 0.00332,
+    "verdict": "pass"
+   },
+   "strict": "none"
+  },
+  "^DJI": {
+   "name": "Dow Jones Industrial Average",
+   "etf": "DIA",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.039,
+   "trades": {
+    "gap_05": 306,
+    "gap_10": 107
+   },
+   "sharpe": {
+    "gap_05": -0.295,
+    "gap_10": 0.168
+   },
+   "sign_flip": {
+    "p": 0.16742,
+    "se": 0.00835,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.05197,
+    "se": 0.00496,
+    "verdict": "borderline"
+   },
+   "strict": "none"
+  },
+  "^FTSE": {
+   "name": "FTSE 100",
+   "left_out": "the index's own opens are stale, so the fund's opens cannot be checked"
+  },
+  "^KS11": {
+   "name": "KOSPI",
+   "etf": "069500.KS",
+   "misprinted_days": 4,
+   "gap_rest_correlation": 0.07,
+   "trades": {
+    "gap_05": 409,
+    "gap_10": 202
+   },
+   "sharpe": {
+    "gap_05": -0.905,
+    "gap_10": -0.685
+   },
+   "sign_flip": {
+    "p": 0.88756,
+    "se": 0.00706,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.73413,
+    "se": 0.00988,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^STI": {
+   "name": "Straits Times Index",
+   "etf": "ES3.SI",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.072,
+   "trades": {
+    "gap_05": 117,
+    "gap_10": 33
+   },
+   "sharpe": {
+    "gap_05": -1.299,
+    "gap_10": -0.654
+   },
+   "sign_flip": {
+    "p": 0.93453,
+    "se": 0.00553,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.78061,
+    "se": 0.00925,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^HSI": {
+   "name": "Hang Seng Index",
+   "etf": "2800.HK",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.087,
+   "trades": {
+    "gap_05": 482,
+    "gap_10": 182
+   },
+   "sharpe": {
+    "gap_05": -1.39,
+    "gap_10": -0.638
+   },
+   "sign_flip": {
+    "p": 0.71464,
+    "se": 0.0101,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.63468,
+    "se": 0.01077,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^N225": {
+   "name": "Nikkei 225",
+   "etf": "1321.T",
+   "misprinted_days": 4,
+   "gap_rest_correlation": -0.01,
+   "trades": {
+    "gap_05": 491,
+    "gap_10": 253
+   },
+   "sharpe": {
+    "gap_05": -0.783,
+    "gap_10": -0.282
+   },
+   "sign_flip": {
+    "p": 0.30535,
+    "se": 0.0103,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.11894,
+    "se": 0.00724,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^GDAXI": {
+   "name": "DAX",
+   "etf": "EXS1.DE",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.013,
+   "trades": {
+    "gap_05": 362,
+    "gap_10": 145
+   },
+   "sharpe": {
+    "gap_05": -0.487,
+    "gap_10": -0.347
+   },
+   "sign_flip": {
+    "p": 0.6077,
+    "se": 0.01092,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.38631,
+    "se": 0.01089,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^FCHI": {
+   "name": "CAC 40",
+   "etf": "CAC.PA",
+   "misprinted_days": 0,
+   "gap_rest_correlation": -0.008,
+   "trades": {
+    "gap_05": 349,
+    "gap_10": 134
+   },
+   "sharpe": {
+    "gap_05": -0.459,
+    "gap_10": -0.37
+   },
+   "sign_flip": {
+    "p": 0.6087,
+    "se": 0.01091,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.34783,
+    "se": 0.01065,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^STOXX50E": {
+   "name": "Euro Stoxx 50",
+   "etf": "EXW1.DE",
+   "misprinted_days": 4,
+   "gap_rest_correlation": 0.004,
+   "trades": {
+    "gap_05": 352,
+    "gap_10": 147
+   },
+   "sharpe": {
+    "gap_05": -0.577,
+    "gap_10": -0.382
+   },
+   "sign_flip": {
+    "p": 0.6072,
+    "se": 0.01092,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.36182,
+    "se": 0.01074,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^AXJO": {
+   "name": "S&P/ASX 200",
+   "left_out": "the index's own opens are stale, so the fund's opens cannot be checked"
+  },
+  "000001.SS": {
+   "name": "Shanghai Composite",
+   "left_out": "its fund's price data failed the quality check"
+  },
+  "^NSEI": {
+   "name": "Nifty 50",
+   "left_out": "its fund's opens look misprinted (gap and rest of day correlate -0.93)"
+  },
+  "^GSPTSE": {
+   "name": "S&P/TSX Composite",
+   "etf": "XIC.TO",
+   "misprinted_days": 0,
+   "gap_rest_correlation": 0.034,
+   "trades": {
+    "gap_05": 219,
+    "gap_10": 70
+   },
+   "sharpe": {
+    "gap_05": -0.456,
+    "gap_10": -0.135
+   },
+   "sign_flip": {
+    "p": 0.48676,
+    "se": 0.01118,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.21389,
+    "se": 0.00917,
+    "verdict": "none"
+   },
+   "strict": "none"
+  },
+  "^TWII": {
+   "name": "Taiwan Weighted",
+   "etf": "0050.TW",
+   "misprinted_days": 2,
+   "gap_rest_correlation": 0.045,
+   "trades": {
+    "gap_05": 381,
+    "gap_10": 195
+   },
+   "sharpe": {
+    "gap_05": -1.389,
+    "gap_10": -0.643
+   },
+   "sign_flip": {
+    "p": 0.76362,
+    "se": 0.0095,
+    "verdict": "none"
+   },
+   "reshuffled": {
+    "p": 0.56872,
+    "se": 0.01107,
+    "verdict": "none"
+   },
+   "strict": "none"
+  }
+ }
+}

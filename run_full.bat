@@ -15,7 +15,6 @@ if not defined PY (
 echo Building the score tables for all six indices. This takes several minutes.
 %PY% scripts\build_tables.py
 %PY% scripts\report_full.py
-%PY% scripts\export_site.py
 echo Results are in results\full\summary.md
 echo.
 pause

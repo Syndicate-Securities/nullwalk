@@ -1,0 +1,51 @@
+{
+  "index": "^STI",
+  "rule": "elder_21",
+  "note": "added after the results were seen; no verdict depends on it",
+  "wild_bootstrap": {
+    "full": {
+      "what": "best of the 45 indicator rules, 30 years",
+      "p": 0.00399800099950025,
+      "se": 0.0014110310038245519,
+      "best": "elder_21"
+    },
+    "confirmation": {
+      "what": "elder_21 alone, the decade after 2016",
+      "p": 0.02999,
+      "se": 0.00381
+    }
+  },
+  "by_decade": [
+    {
+      "from": "1996-11-26",
+      "to": "2006-11-25",
+      "rule_sharpe": 0.936,
+      "hold_sharpe": 0.376,
+      "time_in_market": 0.422,
+      "day_to_day_correlation": 0.134
+    },
+    {
+      "from": "2006-11-26",
+      "to": "2016-11-25",
+      "rule_sharpe": 0.703,
+      "hold_sharpe": 0.103,
+      "time_in_market": 0.433,
+      "day_to_day_correlation": 0.036
+    },
+    {
+      "from": "2016-11-26",
+      "to": "2026-11-25",
+      "rule_sharpe": 0.769,
+      "hold_sharpe": 0.484,
+      "time_in_market": 0.406,
+      "day_to_day_correlation": 0.016
+    }
+  ],
+  "fund_day_to_day_correlation_2016_2026": -0.029,
+  "fund_alone": {
+    "what": "elder_21 alone on ES3.SI with dividends and interest, stormy spells kept",
+    "p": 0.02749,
+    "se": 0.00366,
+    "sharpe_above_cash": 0.87
+  }
+}

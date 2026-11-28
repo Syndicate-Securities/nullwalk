@@ -1,0 +1,10 @@
+# The exact versions every published result was computed with, on Python 3.13.18.
+# Each result file also records them under "environment".
+# requirements.txt gives the ranges the code works with; install from this file
+# instead to reproduce the published numbers digit for digit:
+#     python -m pip install -r requirements-lock.txt
+# With other versions the random draws, and so the last digits of some p-values,
+# can differ.
+numpy==2.5.3
+pandas==3.0.5
+pytest==9.1.1

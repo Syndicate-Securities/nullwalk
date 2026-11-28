@@ -1,0 +1,264 @@
+{
+  "source": "Annual percent rates; see each series",
+  "chosen": {
+    "^GSPC": {
+      "index": "S&P 500",
+      "series": "DTB3",
+      "note": ""
+    },
+    "^IXIC": {
+      "index": "Nasdaq Composite",
+      "series": "DTB3",
+      "note": ""
+    },
+    "^DJI": {
+      "index": "Dow Jones Industrial Average",
+      "series": "DTB3",
+      "note": ""
+    },
+    "^FTSE": {
+      "index": "FTSE 100",
+      "series": "IUDSOIA",
+      "note": "OECD 3-month rate for the UK ends Jan 2026; SONIA (overnight) used instead"
+    },
+    "^KS11": {
+      "index": "KOSPI",
+      "series": "IR3TIB01KRM156N",
+      "note": ""
+    },
+    "^STI": {
+      "index": "Straits Times Index",
+      "series": "MAS_SORA3M",
+      "note": "no OECD series for Singapore; 3-month compounded SORA (MAS) used instead"
+    },
+    "^HSI": {
+      "index": "Hang Seng Index",
+      "series": "HKMA_HIBOR3M",
+      "note": "no OECD series for Hong Kong; 3-month HIBOR fixing (HKMA, month end) used instead"
+    },
+    "^N225": {
+      "index": "Nikkei 225",
+      "series": "IR3TIB01JPM156N",
+      "note": ""
+    },
+    "^GDAXI": {
+      "index": "DAX",
+      "series": "ECBDFR",
+      "note": "OECD 3-month rate for the euro area ends Jan 2026; ECB deposit facility rate used instead"
+    },
+    "^FCHI": {
+      "index": "CAC 40",
+      "series": "ECBDFR",
+      "note": "OECD 3-month rate for the euro area ends Jan 2026; ECB deposit facility rate used instead"
+    },
+    "^STOXX50E": {
+      "index": "Euro Stoxx 50",
+      "series": "ECBDFR",
+      "note": "OECD 3-month rate for the euro area ends Jan 2026; ECB deposit facility rate used instead"
+    },
+    "^AXJO": {
+      "index": "S&P/ASX 200",
+      "series": "IR3TIB01AUM156N",
+      "note": ""
+    },
+    "000001.SS": {
+      "index": "Shanghai Composite",
+      "series": "IR3TIB01CNM156N",
+      "note": ""
+    },
+    "^NSEI": {
+      "index": "Nifty 50",
+      "series": "IRSTCI01INM156N",
+      "note": "no OECD 3-month series for India; call money rate (OECD) used instead"
+    },
+    "^GSPTSE": {
+      "index": "S&P/TSX Composite",
+      "series": "IR3TIB01CAM156N",
+      "note": ""
+    },
+    "^TWII": {
+      "index": "Taiwan Weighted",
+      "series": "DTB3",
+      "note": "no Taiwan short-term rate could be downloaded; US Treasury bill used instead (planned fallback)"
+    }
+  },
+  "series": {
+    "DTB3": {
+      "file": "data/raw/rates/DTB3.csv",
+      "sha256": "b755cff8c33f71a07a0964b3853f70fd530433d1ecfc595295d58258558cd335",
+      "first_date": "2015-01-02",
+      "last_date": "2026-11-24",
+      "rows": 2975,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+      "raw_file": "data/raw/rates/source/DTB3.csv",
+      "raw_sha256": "8564ba130187da3f7f9e07dcd7f011b625f5bde05736445ee04aaa93d7566d9d",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01AUM156N": {
+      "file": "data/raw/rates/IR3TIB01AUM156N.csv",
+      "sha256": "91332f5b968d19efe3d8020289202bef4472c0fb0f481992da67259d65b8473a",
+      "first_date": "2015-01-01",
+      "last_date": "2026-10-01",
+      "rows": 142,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01AUM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01AUM156N.csv",
+      "raw_sha256": "03a74ba5773bd9f3eddc8ac5bd98d25822ef455fd69c28f60f29ee07162fab94",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01CAM156N": {
+      "file": "data/raw/rates/IR3TIB01CAM156N.csv",
+      "sha256": "2d4cbf425e951d20e57b1ebd181f8b6a83605650f48463f72e81bf4e4842cecc",
+      "first_date": "2015-01-01",
+      "last_date": "2026-10-01",
+      "rows": 142,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CAM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01CAM156N.csv",
+      "raw_sha256": "9d5c7fa3a0f614eb9cf59de98637ab47fa81e0519d722f4126b72c020392c79a",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01CNM156N": {
+      "file": "data/raw/rates/IR3TIB01CNM156N.csv",
+      "sha256": "704af0deb47bc42f0fde7048c03d57951edebd8a40a44cee00f8451f62ab63df",
+      "first_date": "2015-01-01",
+      "last_date": "2026-09-01",
+      "rows": 141,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CNM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01CNM156N.csv",
+      "raw_sha256": "f3b4d571c34423f6ea3b44d4cde173e60c76b335dd0e558893ad13da070170d0",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01EZM156N": {
+      "file": "data/raw/rates/IR3TIB01EZM156N.csv",
+      "sha256": "d40e91562a870dc8d335e70d8515086d1930c98876d9b0c69f4fbec383031234",
+      "first_date": "2015-01-01",
+      "last_date": "2026-01-01",
+      "rows": 133,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01EZM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01EZM156N.csv",
+      "raw_sha256": "3c5aadd9701e2dd4707141b61634fda17b804b04580648b9e8cd92fbb7ef4f44",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01GBM156N": {
+      "file": "data/raw/rates/IR3TIB01GBM156N.csv",
+      "sha256": "d22f946a3682857f5649e7423feb2abae8960a079debe5797312c167a193e531",
+      "first_date": "2015-01-01",
+      "last_date": "2026-01-01",
+      "rows": 133,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01GBM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01GBM156N.csv",
+      "raw_sha256": "638bee208ffdb78e18be8488cf38ff1f974efba308a20a16848c31355a06340e",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01JPM156N": {
+      "file": "data/raw/rates/IR3TIB01JPM156N.csv",
+      "sha256": "3d8aae94a2fee6228b6e868170140e720bc35d3e8ce6db46a071d8cd747ad413",
+      "first_date": "2015-01-01",
+      "last_date": "2026-09-01",
+      "rows": 141,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01JPM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01JPM156N.csv",
+      "raw_sha256": "3c2570ed23d12270f82ad06d0477c5f04dde058dca2d432cd7c4e591789d404d",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IR3TIB01KRM156N": {
+      "file": "data/raw/rates/IR3TIB01KRM156N.csv",
+      "sha256": "622985fab1d1407dc3fe572bab03a9b72da2157d698cb4ef9ebead5e2bb42228",
+      "first_date": "2015-01-01",
+      "last_date": "2026-10-01",
+      "rows": 142,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01KRM156N",
+      "raw_file": "data/raw/rates/source/IR3TIB01KRM156N.csv",
+      "raw_sha256": "2f1959c5daf33a79d159ed2e5ebba24acc442cd0f96bdd6fcfc5b6a4b7931395",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "ECBDFR": {
+      "file": "data/raw/rates/ECBDFR.csv",
+      "sha256": "f9120202d97fca1584f62ecdeb3e8453fe812d843e65427f8d320e5920107e05",
+      "first_date": "2015-01-01",
+      "last_date": "2026-11-26",
+      "rows": 4348,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECBDFR",
+      "raw_file": "data/raw/rates/source/ECBDFR.csv",
+      "raw_sha256": "0f976ea517f909e6b3f9cb2d175f1b36c69bda4d82f4d5bba0ed860796c01e56",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IRSTCI01INM156N": {
+      "file": "data/raw/rates/IRSTCI01INM156N.csv",
+      "sha256": "5aafcba8a25b3cb4a1f4c5eaa03831d68b5c08c138236ec70bda2b1836f62c5f",
+      "first_date": "2015-01-01",
+      "last_date": "2026-10-01",
+      "rows": 142,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IRSTCI01INM156N",
+      "raw_file": "data/raw/rates/source/IRSTCI01INM156N.csv",
+      "raw_sha256": "26c15b8a64ae5f6e7aa55b18c290afefc4c89bffd1bbbf51a0c1e9b04af1cbf8",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "IUDSOIA": {
+      "file": "data/raw/rates/IUDSOIA.csv",
+      "sha256": "0450063eb5e1d43f87b5f3d56c86f3e7d2512468f7958ae63f88a8f992c7ec29",
+      "first_date": "2015-01-02",
+      "last_date": "2026-11-24",
+      "rows": 3007,
+      "source": "FRED, Federal Reserve Bank of St. Louis",
+      "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IUDSOIA",
+      "raw_file": "data/raw/rates/source/IUDSOIA.csv",
+      "raw_sha256": "3e31f6d3d3bcc77c86e1db0248ecb38b995995edd6eb6f4d5917787bf690d580",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "HKMA_HIBOR3M": {
+      "file": "data/raw/rates/HKMA_HIBOR3M.csv",
+      "sha256": "ae3df04363c4fdd42a7521eca9068f14986c74a305da6500e4ecd3c2a55697e0",
+      "first_date": "1996-07-31",
+      "last_date": "2026-10-31",
+      "rows": 364,
+      "source": "Hong Kong Monetary Authority, HIBOR fixing, 3 months, end of month",
+      "source_url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod?segment=hibor.fixing",
+      "raw_file": "data/raw/rates/source/HKMA_HIBOR3M.json",
+      "raw_sha256": "68e7beb8f7d01165806d031d0c448fd3a632fd1fa74b0bff9b0d8820e7e55fd2",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    },
+    "MAS_SORA3M": {
+      "file": "data/raw/rates/MAS_SORA3M.csv",
+      "sha256": "a74e0cf699924d13ab9bd7ca50f03f5ca3e27111802161dcc5b54ed515c8207d",
+      "first_date": "2005-10-01",
+      "last_date": "2026-10-01",
+      "rows": 253,
+      "source": "Monetary Authority of Singapore via data.gov.sg, compounded SORA, 3 months, monthly",
+      "source_url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_5fe5a4bb4a1ecc4d8a56a095832e2b24",
+      "raw_file": "data/raw/rates/source/MAS_SORA3M.json",
+      "raw_sha256": "8960e6680198416fcd9659e7fa7b7b30e4125a2d892aa323d71d8eaddfeff3c5",
+      "downloaded_at_utc": "2026-11-27T10:47:30.350Z",
+      "via": "web browser fetch() on the source's own site, 27 Nov 2026 (scripted downloads were refused)"
+    }
+  },
+  "not_used": {
+    "IR3TIB01HKM156N": "FRED answered 404",
+    "IR3TIB01INM156N": "FRED answered 404",
+    "IR3TIB01SGM156N": "FRED answered 404",
+    "IR3TIB01TWM156N": "FRED answered 404",
+    "IR3TIB01GBM156N": "ends 2026-01-01 (more than 92 days before the window end)",
+    "IR3TIB01EZM156N": "ends 2026-01-01 (more than 92 days before the window end)"
+  }
+}

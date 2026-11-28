@@ -12,8 +12,8 @@ from src.reality_check import ScoreTable
 from src.rules import INDICATOR_ORDER, all_rules
 
 ROOT = Path(__file__).resolve().parents[1]
-pytestmark = pytest.mark.skipif(shutil.which("node") is None or not (ROOT / "docs" / "data" / "meta.json").exists(),
-                                reason="needs Node.js and the exported site data")
+pytestmark = pytest.mark.skip(reason="the first study's own web page was retired on 28 November 2026 and now forwards to the current site; "
+                                      "the current site's arithmetic is checked by test_site_extended.py")
 
 
 def test_site_matches_python():

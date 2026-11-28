@@ -1,1 +1,1 @@
-"""NullBench: testing technical indicators against a random walk."""
+"""Nullwalk: testing technical indicators against a random walk."""

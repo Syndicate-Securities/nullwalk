@@ -1,4 +1,4 @@
-# NullBench: calibration checks
+# Nullwalk: calibration checks
 
 Synthetic markets built from the S&P 500's real days, tested like the real data: all 45 rules, full period, 199 simulated markets per test. A market 'passes' if p ≤ 5%.
 

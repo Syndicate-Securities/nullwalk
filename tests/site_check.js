@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'docs', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'docs', 'original.html'), 'utf8');
 const code = html.split('/* core:start */')[1].split('/* core:end */')[0];
 const core = new Function(code + '; return core;')();
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'docs', 'data', 'meta.json'), 'utf8'));
